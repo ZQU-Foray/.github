@@ -6,7 +6,7 @@
 </p>
 
 <h1 align="center">Foray · 肇庆学院 RoboMaster 战队</h1>
-<p align="center">让机器人跑起来，让想法落到赛场上。</p>
+<p align="center">臻无止境，战无终章</p>
 
 <p align="center">
   <a href="https://github.com/ZQU-Foray?tab=repositories"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Forgs%2FZQU-Foray&amp;query=%24.public_repos&amp;label=公开仓库&amp;style=for-the-badge&amp;color=A00024" alt="公开仓库数"></a>
