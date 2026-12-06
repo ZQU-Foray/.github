@@ -12,7 +12,8 @@ from xml.sax.saxutils import escape
 
 ORG = "ZQU-Foray"
 BASE = "https://api.github.com"
-OUT = Path(__file__).resolve().parents[1] / "profile/assets/commit-heatmap.svg"
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "profile/assets/commit-heatmap.svg"
 
 
 def get(url):
