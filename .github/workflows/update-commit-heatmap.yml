@@ -5,6 +5,9 @@ on:
     - cron: "25 1 * * *"
   workflow_dispatch:
 
+# All Git/GitHub operations go through the admin PAT held in
+# secrets.FORAY_HEATMAP_TOKEN, because branch protection on main requires a
+# pull request and the default GITHUB_TOKEN is not allowed to break it.
 permissions:
   contents: read
 
@@ -21,7 +24,14 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # The job-level GH_TOKEN is the PAT, and actions/checkout persists it as
+      # the git credential, so ask it not to write "git push" as an
+      # http.extraheader -- instead the push below authenticates explicitly.
+      - name: Check out main (no default git auth)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -32,6 +42,11 @@ jobs:
 
       - name: Commit and push to update branch
         id: push
+        env:
+          # git reads this and never puts the token on the command line.
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: "url.https://x-access-token:${{ secrets.FORAY_HEATMAP_TOKEN }}@github.com/.insteadOf"
+          GIT_CONFIG_VALUE_0: "https://github.com/"
         run: |
           set -euo pipefail
 
