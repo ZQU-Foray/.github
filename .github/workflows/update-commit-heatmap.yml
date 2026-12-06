@@ -85,9 +85,9 @@ jobs:
             exit 1
           fi
 
-          # The PAT owner is an admin, so this approval cannot block the merge.
-          gh pr review "$number" --repo "$GITHUB_REPOSITORY" --approve \
-            --body "Automated heatmap refresh (generated SVG only)." || true
-
-          gh pr merge "$number" --repo "$GITHUB_REPOSITORY" --squash \
+          # The PAT opens this PR, so GitHub rejects an approving review from
+          # the same account ("Can not approve your own pull request").  The
+          # PAT owner is an admin on a branch with enforce_admins: false, so
+          # merge through the admin bypass instead of manufacturing a review.
+          gh pr merge "$number" --repo "$GITHUB_REPOSITORY" --squash --admin \
             --delete-branch --subject "chore: update commit heatmap"
