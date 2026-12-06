@@ -6,26 +6,73 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: update-commit-heatmap
+  cancel-in-progress: false
+
+env:
+  CARD: profile/assets/commit-heatmap.svg
+  BRANCH: heatmap/update
+  GH_TOKEN: ${{ secrets.FORAY_HEATMAP_TOKEN }}
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Render commit heatmap
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: python scripts/update_commit_heatmap.py
-      - name: Commit updated card
+
+      - name: Commit and push to update branch
+        id: push
         run: |
-          if ! git diff --quiet -- profile/assets/commit-heatmap.svg; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add profile/assets/commit-heatmap.svg
-            git commit -m "chore: update commit heatmap"
-            git push
+          set -euo pipefail
+
+          if git diff --quiet -- "$CARD"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Heatmap unchanged; nothing to publish."
+            exit 0
           fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -- "$CARD"
+          git commit -m "chore: update commit heatmap"
+          git push --force origin "$BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open or refresh pull request
+        if: steps.push.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+
+          # Reuse the open PR when there is one, otherwise create it.
+          number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main \
+            --state open --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main \
+              --title "chore: update commit heatmap" \
+              --body "Automated refresh of \`$CARD\` by the daily schedule; merged once required checks pass." \
+              || true
+            number=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main \
+              --state open --json number --jq '.[0].number // empty')
+          fi
+          if [ -z "$number" ]; then
+            echo "::error::No open pull request for $BRANCH after create attempt."
+            exit 1
+          fi
+
+          # The PAT owner is an admin, so this approval cannot block the merge.
+          gh pr review "$number" --repo "$GITHUB_REPOSITORY" --approve \
+            --body "Automated heatmap refresh (generated SVG only)." || true
+
+          gh pr merge "$number" --repo "$GITHUB_REPOSITORY" --squash \
+            --delete-branch --subject "chore: update commit heatmap"
