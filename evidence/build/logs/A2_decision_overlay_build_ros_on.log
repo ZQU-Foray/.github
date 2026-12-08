@@ -1,0 +1,25 @@
+Starting >>> diesel_decision
+--- stderr: diesel_decision
+CMake Error at CMakeLists.txt:86 (find_package):
+  By not providing "Findbehaviortree_cpp.cmake" in CMAKE_MODULE_PATH this
+  project has asked CMake to find a package configuration file provided by
+  "behaviortree_cpp", but CMake did not find one.
+
+  Could not find a package configuration file provided by "behaviortree_cpp"
+  with any of the following names:
+
+    behaviortree_cppConfig.cmake
+    behaviortree_cpp-config.cmake
+
+  Add the installation prefix of "behaviortree_cpp" to CMAKE_PREFIX_PATH or
+  set "behaviortree_cpp_DIR" to a directory containing one of the above
+  files.  If "behaviortree_cpp" provides a separate development package or
+  SDK, be sure it has been installed.
+
+
+---
+Failed   <<< diesel_decision [3.63s, exited with code 1]
+
+Summary: 0 packages finished [5.72s]
+  1 package failed: diesel_decision
+  1 package had stderr output: diesel_decision

@@ -1,0 +1,12 @@
+-- diesel_localization_bringup
+diesel_localization_bringup diesel_localization_core diesel_localization_map diesel_localization_ros 
+-- diesel_localization_ros
+diesel_localization_core diesel_localization_map diesel_localization_ros 
+-- diesel_map
+
+-- diesel_vision_backend
+diesel_platform_core diesel_vision_backend 
+-- diesel_navigation
+diesel_navigation 
+-- diesel_simulation_bringup
+

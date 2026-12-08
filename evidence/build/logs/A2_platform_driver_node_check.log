@@ -1,0 +1,12 @@
+=== 结论：platform 无 ROS 节点入口（grep rclcpp::Node/rclcpp::init 命中 0）===
+=== install 中可执行文件 ===
+install/diesel_platform_core/libexec/diesel_platform_core/diesel-net-helper
+=== hikvision 的 camera_up 目标是否构建 ===
+12:option(DIESEL_BUILD_DRIVER_HIKVISION "Build the driver against Hikvision MVS" OFF)
+16:if(DIESEL_BUILD_DRIVER_HIKVISION)
+42:if(DIESEL_BUILD_DRIVER_HIKVISION)
+105:if(DIESEL_BUILD_DRIVER_HIKVISION)
+137:if(DIESEL_BUILD_DRIVER_HIKVISION)
+196:    if(NOT DIESEL_BUILD_DRIVER_HIKVISION)
+199:            "DIESEL_BUILD_DRIVER_HIKVISION=ON")
+232:    add_executable(diesel_hikvision_up apps/camera_up.cpp)

@@ -1,0 +1,8 @@
+normal           cmd_vel= 60 非零= 18 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+frame_wrong      cmd_vel= 60 非零= 60 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+stamp_zero       cmd_vel= 60 非零= 48 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+stamp_backward   cmd_vel= 60 非零= 37 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+nan_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+far_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+nan_yaw_pose     cmd_vel= 60 非零= 58 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+结束

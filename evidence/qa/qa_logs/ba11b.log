@@ -1,0 +1,11 @@
+Starting >>> diesel_vision_backend
+--- stderr: diesel_vision_backend
+Errors while running CTest
+Output from these tests are in: /home/ryanz/Projects/audit-20261208/work/ws_sentry/build/diesel_vision_backend/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+---
+Finished <<< diesel_vision_backend [1.50s]	[ with test failures ]
+
+Summary: 1 package finished [2.09s]
+  1 package had stderr output: diesel_vision_backend
+  1 package had test failures: diesel_vision_backend

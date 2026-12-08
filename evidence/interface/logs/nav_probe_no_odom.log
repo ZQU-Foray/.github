@@ -1,0 +1,8 @@
+normal           cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+frame_wrong      cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+stamp_zero       cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+stamp_backward   cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+nan_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+far_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+nan_yaw_pose     cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+结束

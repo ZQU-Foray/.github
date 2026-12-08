@@ -1,0 +1,7 @@
+Starting >>> diesel_decision
+Starting >>> diesel_navigation
+Finished <<< diesel_navigation [0.24s]
+[Processing: diesel_decision]
+Finished <<< diesel_decision [48.3s]
+
+Summary: 2 packages finished [48.7s]

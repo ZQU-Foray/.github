@@ -1,0 +1,19 @@
+normal                       expect=ACCEPTED           got=ACCEPTED           PASS 
+backend_monotonic_stamp_adapted expect=STALE              got=STALE              PASS 超龄 1764999950.000000s
+backend_track_defaults_zero  expect=ACCEPTED           got=ACCEPTED           PASS 
+stamp_zero                   expect=STAMP_MISSING      got=STAMP_MISSING      PASS stamp 全零：vision.yaml 要求绝对时间，缺失即无效
+stamp_nanosec_bad            expect=STAMP_MALFORMED    got=STAMP_MALFORMED    PASS nanosec >= 1e9
+frame_id_empty               expect=FRAME_ID_MISSING   got=FRAME_ID_MISSING   PASS frame_id 空串：msg 注释「未知时不得填空串」
+frame_id_camera              expect=FRAME_ID_WRONG     got=FRAME_ID_WRONG     PASS frame_id=camera_optical，世界系必须是 REP-105 map
+stamp_future                 expect=CLOCK_BACKWARD     got=CLOCK_BACKWARD     PASS stamp 在未来
+stamp_stale                  expect=STALE              got=STALE              PASS 超龄 10.000000s
+track_id_255                 expect=TRACK_ID_INVALID   got=TRACK_ID_INVALID   PASS 255 保留为无效轨迹
+confidence_out_of_range      expect=CONFIDENCE_RANGE   got=CONFIDENCE_RANGE   PASS confidence 不在 [0,1]
+xyz_pseudo_origin            expect=XYZ_PSEUDO_ORIGIN  got=XYZ_PSEUDO_ORIGIN  PASS xyz_world 全 0 冒充有效：契约禁止填 0
+xyz_nan_unobservable         expect=ACCEPTED           got=ACCEPTED           PASS 
+command_normal               expect=ACCEPTED           got=ACCEPTED           PASS 
+command_stale                expect=COMMAND_STALE      got=COMMAND_STALE      PASS 指令年龄超限（freshness.max_command_age_s=0.055）
+command_frame_wrong          expect=COMMAND_FRAME      got=COMMAND_FRAME      PASS frame_id 必须是 gimbal，实际 gimbal_link
+command_invalid              expect=COMMAND_INVALID    got=COMMAND_INVALID    PASS valid=false：链路侧必须撤销控制
+
+0 case(s) failed

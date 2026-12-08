@@ -1,0 +1,727 @@
+{
+  "generatedAt": "2026-12-08T13:29:14+08:00",
+  "generatedBy": "python3 evidence/qa/rebuild_index.py",
+  "team": "diesel-audit / t3（证据可重跑性与冲突裁定）",
+  "scope": "审计证据索引：路径 / 性质 / 生成命令 / SHA256。只读他人证据，不含任何改写。",
+  "hashAlgorithm": "sha256",
+  "repoHeads": {
+    "diesel_decision": "63f3560eff9f87bd5e27481127b21eb12f2cb017",
+    "diesel_robots": "3311fe5d11bad7489dc646c24426430300c75d3b",
+    "diesel_localization": "ec3da245e0e129b566ba43bf430cdea88eb616b3",
+    "diesel_simulation": "d5f2145946386876687a56890ba4244e4b7c0942",
+    "diesel_ws": "6f6f88456366c4886116c67a76dd988b0985ebda",
+    "diesel_decision@.repos": "490fde0604bad367d23d590cc27e897907a9b250",
+    "diesel_robots@.repos": "3311fe5d11bad7489dc646c24426430300c75d3b",
+    "diesel_localization@.repos": "7f4d81ac268ef4f6a11e1681a426fe09b32f8a9d",
+    "pb2025_sentry_nav": "5f645d60e8cb88440f0bb44fc63209f136a95a49",
+    "image_common": "28775054b0f85565f2a0213d2ab8a965e848dc5b",
+    "pr8": "c48309ba47cdb37a0ba7e0ef07de7a566fbdc39a"
+  },
+  "counts": {
+    "baseline": 3,
+    "build": 7,
+    "vehicles": 13,
+    "gap": 4,
+    "arch": 1,
+    "interface": 39,
+    "decision": 6,
+    "qa": 4,
+    "qa_own": 13,
+    "work": 3,
+    "reports": 2
+  },
+  "totalEntries": 95,
+  "sections": {
+    "baseline": [
+      {
+        "path": "evidence/build/logs/toolchain.txt",
+        "nature": "三基线同一工具链指纹（OS/内核/gcc/CMake/colcon/rosdep/ROS）",
+        "generatedBy": "bash work/setup_baseline.sh",
+        "sha256": "b9485a70b4ddbfc66226797fa97cb0dcdf79032dd9f1ae294c13e8e1e85a02d7",
+        "bytes": 1094
+      },
+      {
+        "path": "evidence/build/logs/A0_import_repos.log",
+        "nature": "`.repos` 8+34 仓 import（19/19 pin 命中、7 submodule、src 下 45 个 package.xml）",
+        "generatedBy": "bash evidence/build/repro.sh a-import && bash evidence/build/repro.sh a-build && bash evidence/build/repro.sh a-test",
+        "sha256": "e2e4a92f85505d6ee6faae644963cccbf21e868dbd8dacc2cdcfe1f6d9b1d3bd",
+        "bytes": 4867
+      },
+      {
+        "path": "evidence/build/logs/A1_pkglist_src.txt",
+        "nature": "`colcon list --base-paths src` 44 包清单",
+        "generatedBy": "bash evidence/build/repro.sh a-import && bash evidence/build/repro.sh a-build && bash evidence/build/repro.sh a-test",
+        "sha256": "65a6fe010026ee3f9639ab415268847022f1efd3d521b1db2c9994deadfa14c3",
+        "bytes": 885
+      }
+    ],
+    "build": [
+      {
+        "path": "evidence/build/build_matrix.md",
+        "nature": "构建装配矩阵主表（装配矩阵 / 阻断汇总 / 风险）",
+        "generatedBy": "agent 依每日志汇总；逐条复核命令见 repro.sh",
+        "sha256": "d34519174ef6db627121d7d6ee01dd7f782ab2a67b561ca0dc834bb4dc9f1d61",
+        "bytes": 26326
+      },
+      {
+        "path": "evidence/build/findings.json",
+        "nature": "结构化发现（id / severity / evidence / minimal_next_check）；t3 的核对输入",
+        "generatedBy": "agent 依每日志汇总",
+        "sha256": "8b5f025c41c54d602147580e1cd41542f9aa27bcc7663f2b712b17356536307c",
+        "bytes": 26203
+      },
+      {
+        "path": "evidence/build/repro.sh",
+        "nature": "可复跑脚本：a-import / a-build / a-test / b-infantry / c-heavy / d-build-sim / d-launch / d-fix / d-probe",
+        "generatedBy": "—",
+        "sha256": "d30ed2c0dc20566a11531009041a2990be88e1d194c3c942ce96ed94f19c00ea",
+        "bytes": 17804
+      },
+      {
+        "path": "evidence/build/logs/BC_packages_up_to.txt",
+        "nature": "构建包级闭包（回答「能构建到哪一步」的判据）",
+        "generatedBy": "bash evidence/build/repro.sh b-infantry",
+        "sha256": "2211aec39a5355e4390f148e82b4c178c2760c3262459ef2c503973b267f4cc1",
+        "bytes": 388
+      },
+      {
+        "path": "evidence/build/logs/A3_colcon_test.log",
+        "nature": "`colcon test` 全量（2432 tests / 644 failures / 8 包失败 / TEST_EXIT=0）",
+        "generatedBy": "bash evidence/build/repro.sh a-import && bash evidence/build/repro.sh a-build && bash evidence/build/repro.sh a-test",
+        "sha256": "e861b9fb4a36b01fcecc4136c5d5e7e5d6d3e1ded054c2c6e514db1094fb22ac",
+        "bytes": 36476
+      },
+      {
+        "path": "evidence/build/logs/A2_decision_overlay_build.log",
+        "nature": "dev overlay 决策节点 colcon build（BT.CPP 缺失告警）",
+        "generatedBy": "bash work/exp_a2_decision_overlay.sh",
+        "sha256": "54294d1ee52229e4df4bf52639db98b7bb798cdbd97ad40a128b02db53aa1680",
+        "bytes": 170
+      },
+      {
+        "path": "evidence/build/logs/A2_decision_overlay_build_ros_on.log",
+        "nature": "`-DDIESEL_BUILD_ROS=ON` 失败：Could not find \"behaviortree_cpp\"",
+        "generatedBy": "bash work/exp_a2_decision_overlay.sh ros_on",
+        "sha256": "0609aba1ad5118121ba7562da2437f141a55ac64b05a59130e9133a5acfa752e",
+        "bytes": 932
+      }
+    ],
+    "vehicles": [
+      {
+        "path": "evidence/build/logs/A2_localization_sentry.log",
+        "nature": "哨兵本地化无地图：50 Hz、pose_valid=false、state=LOST",
+        "generatedBy": "bash work/exp_a2_localization_sentry.sh",
+        "sha256": "80daef753bf0f97a151838c7ddb3b8d63e6e3bce5ec7fb1a21ebf2a3e7390bd5",
+        "bytes": 2450
+      },
+      {
+        "path": "evidence/build/logs/A2_localization_sentry_mapfixture.log",
+        "nature": "哨兵本地化带地图 fixture",
+        "generatedBy": "bash work/exp_a2_localization_sentry.sh mapfixture",
+        "sha256": "e3cad8a3b27ac40671483990c73a4ce8d3a6f42fc0dabb40a3001ad3ed1ef7f0",
+        "bytes": 2973
+      },
+      {
+        "path": "evidence/build/logs/A2_probe.log",
+        "nature": "哨兵定位节点话题/帧探针",
+        "generatedBy": "bash work/exp_a2_localization_sentry.sh probe",
+        "sha256": "c4cad3ed56038bff86056243186084c1f707f6602958b9e87e3ba56e83d62a90",
+        "bytes": 833
+      },
+      {
+        "path": "evidence/build/logs/B_launch_infantry.log",
+        "nature": "步兵 8/8 构建 + 参数层实起（2 节点 50.008 Hz）",
+        "generatedBy": "bash evidence/build/repro.sh b-infantry",
+        "sha256": "d5d36a52df556372b194ad60c161a904309ca878d3aad0d6d592f57c874d991d",
+        "bytes": 2908
+      },
+      {
+        "path": "evidence/build/logs/C_launch_heavy.log",
+        "nature": "重装参数层实起（49.999 Hz）",
+        "generatedBy": "bash evidence/build/repro.sh c-heavy",
+        "sha256": "c2b666e5a7ff1aea6ff0a667c4f49725124b2332cf2fe8b58bd9613505a5c041",
+        "bytes": 2673
+      },
+      {
+        "path": "evidence/build/logs/D_build_sim_standalone.log",
+        "nature": "仿真 5 包构建（livox gz 插件被跳过的现场）",
+        "generatedBy": "bash evidence/build/repro.sh d-build-sim && bash evidence/build/repro.sh d-launch",
+        "sha256": "c6b6c435889164941fd585905e55bc3df1db8fb9e3c9cb813153692441a93e67",
+        "bytes": 409
+      },
+      {
+        "path": "evidence/build/logs/D_build_sim_livox_fixed2.log",
+        "nature": "补 livox_ros_driver2 前缀后重构建插件",
+        "generatedBy": "bash evidence/build/repro.sh d-build-sim && bash evidence/build/repro.sh d-launch 的 d-fix 段",
+        "sha256": "b2342cf60f7480071d7c365af19cb24cb1210aa9a23ac142ea098b70fc7683d4",
+        "bytes": 136
+      },
+      {
+        "path": "evidence/build/logs/D_launch_navsim.log",
+        "nature": "navsim 首启：`[Err] Failed to load system plugin [LivoxMid360System]`",
+        "generatedBy": "bash evidence/build/repro.sh d-build-sim && bash evidence/build/repro.sh d-launch",
+        "sha256": "fd40c08867bcdbf1f5c8336856c6ab0ea68812154cb8358fccc96b5861365dfc",
+        "bytes": 107930
+      },
+      {
+        "path": "evidence/build/logs/D_launch_navsim_fixed.log",
+        "nature": "navsim 修复后：map→odom 缺失、controller_server 超时",
+        "generatedBy": "bash evidence/build/repro.sh d-build-sim && bash evidence/build/repro.sh d-launch",
+        "sha256": "65d57d13bb47c6863dcdc93017b70d787ed4d7d7242ae1432c65055a5822d12b",
+        "bytes": 55701
+      },
+      {
+        "path": "evidence/build/logs/D_topiclist.log",
+        "nature": "话题清单 + QoS + 发布者矩阵",
+        "generatedBy": "bash evidence/build/repro.sh d-build-sim && bash evidence/build/repro.sh d-launch",
+        "sha256": "70c279af619adfb25b3fce616a198242a2daec5ed094811b69ae1ff371552118",
+        "bytes": 52592
+      },
+      {
+        "path": "evidence/build/logs/D_probe.log",
+        "nature": "修复后探针（旧版，留档）",
+        "generatedBy": "bash evidence/build/repro.sh d-build-sim && bash evidence/build/repro.sh d-launch",
+        "sha256": "d5bb67fec179787ec0f41497b01ea0adf1b3e5c8f32c58c8aea83b85fe779c11",
+        "bytes": 1544
+      },
+      {
+        "path": "evidence/build/logs/D_probe_final.log",
+        "nature": "修复后探针：/clock 418–421 msg/s、/livox/lidar 8.17–8.32 Hz",
+        "generatedBy": "bash evidence/build/repro.sh d-build-sim && bash evidence/build/repro.sh d-launch",
+        "sha256": "bf68a7aced5c62fdefb7cc582bbd00d3abaa2f9fa71e300b0930729ce3d67802",
+        "bytes": 38215
+      },
+      {
+        "path": "evidence/build/logs/D_accept.log",
+        "nature": "**修复前**那轮 accept.py 留档：ready 段仅 rclpy traceback，livox frames=0 FAIL",
+        "generatedBy": "bash evidence/build/repro.sh d-launch（修复前）",
+        "sha256": "a2cc8944f1db2cb590411419df4d746ea4342ff187a3d834597cd4c08789c257",
+        "bytes": 1048
+      }
+    ],
+    "gap": [
+      {
+        "path": "evidence/gap/gap_matrix.md",
+        "nature": "171 条差距表（L/D/W/R/S/X 编号，含证据路径与判定）",
+        "generatedBy": "agent 依 gap_matrix 编号规则汇总",
+        "sha256": "681371ed028694cb963bdf83eea39b69e7977230e5be66ce7060766364cbb18b",
+        "bytes": 40630
+      },
+      {
+        "path": "evidence/gap/cross_check.md",
+        "nature": "跨仓口径交叉核对（X-1..X-n）",
+        "generatedBy": "agent 汇总",
+        "sha256": "f906801aa1b71b3fba2ba97601bc3b9a05f3ee639801d9bc697aa0ace278321c",
+        "bytes": 9358
+      },
+      {
+        "path": "evidence/gap/release_gap.md",
+        "nature": "发布缺口（R 编号）",
+        "generatedBy": "agent 汇总",
+        "sha256": "7fe7396a5d558bdbc1f98b8e4653e7284b1ecfa7a9b74ca444c5e772c4cecbb8",
+        "bytes": 15245
+      },
+      {
+        "path": "evidence/gap/doc_drift.md",
+        "nature": "文档漂移（D 编号）",
+        "generatedBy": "agent 汇总",
+        "sha256": "7089a5962407616746eb52eba4b224dc6fbad71cb56b983be6d26febc14e15cc",
+        "bytes": 18082
+      }
+    ],
+    "arch": [
+      {
+        "path": "evidence/arch/arch_findings.md",
+        "nature": "架构取证（分层 / 装配入口 / 依赖方向）",
+        "generatedBy": "agent 架构分析",
+        "sha256": "d249eda11c9076b642020812f9f314ed2ac990bdc99cf39a853dfb8e84fd8c02",
+        "bytes": 9896
+      }
+    ],
+    "interface": [
+      {
+        "path": "evidence/interface/interface_matrix.md",
+        "nature": "跨模块接口一致性矩阵（Q4 主证）",
+        "generatedBy": "agent 汇总 + bash evidence/interface/repro.sh",
+        "sha256": "37e1ff6174d798d62ab3e1878faebcc7add42780ab234d08ec3212ace8f3677f",
+        "bytes": 68055
+      },
+      {
+        "path": "evidence/interface/contract_findings.md",
+        "nature": "接口契约缺陷清单",
+        "generatedBy": "agent 汇总",
+        "sha256": "ae7746ce5bf283f724d03b9333c0173e775b6cdb5f707477bbb8bc2f50fdd446",
+        "bytes": 47705
+      },
+      {
+        "path": "evidence/interface/repro.sh",
+        "nature": "接口实验复跑脚本",
+        "generatedBy": "—",
+        "sha256": "26cf855ff768d9924d037dc37550e126664604752f9e3ae1bf5ddb5e34ec048d",
+        "bytes": 6129
+      },
+      {
+        "path": "evidence/interface/logs/build_iface_msgs.log",
+        "nature": "msgs 隔离构建",
+        "generatedBy": "bash evidence/interface/repro.sh",
+        "sha256": "85de3536cc38a5622d00485ab5457febd8c4aab9e4d04c4f3f6e404730922d85",
+        "bytes": 107
+      },
+      {
+        "path": "evidence/interface/logs/gen_lower_link_regen.log",
+        "nature": "lower_link 生成物一致性（IDL vs 头文件回环）",
+        "generatedBy": "bash evidence/interface/repro.sh",
+        "sha256": "03282961acdd91ad46516fbff545e8a4e681e48c5ec9c93808a8757e40795b6f",
+        "bytes": 121
+      },
+      {
+        "path": "evidence/interface/logs/gen_vision_regen.log",
+        "nature": "vision 前后端生成物一致性",
+        "generatedBy": "bash evidence/interface/repro.sh",
+        "sha256": "b5ea88600147597f675a094e81b94443e2ee33344fb56a8ccf2873bea06c41df",
+        "bytes": 121
+      },
+      {
+        "path": "evidence/interface/logs/gen_vision_diff.log",
+        "nature": "vision 生成物 diff 结果",
+        "generatedBy": "bash evidence/interface/repro.sh",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "evidence/interface/logs/exp_decision_build.log",
+        "nature": "决策层接口消费实验构建",
+        "generatedBy": "bash evidence/interface/repro.sh",
+        "sha256": "48aae8f3eb4da7b4f5d4ef4afa1ee35e4f4bb50880aaf89351d6548da051d1bb",
+        "bytes": 932
+      },
+      {
+        "path": "evidence/interface/logs/exp_backend_pipeline.log",
+        "nature": "后端流水线 C++ 消费实验",
+        "generatedBy": "bash evidence/interface/repro.sh",
+        "sha256": "1b958e76beb12e2ec520a66a92bcdb5112df266c1478134c904464a84dc67520",
+        "bytes": 862
+      },
+      {
+        "path": "evidence/interface/logs/exp_vision_contract_consumer.log",
+        "nature": "视觉契约 C++ 消费者实验结果",
+        "generatedBy": "bash evidence/interface/repro.sh",
+        "sha256": "4fb574825f6a9720c1a9346e9db6ed03f8d861c16d5b9f15627970c39a132caf",
+        "bytes": 1937
+      },
+      {
+        "path": "evidence/interface/logs/nav_experiments_all.log",
+        "nature": "导航接口 6 场景全量实验",
+        "generatedBy": "bash evidence/interface/repro.sh",
+        "sha256": "b4d0373a4d3adada450ad035d8f912733b0bb69e41b27962c309cdc61a1246d9",
+        "bytes": 26201
+      },
+      {
+        "path": "evidence/interface/logs/nav_experiments_summary.log",
+        "nature": "导航接口 6 场景汇总判定",
+        "generatedBy": "bash evidence/interface/repro.sh",
+        "sha256": "c8508f9629d432595d8e44ad86d857d7b612a3917d7e57a787a45c9d0a99efe4",
+        "bytes": 29
+      },
+      {
+        "path": "evidence/interface/logs/emitter_healthy.log",
+        "nature": "接口场景 `healthy`：伪造 odom 发射器",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 healthy）",
+        "sha256": "d11a235600dbe3cf875f173c4070485ca0957fc6890a5944b22714539a30c6da",
+        "bytes": 1831
+      },
+      {
+        "path": "evidence/interface/logs/nav_node_healthy.log",
+        "nature": "接口场景 `healthy`：被测导航节点日志",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 healthy）",
+        "sha256": "857a48d425953adcb96b0063fda1d96faca7513fd1b6fbc8cbaaf879c2020991",
+        "bytes": 34962
+      },
+      {
+        "path": "evidence/interface/logs/nav_probe_healthy.log",
+        "nature": "接口场景 `healthy`：话题探针（QoS/帧/时间戳）",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 healthy）",
+        "sha256": "07504fe239943702c27066b26ab9c6e893e084dcdcf239e9f02cd05a75d03bc8",
+        "bytes": 651
+      },
+      {
+        "path": "evidence/interface/logs/emitter_nan_yaw.log",
+        "nature": "接口场景 `nan_yaw`：伪造 odom 发射器",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 nan_yaw）",
+        "sha256": "d11a235600dbe3cf875f173c4070485ca0957fc6890a5944b22714539a30c6da",
+        "bytes": 1831
+      },
+      {
+        "path": "evidence/interface/logs/nav_node_nan_yaw.log",
+        "nature": "接口场景 `nan_yaw`：被测导航节点日志",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 nan_yaw）",
+        "sha256": "aba71cbda98c51bbbe8263928a5f3617321f126fa9ffa6b2b494fa3db7260aac",
+        "bytes": 34955
+      },
+      {
+        "path": "evidence/interface/logs/nav_probe_nan_yaw.log",
+        "nature": "接口场景 `nan_yaw`：话题探针（QoS/帧/时间戳）",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 nan_yaw）",
+        "sha256": "7d43582f1deff83ee79d79c05a376847e5d4a955b5a249b3475702d5043e3205",
+        "bytes": 651
+      },
+      {
+        "path": "evidence/interface/logs/emitter_no_odom.log",
+        "nature": "接口场景 `no_odom`：伪造 odom 发射器",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 no_odom）",
+        "sha256": "d11a235600dbe3cf875f173c4070485ca0957fc6890a5944b22714539a30c6da",
+        "bytes": 1831
+      },
+      {
+        "path": "evidence/interface/logs/nav_node_no_odom.log",
+        "nature": "接口场景 `no_odom`：被测导航节点日志",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 no_odom）",
+        "sha256": "4ad94fe1c03c32efe72789ad546df243f31a2895a7c4d5f4f95d22451ed72d2d",
+        "bytes": 30269
+      },
+      {
+        "path": "evidence/interface/logs/nav_probe_no_odom.log",
+        "nature": "接口场景 `no_odom`：话题探针（QoS/帧/时间戳）",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 no_odom）",
+        "sha256": "bf7116db9bad12fb4f2584940dfa1b3153eb01e7377bfb9e5d355256f32ac290",
+        "bytes": 651
+      },
+      {
+        "path": "evidence/interface/logs/emitter_odom_stamp_ahead.log",
+        "nature": "接口场景 `odom_stamp_ahead`：伪造 odom 发射器",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 odom_stamp_ahead）",
+        "sha256": "d11a235600dbe3cf875f173c4070485ca0957fc6890a5944b22714539a30c6da",
+        "bytes": 1831
+      },
+      {
+        "path": "evidence/interface/logs/nav_node_odom_stamp_ahead.log",
+        "nature": "接口场景 `odom_stamp_ahead`：被测导航节点日志",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 odom_stamp_ahead）",
+        "sha256": "ce305b4c0823db44cedea0cc6ad6a6232319b31c3d648a2890dd7db3f02172cd",
+        "bytes": 35026
+      },
+      {
+        "path": "evidence/interface/logs/nav_probe_odom_stamp_ahead.log",
+        "nature": "接口场景 `odom_stamp_ahead`：话题探针（QoS/帧/时间戳）",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 odom_stamp_ahead）",
+        "sha256": "1e2ff2bdeaec306ae7473ee5380c9a02c4772fd7d877f18d365ee3ebc5636996",
+        "bytes": 651
+      },
+      {
+        "path": "evidence/interface/logs/emitter_odom_stops.log",
+        "nature": "接口场景 `odom_stops`：伪造 odom 发射器",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 odom_stops）",
+        "sha256": "efe361b87083e4071252b1ffd49704da3c3bc882cd9ad5000f9ccea6b695dc4e",
+        "bytes": 1974
+      },
+      {
+        "path": "evidence/interface/logs/nav_node_odom_stops.log",
+        "nature": "接口场景 `odom_stops`：被测导航节点日志",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 odom_stops）",
+        "sha256": "e6c6d87f37995d5d6849f90a9eeafa0b016668a0fbdc9d5eadb11f6a062dc1e2",
+        "bytes": 35026
+      },
+      {
+        "path": "evidence/interface/logs/nav_probe_odom_stops.log",
+        "nature": "接口场景 `odom_stops`：话题探针（QoS/帧/时间戳）",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 odom_stops）",
+        "sha256": "7d43582f1deff83ee79d79c05a376847e5d4a955b5a249b3475702d5043e3205",
+        "bytes": 651
+      },
+      {
+        "path": "evidence/interface/logs/emitter_odom_wrong_frame.log",
+        "nature": "接口场景 `odom_wrong_frame`：伪造 odom 发射器",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 odom_wrong_frame）",
+        "sha256": "d11a235600dbe3cf875f173c4070485ca0957fc6890a5944b22714539a30c6da",
+        "bytes": 1831
+      },
+      {
+        "path": "evidence/interface/logs/nav_node_odom_wrong_frame.log",
+        "nature": "接口场景 `odom_wrong_frame`：被测导航节点日志",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 odom_wrong_frame）",
+        "sha256": "8fb3b6593e4e0157ca8c234ecb00228a8c1833fb995ed6c50419cedd2345cd07",
+        "bytes": 35026
+      },
+      {
+        "path": "evidence/interface/logs/nav_probe_odom_wrong_frame.log",
+        "nature": "接口场景 `odom_wrong_frame`：话题探针（QoS/帧/时间戳）",
+        "generatedBy": "bash evidence/interface/repro.sh（场景 odom_wrong_frame）",
+        "sha256": "7d43582f1deff83ee79d79c05a376847e5d4a955b5a249b3475702d5043e3205",
+        "bytes": 651
+      },
+      {
+        "path": "evidence/interface/experiments/nav_goal_producer.py",
+        "nature": "接口实验源码（实验即代码，随 repro.sh 执行）",
+        "generatedBy": "—",
+        "sha256": "161c83ad3ef9e693f63b9df80669217e91e53bcfa5b661919018f1295499938c",
+        "bytes": 4868
+      },
+      {
+        "path": "evidence/interface/experiments/nav_pose_emitter.py",
+        "nature": "接口实验源码（实验即代码，随 repro.sh 执行）",
+        "generatedBy": "—",
+        "sha256": "d31bf54b55b74ac873c081bbd3b3415c5bdc06d2035f79ddfe6a29cf7fb0d890",
+        "bytes": 3922
+      },
+      {
+        "path": "evidence/interface/experiments/probe_qos.py",
+        "nature": "接口实验源码（实验即代码，随 repro.sh 执行）",
+        "generatedBy": "—",
+        "sha256": "ea9cc7e4d6f29cf9c678d47df9d8960dab39c1a1aa0d19d677844ab7f12f25cd",
+        "bytes": 977
+      },
+      {
+        "path": "evidence/interface/experiments/run_backend_pipeline.cpp",
+        "nature": "接口实验源码（实验即代码，随 repro.sh 执行）",
+        "generatedBy": "—",
+        "sha256": "b25074f06ac5b65e62439528c0ab11024a03d2635fece44d2f18b82569c0a751",
+        "bytes": 7300
+      },
+      {
+        "path": "evidence/interface/experiments/run_backend_pipeline.sh",
+        "nature": "接口实验源码（实验即代码，随 repro.sh 执行）",
+        "generatedBy": "—",
+        "sha256": "836958a87b79bf725601f716ca7f606c2f83dbd327c579d8aa5048ba6b1718bf",
+        "bytes": 751
+      },
+      {
+        "path": "evidence/interface/experiments/run_cpp_vision_consumer.sh",
+        "nature": "接口实验源码（实验即代码，随 repro.sh 执行）",
+        "generatedBy": "—",
+        "sha256": "902d59493fffe1774306076b3264ad7951e153ca1fd744e2ac80484bc02fe172",
+        "bytes": 760
+      },
+      {
+        "path": "evidence/interface/experiments/run_decision_experiments.sh",
+        "nature": "接口实验源码（实验即代码，随 repro.sh 执行）",
+        "generatedBy": "—",
+        "sha256": "c7a3fe223d2263dd3a2b5f10219674ee6d107c337cab8b8b8e47238884cede16",
+        "bytes": 2287
+      },
+      {
+        "path": "evidence/interface/experiments/run_nav_experiments.sh",
+        "nature": "接口实验源码（实验即代码，随 repro.sh 执行）",
+        "generatedBy": "—",
+        "sha256": "6bc3a11c10f8e965b9662ba200ca7495083d2fdd475b3f70908f67cf07ff4c21",
+        "bytes": 2429
+      },
+      {
+        "path": "evidence/interface/experiments/vision_contract_consumer.cpp",
+        "nature": "接口实验源码（实验即代码，随 repro.sh 执行）",
+        "generatedBy": "—",
+        "sha256": "5566324c3d72b36f265d4da31417122033d0939ab13002adb9deb57ec01ac27f",
+        "bytes": 8061
+      }
+    ],
+    "decision": [
+      {
+        "path": "evidence/decision_humble_evidence.md",
+        "nature": "主审亲验：Humble 下补 BT.CPP 4.11.1 构建决策节点 + 冒烟",
+        "generatedBy": "见文件内命令（work/dec_humble_*）",
+        "sha256": "689b8925df5b664ad4eb74bc38546c1412ed3be10aabe50b5dad1e011c232970",
+        "bytes": 2114
+      },
+      {
+        "path": "evidence/dec_humble_build.log",
+        "nature": "决策节点 colcon build（Summary: 2 packages finished [48.7s]）",
+        "generatedBy": "见 decision_humble_evidence.md",
+        "sha256": "bc247a0f4c5b40c5f2840d3a5b06ac471fd43e27695083eb8be028dccd0caaf5",
+        "bytes": 204
+      },
+      {
+        "path": "evidence/dec_humble_launch.log",
+        "nature": "`diesel_decision_node` 冒烟（/decision/prototype_status 5 Hz）",
+        "generatedBy": "见 decision_humble_evidence.md",
+        "sha256": "b248426d91e3be08aa6e84c2f43c07fa5f9c778cb76f19013a5271918035e4b2",
+        "bytes": 2196
+      },
+      {
+        "path": "evidence/dec_humble_launch2.log",
+        "nature": "决策节点二次冒烟",
+        "generatedBy": "见 decision_humble_evidence.md",
+        "sha256": "95c9781e5194415e3a0f5d8b437553757438008cf5c94481f177ddd220759d38",
+        "bytes": 2196
+      },
+      {
+        "path": "evidence/dec_node_only.log",
+        "nature": "仅决策节点 RUNPATH/依赖探测",
+        "generatedBy": "见 decision_humble_evidence.md",
+        "sha256": "f7bf27ceab66e2731131b2ff0bdc6ef6284a8363ff9b4c087a9a8dcc47f66a5d",
+        "bytes": 171
+      },
+      {
+        "path": "evidence/dec_mock_only.log",
+        "nature": "mock 后端探测（空输出）",
+        "generatedBy": "见 decision_humble_evidence.md",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    ],
+    "qa": [
+      {
+        "path": "evidence/qa/verification_log.md",
+        "nature": "evidence 可重跑性核对：findings.json 全部 13 条 high 均有「重跑成功 / 无法重跑 / 结论不成立」结论",
+        "generatedBy": "python3 evidence/qa/rebuild_index.py（本文件由核对员手写，脚本只索引）",
+        "sha256": "892e25e6651da553e62aed74ec1f8be8156f06eda5bd2cc4cbd6de9eb5adce21",
+        "bytes": 33164
+      },
+      {
+        "path": "evidence/qa/cross_conflicts.md",
+        "nature": "gap / build / arch / BRIEF 交叉冲突与裁定（C-1..C-12）",
+        "generatedBy": "同上",
+        "sha256": "9d6bbabe58548c5c934f301a4b99fef3c6da9d7f386ec19ece9d723c1ca9e69e",
+        "bytes": 18739
+      },
+      {
+        "path": "evidence/qa/rebuild_index.py",
+        "nature": "本索引的生成脚本",
+        "generatedBy": "—",
+        "sha256": "ef6fd3754727b8e27c8adb92e2a38b57cdd6ad4c77b13d174ec805e77377eb6d",
+        "bytes": 15788
+      },
+      {
+        "path": "evidence/qa/evidence_index.json",
+        "nature": "本索引（路径 / 性质 / 生成命令 / SHA256）",
+        "generatedBy": "python3 evidence/qa/rebuild_index.py",
+        "sha256": "5a27f7cabef24e4dd1dd329485527e6cfba5fec92b55a3acf9c304374e140023",
+        "bytes": 34340
+      }
+    ],
+    "qa_own": [
+      {
+        "path": "evidence/qa/qa_logs/ba01_pkglist_repos.txt",
+        "nature": "`git archive 490fde0 / 3311fe5` 后按 `<name>` 统计 package.xml（11 个，其中 diesel_decision/diesel_robots 为 0）",
+        "generatedBy": "git -C work/ws_sentry/src/diesel_decision archive 490fde0 | tar -x -C <tmp>; 同 robots@3311fe5; 逐包读取 <name> 后 `colcon list`",
+        "sha256": "1727f514c268eb13b5c717f63f38b33502e69460bcd21ecac440e902162819f0",
+        "bytes": 962
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba02_build.log",
+        "nature": "dev_head 主仓 colcon build（diesel_decision 无 overlay）",
+        "generatedBy": "bash -c \"source /opt/ros/humble/setup.bash; cd work/dev_head/diesel_decision; colcon build --build-base …/ba02/build --install-base …/ba02/install\"",
+        "sha256": "5fd00d3c06f12c5375afe09d699ec156ec9c8db3e5a637b0b0533770f6866b71",
+        "bytes": 103
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba03_build_ros_on.log",
+        "nature": "决策 overlay `-DDIESEL_BUILD_ROS=ON`（无 BT4 前缀）→ CMake Error at CMakeLists.txt:86",
+        "generatedBy": "bash -c \"colcon build --cmake-args -DDIESEL_BUILD_ROS=ON\"（关键片段存档）",
+        "sha256": "9339124252c20cc76b2b5c2974e14ed8b795953d2c1ceec0a72030725e1d9789",
+        "bytes": 932
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba03_build_ros_on_bt4.log",
+        "nature": "决策 overlay + BT.CPP 4.11.1 前缀 → Summary: 1 package finished [27.2s]（rc=0）",
+        "generatedBy": "colcon build --cmake-args -DDIESEL_BUILD_ROS=ON -DCMAKE_PREFIX_PATH=work/dec_humble/prefix/bt4 -Dbehaviortree_cpp_DIR=…/lib/cmake/behaviortree_cpp",
+        "sha256": "cea7d7f17f5ee2dfeac303518e18fce7b7612df7a9864f80779d759f2c282640",
+        "bytes": 103
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba03_ctest_env_matrix.log",
+        "nature": "dec_humble 的 ctest 在 LD_LIBRARY_PATH 三种情形下的结果（A: 5 failed / B: 9 全过 / C: 5 failed）",
+        "generatedBy": "cd work/dec_humble/build/diesel_decision; env -u LD_LIBRARY_PATH ctest | LD_LIBRARY_PATH=<native> ctest | LD_LIBRARY_PATH=<bt4> ctest",
+        "sha256": "43ecbf7a5ef782d8233d53d663009a18ebb0d3971869fe18838f1935966519da",
+        "bytes": 1999
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba03_ctest_dec_humble.log",
+        "nature": "早先一版 ctest 尾部输出（已被 env_matrix 覆盖，留作过程痕迹）",
+        "generatedBy": "ctest | tail -4",
+        "sha256": "e8810ca9a81220098545437b6437920c2a676367fc89378c0257e4a81e2705bc",
+        "bytes": 284
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba04_hz.log",
+        "nature": "`ros2 topic hz /localization/state`：average rate 49.989–49.998",
+        "generatedBy": "ros2 run diesel_localization_ros localization_node + map_server_node（无 map_manifest）; ros2 topic hz",
+        "sha256": "0e57c993b412dafc4dc0a35198444200485be8d5768fa5bf47ef701ab03f2cda",
+        "bytes": 455
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba04_launch.log",
+        "nature": "无地图本地化 launch 输出（map 服务不可用、参数打印）",
+        "generatedBy": "同上（launch 端）",
+        "sha256": "571f1f1ba4b89f73d7e320d177c2cfe25e0e1d67073f8672cee06b1c350c543d",
+        "bytes": 2527
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba04_echo_head.txt",
+        "nature": "`ros2 topic echo /localization/state` 前三帧（pose_valid=false / state=3 / reason=map unavailable）",
+        "generatedBy": "ros2 topic echo /localization/state | head -c 3000",
+        "sha256": "d8888555b4d49e316142edb5b1524326f7f02a459a2135eb4d647b50b6feff47",
+        "bytes": 3000
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba04_tf.log",
+        "nature": "`tf2_echo map odom` 输出（0 字节 = 无变换）",
+        "generatedBy": "ros2 run tf2_ros tf2_echo map odom（15 s 超时）",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba07_fatal_stderr.log",
+        "nature": "diesel_sim_livox 改为 FATAL_ERROR 后的 stderr（CMake Error at CMakeLists.txt:41）",
+        "generatedBy": "把副本里 `message(STATUS \"未找到 ${_pkg}，跳过 …\")` 改为 message(FATAL_ERROR …) 后 colcon build",
+        "sha256": "4f933e7330edb993879890572f10b3fcc71f69d4620e24250fb9ab5ab1dd0e44",
+        "bytes": 151
+      },
+      {
+        "path": "evidence/qa/qa_logs/ba11b.log",
+        "nature": "`colcon test --packages-select diesel_vision_backend`：`[ with test failures ]` 但 exit 0",
+        "generatedBy": "source /opt/ros/humble/setup.bash; cd work/ws_sentry; colcon test --packages-select diesel_vision_backend",
+        "sha256": "0cb17019ca5e484ff6fa3f74296d349835fba085bc0e88814e64c53ade8711a9",
+        "bytes": 530
+      },
+      {
+        "path": "evidence/qa/qa_logs/dec_node_rerun.log",
+        "nature": "决策节点独立复跑两轮：`/decision/prototype_status` 19.996 / 20.002 Hz，首帧 skill=Hold reason=InvalidWorld",
+        "generatedBy": "source /opt/ros/humble/setup.bash; export LD_LIBRARY_PATH=$R/prefix/bt4/lib:$R/install/diesel_decision/lib:…; export AMENT_PREFIX_PATH=$R/install/diesel_decision:$R/install/diesel_navigation:…; ros2 run diesel_decision diesel_decision_node & ros2 topic hz /decision/prototype_status",
+        "sha256": "fa0ce0bd75b237019d46f8d553fa919df1cb556a6d5a52ea43682e6cfb1d19f0",
+        "bytes": 552
+      }
+    ],
+    "work": [
+      {
+        "path": "evidence/work/ci_runs_diesel_ws.txt",
+        "nature": "diesel_ws 远端 CI 运行记录",
+        "generatedBy": "gh run list（见 report/BRIEF.md）",
+        "sha256": "495f195bfe6462cd2f8aacf074fd292d33d514da55333e37524cb4caba505182",
+        "bytes": 843
+      },
+      {
+        "path": "evidence/work/log_integration_47776246112.txt",
+        "nature": "CI job 47776246112 集成日志",
+        "generatedBy": "gh run view --log 47776246112",
+        "sha256": "e2c3d63326dc9c50dc3c5eb3d5a12ba81336ddb3d0f6102947b1eb9d6d1d4bf0",
+        "bytes": 1359959
+      },
+      {
+        "path": "evidence/work/iface_decision_ws",
+        "nature": "决策接口实验工作区（本索引只登记目录，不深入 build/install）",
+        "generatedBy": "bash evidence/interface/repro.sh",
+        "sha256": "6280c261a910f9635b65dc1b620161c30c21d70ff771a65d4048dbd3b4820b1b",
+        "bytes": null,
+        "kind": "directory",
+        "fileCount": 423,
+        "note": "目录形式登记：sha256 = 相对路径清单摘要（不含文件内容）"
+      }
+    ],
+    "reports": [
+      {
+        "path": "report/BRIEF.md",
+        "nature": "写作要求与「主审已复现并确认的关键事实」",
+        "generatedBy": "—",
+        "sha256": "cf6ec196d9054eca55c454bd6400b2fd3d944e48c88b05f75eb2d9ed0ac627af",
+        "bytes": 5892
+      },
+      {
+        "path": "report/outline.md",
+        "nature": "报告大纲",
+        "generatedBy": "—",
+        "sha256": "56b7ea31991d8079ccc7b453c752447d3a2b56039b65b9892e83a1be282c1afc",
+        "bytes": 254
+      }
+    ]
+  },
+  "_selfNote": "本文件自身那一条的 SHA256 反映上一版内容（自引用限制），以重跑本脚本后 SHA 稳定为准。"
+}

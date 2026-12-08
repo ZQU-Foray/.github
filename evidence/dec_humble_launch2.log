@@ -1,0 +1,24 @@
+[INFO] [launch]: All log files can be found below /home/ryanz/.ros/log/2026-12-08-12-23-01-103689-RyanPC-1749359
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [diesel_decision_node-1]: process started with pid [1749360]
+[INFO] [diesel_mock_world-2]: process started with pid [1749362]
+[diesel_decision_node-1] [INFO] [1796703781.201187806] [diesel_decision_node]: M1 prototype runtime started: mock navigation
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [diesel_mock_world-2]: sending signal 'SIGINT' to process[diesel_mock_world-2]
+[INFO] [diesel_decision_node-1]: sending signal 'SIGINT' to process[diesel_decision_node-1]
+[diesel_decision_node-1] [INFO] [1796703825.754858082] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[diesel_mock_world-2] Traceback (most recent call last):
+[diesel_mock_world-2]   File "/home/ryanz/Projects/audit-20261208/work/dec_humble/install/diesel_decision/lib/diesel_decision/diesel_mock_world", line 73, in <module>
+[diesel_decision_node-1] [INFO] [1796703825.758585848] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[diesel_mock_world-2]     main()
+[diesel_mock_world-2]   File "/home/ryanz/Projects/audit-20261208/work/dec_humble/install/diesel_decision/lib/diesel_decision/diesel_mock_world", line 67, in main
+[diesel_mock_world-2]     node.destroy_node()
+[diesel_mock_world-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[diesel_mock_world-2]     self.destroy_service(self._services[0])
+[diesel_mock_world-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[diesel_mock_world-2]     service.destroy()
+[diesel_mock_world-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[diesel_mock_world-2]     self.__service.destroy_when_not_in_use()
+[diesel_mock_world-2] KeyboardInterrupt
+[ERROR] [diesel_mock_world-2]: process has died [pid 1749362, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/dec_humble/install/diesel_decision/lib/diesel_decision/diesel_mock_world --ros-args'].
+[INFO] [diesel_decision_node-1]: process has finished cleanly [pid 1749360]

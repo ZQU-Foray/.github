@@ -1,0 +1,22 @@
+PrototypeDecision.idl
+PrototypeDecision.msg
+PrototypeWorld.idl
+PrototypeWorld.msg
+=== hz ===
+average rate: 20.002
+	min: 0.050s max: 0.050s std dev: 0.00006s window: 21
+average rate: 20.001
+	min: 0.050s max: 0.050s std dev: 0.00008s window: 41
+=== echo once ===
+header:
+  stamp:
+    sec: 1796707677
+    nanosec: 276378292
+  frame_id: ''
+skill: Hold
+effective_skill: Hold
+reason: InvalidWorld
+dispatch_reason: InvalidWorld
+skill_failures: 0
+=== node ===
+[INFO] [1796707666.576122766] [diesel_decision_node]: M1 prototype runtime started: mock navigation

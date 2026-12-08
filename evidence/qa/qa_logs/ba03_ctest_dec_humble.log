@@ -1,0 +1,4 @@
+	  9 - diesel_central_zone_test (Failed)
+Errors while running CTest
+Output from these tests are in: /home/ryanz/Projects/audit-20261208/work/dec_humble/build/diesel_decision/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.

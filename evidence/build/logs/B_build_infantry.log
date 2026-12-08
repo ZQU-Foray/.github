@@ -1,0 +1,91 @@
+Starting >>> diesel_localization_core
+Starting >>> diesel_platform_core
+--- stderr: diesel_localization_core
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+
+
+---
+Finished <<< diesel_localization_core [23.7s]
+Starting >>> diesel_localization_map
+--- stderr: diesel_platform_core
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+
+
+---
+Finished <<< diesel_platform_core [24.6s]
+Starting >>> diesel_platform_driver_hikvision
+Starting >>> diesel_platform_driver_livox
+--- stderr: diesel_platform_driver_livox
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DIESEL_BUILD_DRIVER_HIKVISION
+
+
+---
+Finished <<< diesel_platform_driver_livox [11.8s]
+--- stderr: diesel_platform_driver_hikvision
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DIESEL_BUILD_DRIVER_LIVOX
+
+
+---
+Finished <<< diesel_platform_driver_hikvision [14.3s]
+--- stderr: diesel_localization_map
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+
+
+---
+Finished <<< diesel_localization_map [32.4s]
+Starting >>> diesel_localization_ros
+Starting >>> diesel_localization_relocalization
+--- stderr: diesel_localization_relocalization
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+
+
+---
+Finished <<< diesel_localization_relocalization [14.7s]
+--- stderr: diesel_localization_ros
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+
+
+---
+[Processing: diesel_localization_ros]
+Finished <<< diesel_localization_ros [1min 12s]
+Starting >>> diesel_localization_bringup
+--- stderr: diesel_localization_bringup
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+
+
+---
+Finished <<< diesel_localization_bringup [1.37s]
+
+Summary: 8 packages finished [2min 10s]
+  8 packages had stderr output: diesel_localization_bringup diesel_localization_core diesel_localization_map diesel_localization_relocalization diesel_localization_ros diesel_platform_core diesel_platform_driver_hikvision diesel_platform_driver_livox
+rc=0

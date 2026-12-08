@@ -1,0 +1,27 @@
+=== nodes ===
+/diesel_localization
+/diesel_map_server
+/transform_listener_impl_5fef19f4c7f0
+=== /localization/map_meta ===
+header:
+  stamp:
+    sec: 1796703520
+    nanosec: 877865070
+  frame_id: map
+version: '1.0'
+origin:
+  x: -6.0
+  y: -4.0
+  z: 0.0
+resolution: 0.05
+width: 240
+=== /localization/state ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1796703538
+    nanosec: 38742977
+  frame_id: map
+=== /tf echo ===

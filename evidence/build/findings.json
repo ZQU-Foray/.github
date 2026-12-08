@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "workstream": "构建与装配",
+    "executor": "构建与装配工作流（非主审）",
+    "date": "2026-12-08T12:09:16+08:00",
+    "host": "Ubuntu 22.04.5 LTS / kernel 6.8.0-149 / 24 cores / ROS 2 Humble",
+    "isolated_dir": "/home/ryanz/Projects/audit-20261208/work",
+    "evidence_dir": "/home/ryanz/Projects/audit-20261208/evidence/build",
+    "hardware_note": "本机无真实雷达/相机/下位机/实车；一切硬件相关结论均为「受影响未验证」。",
+    "baselines": {
+      "repos_locked": {
+        "source": "ws_sentry/.repos（== cand_pr8/.repos；由 diesel_ws 6f6f884 提供）",
+        "diesel_interfaces": "9235f493cc8e57fc42c2fc5ae8ba37a83b28bdb2",
+        "diesel_platform": "403f4081ec5a3a60b29d584df850cd68824ca98e",
+        "diesel_localization": "7f4d81ac268ef4f6a11e1681a426fe09b32f8a9d",
+        "diesel_vision_frontend": "ac11181eaa732750654ad5d7389ae5e374723436",
+        "diesel_vision_backend": "b97bed6c90e830ed6f4f988389621de976476255",
+        "diesel_navigation": "66c2e5a25b8998a2f961fa9389a8605ee6a146fa",
+        "diesel_decision": "490fde0604bad367d23d590cc27e897907a9b250",
+        "diesel_robots": "3311fe5d11bad7489dc646c24426430300c75d3b",
+        "diesel_simulation": "d5f2145946386876687a56890ba4244e4b7c0942",
+        "diesel_ws": "6f6f88456366c4886116c67a76dd988b0985ebda",
+        "livox_sdk2": "f5d9375（v1.3.1）",
+        "mvs_sdk_private": "b55df46（SDK V4.8.0.3）",
+        "small_gicp": "fa0cfc9",
+        "pb2025_sentry_nav": "5f645d6"
+      },
+      "dev_head": {
+        "diesel_decision": "63f3560",
+        "diesel_platform": "6813659",
+        "diesel_localization": "ec3da24",
+        "diesel_robots": "3311fe5",
+        "diesel_ws": "6f6f884"
+      },
+      "pr8_ci": "c48309b"
+    }
+  },
+
+  "findings": [
+    {
+      "id": "BA-01",
+      "severity": "high",
+      "title": ".repos 固定 pin 的 diesel_decision 是纯文档仓，集成 CI 全绿的 44 个包里没有决策节点",
+      "baseline": "diesel_decision 490fde0 / diesel_ws 6f6f884",
+      "evidence": [
+        "evidence/build/logs/A1_pkglist_src.txt（44 包清单，无 diesel_decision）",
+        "evidence/build/logs/A0_import_repos.log（import_repos.sh exit 0，19/19 pin 命中，src/ 下 package.xml=45）",
+        "实测：ros2 launch diesel_decision decision.launch.py → Package 'diesel_decision' not found"
+      ],
+      "impact": "Integration CI（run 47776246112，head c48309b）以 43/43 全绿通过，覆盖的却是 44 个包构成的「定位+平台+视觉+导航+仿真」集合，决策层与装配根完全不在其中。CI 通过不能被解读为「上位机可启动」。",
+      "minimal_next_check": "在 ws_sentry 跑 `colcon list --base-paths src | awk '{print $1}'` 后 grep diesel_decision；再对 cand_pr8 的同一条命令复现，确认 .repos 层面而非我的导出的问题。"
+    },
+    {
+      "id": "BA-02",
+      "severity": "high",
+      "title": "dev 头 63f3560 的决策节点默认不构建可执行，launch 指向不存在的文件",
+      "baseline": "diesel_decision 63f3560（dev）",
+      "evidence": [
+        "evidence/build/logs/A2_decision_overlay_build.log",
+        "CMakeLists.txt:4-8 option(DIESEL_BUILD_SKILLS ... OFF) / option(DIESEL_BUILD_ROS ... OFF)",
+        "install/diesel_decision/lib/ 只有 libdiesel_decision_core.a"
+      ],
+      "impact": "colcon build 报 Finished、rc=0，install 前缀齐全，但 diesel_decision_node 不存在。任何「构建成功 → ros2 launch」的流水线会在此处才炸，且报错信息（可执行文件找不到）指向 launch 文件而非 CMake 选项。README 的构建命令（colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release）没有提到任何 DIESEL_BUILD_* 开关。",
+      "minimal_next_check": "colcon build --base-paths src/diesel_decision --cmake-args -DDIESEL_BUILD_ROS=ON，观察是否进入下一个阻塞（BA-03）。"
+    },
+    {
+      "id": "BA-03",
+      "severity": "high",
+      "title": "开 DIESEL_BUILD_ROS=ON 后强制依赖 behaviortree_cpp（v4），宿主只有 v3",
+      "baseline": "diesel_decision 63f3560（dev）",
+      "evidence": [
+        "evidence/build/logs/A2_decision_overlay_build_ros_on.log",
+        "原始行：CMake Error at CMakeLists.txt:86 (find_package): By not providing \"Findbehaviortree_cpp.cmake\" ... Could not find a package configuration file provided by \"behaviortree_cpp\"",
+        "CMakeLists.txt:7-8 if(DIESEL_BUILD_ROS) set(DIESEL_BUILD_SKILLS ON)",
+        "dpkg -l | grep behaviortree → ros-humble-behaviortree-cpp-v3 3.8.7-1jammy（无 v4）",
+        "/opt/ros/humble/include → behaviortree_cpp_v3"
+      ],
+      "impact": "决策层在标准 ROS Humble 环境里无法按仓库给出的方式构建。CI 的 ros:humble 容器同理没有 v4。这是决策节点在任何机器上都构建不出来的硬阻塞（本机唯一路径是自建 v4，未做）。",
+      "minimal_next_check": "grep -rn 'behaviortree' diesel_decision/CMakeLists.txt diesel_decision/package.xml，确认是否写了版本约束；再查 foray_docs 或 decision.md 是否指定 v4 来源。"
+    },
+    {
+      "id": "BA-04",
+      "severity": "high",
+      "title": "定位节点在无地图时仍以 50 Hz 发布恒等位姿 /localization/state",
+      "baseline": "diesel_localization 7f4d81a（.repos）",
+      "evidence": [
+        "evidence/build/logs/A2_localization_sentry.log",
+        "日志原始行：[ERROR] map_manifest 未设置，地图服务不可用 / 定位节点无法启动地图配准",
+        "同时 ros2 topic hz /localization/state → average rate: 49.993，ros2 topic echo → position x/y/z=0, orientation w=1",
+        "源码 src/diesel_localization/src/diesel_localization_ros/src/localization_node.cpp:790-798（只对 TF 做 kOk/kDegraded 闸门，state 无闸门）"
+      ],
+      "impact": "安全相关：下游（决策/导航）把 50 Hz 的 (0,0,0) 当作合法位姿消费时，车会认为自己在原点。TF 被闸门挡住了，state 却没有——两者契约不一致。缺少 map_manifest 只是配置错误，不该在错误状态下维持 50 Hz 的位姿流。",
+      "minimal_next_check": "ros2 launch diesel_localization_bringup localization.launch.py config_name:=sentry.yaml（不带 map_manifest），同时 ros2 topic hz /localization/state 与 ros2 topic echo --once /localization/state，看 state 字段值是否真的是 LOST 以外的东西。"
+    },
+    {
+      "id": "BA-05",
+      "severity": "high",
+      "title": "observability_ratio_threshold 同时门控可观测性分析与其结果赋值，三个兵种 yaml 都是 0.0 → max_unobservable_dofs 恒无效",
+      "baseline": "diesel_localization 7f4d81a（.repos，sentry/infantry/heavy 三个 yaml 均 0.0）",
+      "evidence": [
+        "evidence/build/logs/D_launch_navsim_fixed.log：仿真中 28 次 '配准退化: 3/6 个方向不可观 (condition≈1000-1180 点面约束≈700)'，同时 accept.py ready 报 last_state=OK",
+        "源码 src/diesel_localization/src/diesel_localization_ros/src/localization_node.cpp:629 const bool observability_enabled = observability_ratio_threshold_ > 0.0 && ...",
+        "同文件 :656 sample.unobservable_count = observability_enabled ? observability.unobservable_count : 0;",
+        "core src/diesel_localization_core/src/health.cpp:182 quality.observable_ok = sample.unobservable_count <= config.max_unobservable_dofs;",
+        "config/sentry.yaml 注释自承「6 等于 kDofCount，即六个方向全不可观也算可观（审计 L5）…钉在 3 表示超过半数方向不可观就降级」"
+      ],
+      "impact": "sentry.yaml 把 max_unobservable_dofs 从 6 改成 3、把 min_source_points 从 0 改成 100，但 observability_ratio_threshold 仍是 0.0 → observability_enabled=false → unobservable_count 恒为 0 → observable_ok 恒真。这两条「加固」实际全都不生效，而日志里却能看到详细的 3/6 不可观告警，给人「加固已生效」的错觉。配准退化时位姿照常以 OK 发布。",
+      "minimal_next_check": "把 config/sentry.yaml 的 observability_ratio_threshold 从 0.0 改成 0.05（该文件注释里提到的实测值），在仿真里重跑 accept.py ready --deadline 300，看 last_state 是否从 OK 变成 DEGRADED；不改代码即可判定。"
+    },
+    {
+      "id": "BA-06",
+      "severity": "high",
+      "title": "diesel_robots 3311fe5 没有任何装配入口（无 package.xml / launch / config / 源码）",
+      "baseline": "diesel_robots 3311fe5（.repos 与 dev 头同）",
+      "evidence": [
+        "ls diesel_robots → 11 个文件全为 md（AGENTS.md CODEOWNERS decision.md plan.md README.md tree.md 等）",
+        "colcon list → 0 个包",
+        "全仓 launch 文件只有 6 个：diesel_decision/launch/decision.launch.py、diesel_localization/src/diesel_localization_bringup/launch/localization.launch.py、diesel_simulation/src/diesel_sim_mcu/launch/mcu_bridge.launch.py、diesel_simulation/src/diesel_simulation_bringup/launch/{localization_sim,navigation_sim,simulation}.launch.py"
+      ],
+      "impact": "「整车装配启动」这一验收阶段对三个兵种全部无法执行——不是缺参数，是缺交付物。本次 A2/B/C 的启动全部是我在 work/ 下手工拼的下层包，属实验装配。仿真侧唯一能起「整链」的是 diesel_simulation_bringup/navigation_sim.launch.py，但那是仿真专用链路（gz + point_lio + 桥），不是实车装配。",
+      "minimal_next_check": "git -C diesel_robots log --oneline --all | head -20 与 ls-tree 全历史，确认是否曾有被删除的 launch；若无则直接定位为结构性缺失。"
+    },
+    {
+      "id": "BA-07",
+      "severity": "high",
+      "title": "diesel_sim_livox 的 gz 插件在缺依赖时静默跳过：包 Finished、rc=0，但仿真雷达完全不出数",
+      "baseline": "diesel_simulation d5f2145",
+      "evidence": [
+        "首次：evidence/build/logs/D_launch_navsim.log → [ign gazebo-1] [Err] [SystemLoader.cc:94] Failed to load system plugin [LivoxMid360System] : couldn't find shared library.",
+        "evidence/build/logs/D_accept.log → livox frames=0 verdict=FAIL reason=\"CustomMsg 帧不足\"",
+        "根因：build/diesel_sim_livox/CMakeCache.txt 里 livox_ros_driver2_DIR:PATH=livox_ros_driver2_DIR-NOTFOUND（其余 5 个依赖均 FOUND）",
+        "源码 src/diesel_sim_livox/CMakeLists.txt:36-44 foreach(_pkg ...) if(NOT ${_pkg}_FOUND) set(_livox_deps_found FALSE); message(STATUS \"未找到 ...，跳过\")",
+        "修复后：evidence/build/logs/D_build_sim_livox_fixed2.log → libLivoxMid360System.so 产出；evidence/build/logs/D_launch_navsim_fixed.log → accept.py livox verdict=PASS"
+      ],
+      "impact": "构建层与运行层的成功信号在这个包上完全脱钩：colcon 报 Finished、退出码 0、install 前缀齐全，而整条仿真链的核心传感器根本不存在。message(STATUS) 被 colcon 的默认日志级别吞掉，工程师只能等到 gz 起来后在 Gazebo 日志里看到一行 Err。这也解释了为什么「仿真独立复现」必须先 source 上游 overlay 才能成功——而这个顺序约束在 diesel_simulation 里没有文档化（该仓无 .repos、无 README 构建前置说明）。",
+      "minimal_next_check": "在干净会话（不 source ws_sentry）里 `colcon build --packages-select diesel_sim_livox` 后 `ls install/diesel_sim_livox/lib`，应复现目录不存在；再把该 message 改成 FATAL_ERROR 或 WARNING 验证可观测性改善。"
+    },
+    {
+      "id": "BA-08",
+      "severity": "medium",
+      "title": "diesel_navigation 未声明对 interfaces/platform/localization 的依赖，package.xml 只留了 TODO 注释",
+      "baseline": "diesel_navigation 66c2e5a",
+      "evidence": [
+        "evidence/build/logs/BC_packages_up_to.txt：--packages-up-to diesel_navigation → 仅 diesel_navigation 1 包",
+        "package.xml 原文注释：接上游（diesel_interfaces / diesel_platform / diesel_localization）时在这里补 <depend>，否则 rosdep 拿不到依赖声明（审计 TS-6）",
+        "find diesel_navigation -name '*.launch.py' → 空"
+      ],
+      "impact": "--packages-up-to/--packages-above 这类裁剪对导航包完全失效：CI 若按导航裁剪，会得到一个缺上游的 install 前缀而不报错。同时该包无 launch，导航没有 ROS 装配入口。",
+      "minimal_next_check": "ros2 pkg executables diesel_navigation 看是否有可运行节点（预期只有 nav_node 或为空）；再确认 CMake 里 find_package 的实际上游列表与注释是否一致。"
+    },
+    {
+      "id": "BA-09",
+      "severity": "medium",
+      "title": "diesel_platform 没有任何 ROS 节点入口，无法以 launch 形式验证",
+      "baseline": "diesel_platform 403f408（.repos）/ 6813659（dev）",
+      "evidence": [
+        "evidence/build/logs/A2_platform_driver_node_check.log",
+        "grep -rln 'rclcpp::Node\\|rclcpp::init' src/diesel_platform/src → 0 命中",
+        "install 中唯一可执行文件：libexec/diesel_platform_core/diesel-net-helper",
+        "add_executable 目标只有 *_tests、diesel-net-helper、以及 DIESEL_BUILD_DRIVER_HIKVISION=ON 时才建的 diesel_hikvision_{dump,up}"
+      ],
+      "impact": "「平台驱动（stub）启动验证」这一验收项不可执行——不是 stub 坏了，是没有可 launch 的东西。platform 目前是纯库 + 特权网口 helper。README 自述「L2 HAL 与 ROS 适配层正在按计划落地」。",
+      "minimal_next_check": "git -C diesel_platform log --oneline -5 dev 分支，确认 ROS 适配层是否在更晚的 HEAD 上已落地；若有则用那个 SHA 复测。"
+    },
+    {
+      "id": "BA-10",
+      "severity": "medium",
+      "title": "仿真中 point_lio 不发 /aft_mapped_to_init， локализация 永远进不了 OK，map→odom TF 全程缺失",
+      "baseline": "diesel_simulation d5f2145 + pb2025_sentry_nav 5f645d6 + diesel_localization 7f4d81a",
+      "evidence": [
+        "evidence/build/logs/D_probe_final.log：tf2_echo map odom → Invalid frame ID \"map\" ... frame does not exist（全程）",
+        "evidence/build/logs/D_topiclist.log：/aft_mapped_to_init、/odometry 话题存在但无数据",
+        "evidence/build/logs/D_launch_navsim_fixed.log：pointlio_mapping 打了 'IMU Initializing: 100.0 %'、'first imu time: 0.170000' 后不再有输出",
+        "同时又 accept.py ready → last_state=OK warmup complete（定位在无配准证据时报 OK）"
+      ],
+      "impact": "两个问题叠加：(1) 仿真链的里程计环节没有产出，Nav2 拿不到 odom→base_footprint；(2) 定位在零配准的情况下报 OK，使 accept.py ready 的 last_state=OK 成为假阳性。整链的「ready=PASS」因此不能作为定位可用的证据。RTF≈0.42（/clock 421 Hz）下 95 s 墙钟只对应 ~40 s 仿真时间，可能是 IMU/lidar 收敛窗口未到，也可能是桥接 QoS 不匹配，需交叉确认。",
+      "minimal_next_check": "单起仿真后 `ros2 topic info /aft_mapped_to_init -v` 看 publisher count；再 `ros2 topic hz /aft_mapped_to_init` 与 `ros2 topic echo --once /livox/imu` 同时观察，判断是 point_lio 未收敛还是桥接未通。"
+    },
+    {
+      "id": "BA-11",
+      "severity": "medium",
+      "title": "colcon test 在 44 包中 644 项失败，但进程退出码为 0；CI 因此至今未启用 colcon test",
+      "baseline": "diesel_ws 6f6f884 / c48309b 的 integration.yml",
+      "evidence": [
+        "evidence/build/logs/A3_colcon_test.log → Summary: 44 packages finished；8 packages had test failures；TEST_EXIT=0",
+        "colcon test-result --verbose → Summary: 2432 tests, 1 error, 644 failures, 226 skipped",
+        "失败包：diesel_vision_backend livox_ros_driver2 pointcloud_to_laserscan rmoss_gz_base rmoss_gz_bridge rmoss_gz_resources terrain_analysis terrain_analysis_ext",
+        "integration.yml 末尾原文：TODO(集成 CI)：colcon test 待启用。本地实测（onboard 宿主，44 个包里构建 43 个）现在没绿"
+      ],
+      "impact": "「本仓测试」阶段对三个兵种都不能判通过。644 项里绝大多数是上游 lint（cpplint/uncrustify/flake8），会淹没真实信号；自研仓唯一的功能失败是 diesel_vision_backend 的 2 个握手状态机用例。colcon test 退出码 0 意味着即便把这一步接进 CI 也不会变红——必须先补 --return-code-on-test-failure 或解析 test-result。",
+      "minimal_next_check": "colcon test --packages-select diesel_vision_backend && colcon test-result --verbose --test-result-base build/diesel_vision_backend，只看这 2 个用例是否与候选修复相关。"
+    },
+    {
+      "id": "BA-12",
+      "severity": "medium",
+      "title": "--packages-select 会静默产出不可运行的 install 前缀（缺依赖包）",
+      "baseline": "diesel_localization 7f4d81a",
+      "evidence": [
+        "evidence/build/logs/BC_packages_up_to.txt",
+        "--packages-select diesel_localization_bringup → 1 包（只有它自己）",
+        "--packages-up-to diesel_localization_bringup → 4 包（bringup/core/map/ros；relocalization 不在闭包内）"
+      ],
+      "impact": "任何用 --packages-select 做「只构建改动的包」优化的流水线，都会得到缺 core/map/ros 的 bringup 前缀，且构建阶段不报错，运行时才炸。三种裁剪方式的语义差异必须在文档与 CI 里写清。",
+      "minimal_next_check": "在干净 shell 里 colcon build --packages-select diesel_localization_bringup 后直接 source install/setup.bash && ros2 launch diesel_localization_bringup localization.launch.py，复现运行时失败。"
+    },
+    {
+      "id": "BA-13",
+      "severity": "medium",
+      "title": "重装（heavy）缺兵种级装配入口与参数集，只有一份 localization 参数层",
+      "baseline": "diesel_localization 7f4d81a / diesel_robots 3311fe5",
+      "evidence": [
+        "evidence/build/logs/C_launch_heavy.log（heavy.yaml 可起 2 节点，state 49.999 Hz，fov=360/180，voxel=0.12，min_source_points=0，max_unobservable_dofs=6）",
+        "heavy.yaml 头注释原文：本配置为装甲兵种预留，不参与任何默认启动或验收",
+        "diesel_navigation/config 只有 shared.yaml 与 rmul_2027.yaml（无兵种维度）；diesel_decision 只有 config/decision.yaml"
+      ],
+      "impact": "重装只有「定位节点能起」这一格可为绿，其余阶段（导航/决策/装配/验收）全无配方。且 heavy.yaml 与 infantry.yaml 的参数完全一样（fov 360/180、min_source_points 0、max_unobservable_dofs 6），只有 voxel 0.12 vs 0.10 与配准阈值一组不同——「与哨兵同构」的说法在参数上并不成立（哨兵是 30° 视场 + 100 点下限 + 3 自由度）。",
+      "minimal_next_check": "diff infantry.yaml heavy.yaml sentry.yaml，列出三者的参数差异表；再查 foray_docs 是否定义了重装的验收判据。"
+    },
+    {
+      "id": "BA-14",
+      "severity": "low",
+      "title": "integration CI 不含 colcon test，且日志里 mvs-sdk rosdep 预检 404 仅警告降级",
+      "baseline": "c48309b（PR #8，未合并）",
+      "evidence": [
+        "integration.yml 末尾 TODO 注释（原文见 BA-11）",
+        "run 47776246112 日志：44 包 / --packages-skip diesel_vision_frontend / 43 finish / 43/43 install 前缀；mvs-sdk rosdep 404 warning"
+      ],
+      "impact": "CI 的绿色只代表「43 个包的 Release 构建」，不覆盖测试、不覆盖 decision、不覆盖实机链路。mvs-sdk 404 的降级意味着 CI 容器里 MVS 驱动实际是关闭的。",
+      "minimal_next_check": "在 cand_pr8 上运行 .github/ci/build.sh 并对比 --list-expected 与实际包数，确认 43 包口径。"
+    },
+    {
+      "id": "BA-15",
+      "severity": "low",
+      "title": "仿真 RTF≈0.42，按墙钟计时的验收会产生系统性偏差",
+      "baseline": "diesel_simulation d5f2145",
+      "evidence": [
+        "evidence/build/logs/D_probe_final.log → ros2 topic hz /clock → 421 Hz（gz Fortress 默认 1 ms 步长）",
+        "evidence/build/logs/D_launch_navsim_fixed.log → /livox/lidar 8.17–8.54 Hz（目标 10 Hz）；accept.py livox 报 achieved_hz=9.94（按 sim time 计）",
+        "loadavg 起链前后 6–9（24 核）"
+      ],
+      "impact": "accept.py 的 livox 判据按 sim time 计因此 PASS，但 ready/link/pio 这类带 --deadline/--duration 的墙钟等待在 RTF 0.42 下需要 2.4 倍余量。软件渲染（headless 仍报 libEGL warning）是主因。",
+      "minimal_next_check": "ros2 topic echo /clock 两次取 sec 差与墙钟差相比，直接算 RTF；再检查 launch 里 gz 的 max_step_size 设置。"
+    },
+    {
+      "id": "BA-16",
+      "severity": "low",
+      "title": "accept.py ready 在失败路径上抛 RCLError 崩栈而非给出 verdict=FAIL",
+      "baseline": "diesel_simulation d5f2145",
+      "evidence": [
+        "evidence/build/logs/D_accept.log → Traceback ... rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241",
+        "同次运行 accept.py livox 正常给出 verdict=FAIL（说明两条子命令的退出路径不一致）"
+      ],
+      "impact": "验收脚本自身崩溃会把「被测系统不合格」和「验收工具坏了」混为一谈；CI 里会表现为 traceback 而非一条可解析的 verdict 行。",
+      "minimal_next_check": "在缺地图/缺雷达的环境里跑 ros2 run diesel_simulation_bringup accept.py ready --deadline 10，稳定复现并定位 rclpy.shutdown() 的调用位置（accept.py:1131）。"
+    }
+  ],
+
+  "blocking_summary": {
+    "first_blocker_overall": {
+      "id": "BA-06",
+      "statement": "整车装配启动对三个兵种全部不可执行：装配根 diesel_robots 3311fe5 是 0 包纯文档仓，仓库里不存在任何兵种级 launch/param。任何「起整车上位机」的尝试都必须先在 work/ 里手工拼装 —— 这就是 A2/B/C 启动实验全部标注「实验假设，非仓库产物」的原因。",
+      "evidence": "ls diesel_robots（11 个 md）；全仓 6 个 launch 文件中无一为实车装配入口"
+    },
+    "first_blocker_per_scenario": {
+      "A_dependency_import": "无阻塞（import_repos.sh exit 0，19/19 pin 命中，私有仓 mvs_sdk b55df46 到手）",
+      "A_build": "无阻塞（44/44 Finished，rc=0，253 s，含 frontend 真 ONNX）",
+      "A2_assembly": "BA-02 → BA-03：decision（.repos 490fde0 无源码；dev 63f3560 默认不建 node；开 DIESEL_BUILD_ROS=ON 后卡在 behaviortree_cpp v4 缺失）",
+      "B_infantry": "干净工作区 8/8 构建与启动均通过，无阻塞；后续阻塞在跨模块（无 assembly 入口）",
+      "C_heavy": "BA-13：缺兵种级装配入口与参数集，只有 localization 参数层",
+      "D_simulation": "BA-07：diesel_sim_livox 依赖 livox_ros_driver2_DIR-NOTFOUND 时静默跳过插件 → 已定位并可最小修复（source 上游 overlay 后干净重建），修复后 livox/ready 全 PASS；剩余阻塞 BA-10（point_lio 无里程计输出 → map→odom TF 缺失）",
+      "tests": "BA-11：644 项失败（绝大多数为上游 lint），1 个真实自研功能失败包 diesel_vision_backend（2 个 gtest）"
+    },
+    "independent_downstream_blockers": [
+      "BA-01 / BA-14：CI 绿 ≠ 可启动（CI 覆盖 43 包，无 decision、无 test、无实车链路）",
+      "BA-04 / BA-05：定位在错误状态下 50 Hz 输出恒等位姿；两个「加固」参数因阈值门控而恒不生效",
+      "BA-09：platform 无 ROS 节点，驱动 stub 无法以 launch 验证",
+      "BA-10：仿真内 map→odom TF 全程缺失，accept.py ready 的 last_state=OK 属假阳性",
+      "BA-13：重装只有 localization 参数，导航/决策/验收无配方"
+    ]
+  },
+
+  "unverified_due_to_hardware": [
+    "真实 Livox MID-360 驱动链路（livox_ros_driver2 + 真机 SDK2 f5d9375）",
+    "真实 Hikvision MVS 相机链路（私有 SDK b55df46，本次已拉到并以 PREBUILT 方式参与构建）",
+    "真实下位机 USB CDC / RoboLink 链路（diesel_sim_mcu 的 virtual_cdc 未跑）",
+    "实车里程计（point_lio 仅仿真内验证，且未产出 /aft_mapped_to_init）",
+    "整车（三兵种）装配启动"
+  ],
+
+  "cross_confirm_needed": [
+    {
+      "topic": "CI 绿色覆盖率口径",
+      "with": "CI/发布工作流",
+      "question": "integration.yml 的 43/43 是否被任何文档引用为「上位机可启动」的证据？若是，需更正为「43 个包可 Release 构建」。"
+    },
+    {
+      "topic": "max_unobservable_dofs / min_source_points 是否真的生效",
+      "with": "定位算法工作流",
+      "question": "sentry.yaml 的 100 点下限与 3 自由度上限是否在任何一次验收中真正触发过降级？若从未触发，说明 observability_ratio_threshold=0.0 使两条判据恒无效（BA-05）。"
+    },
+    {
+      "topic": "决策层构建配方与 behaviortree 版本",
+      "with": "决策工作流 / 依赖管理工作流",
+      "question": "diesel_decision 的 DIESEL_BUILD_ROS=ON 路径是否有任何 CI 或本地记录曾成功构建？behaviortree_cpp v4 的来源（源码 vendor？fork？）在哪里声明？"
+    },
+    {
+      "topic": "仿真链的 odometry 通路",
+      "with": "仿真工作流",
+      "question": "official 的 navigation_sim.launch.py 在你们的环境里 /aft_mapped_to_init 是否有数据？我这台机器（RTF 0.42、headless 软件渲染）全程无输出，需要确认是收敛时间不够还是桥接/QoS 不通。"
+    },
+    {
+      "topic": "diesel_robots 的装配入口规划",
+      "with": "主审 / 架构工作流",
+      "question": "3311fe5 的 README 与 decision.md 都把装配根描述为「最终要 find_package(...)」的未来态。审计结论应按「当前不存在」还是「规划中」表述，取决于 plan.md 的目标日期。"
+    }
+  ]
+}
