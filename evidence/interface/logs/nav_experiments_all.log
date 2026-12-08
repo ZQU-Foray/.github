@@ -1,0 +1,288 @@
+===== case: odom_stops (--stop-after 12.0) =====
+[odom_stops] normal           cmd_vel= 60 非零= 18 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_stops] frame_wrong      cmd_vel= 60 非零= 60 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_stops] stamp_zero       cmd_vel= 60 非零= 48 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_stops] stamp_backward   cmd_vel= 60 非零= 37 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_stops] nan_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[odom_stops] far_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[odom_stops] nan_yaw_pose     cmd_vel= 60 非零= 58 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_stops] 结束
+[odom_stops] --- nav_node 关键日志（抽样）---
+[odom_stops]   [INFO] [1796707110.316531729] [diesel_navigation]: 新目标：(1.00, 0.00)
+[odom_stops]   [INFO] [1796707110.916382822] [diesel_navigation]: 新目标：(1.00, 0.00)
+[odom_stops]   [INFO] [1796707111.516497490] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_stops]   [INFO] [1796707112.116416180] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_stops]   [INFO] [1796707112.716367729] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_stops]   [INFO] [1796707113.316426281] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_stops]   [INFO] [1796707113.916462065] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_stops]   [INFO] [1796707114.417458693] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707115.016695482] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707115.616463019] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707116.216977585] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707116.816396274] [diesel_navigation]: 新目标：(2.00, 0.00)
+[odom_stops]   [INFO] [1796707117.216410476] [diesel_navigation]: 新目标：(2.00, 0.00)
+[odom_stops]   [INFO] [1796707117.717273066] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707118.317060882] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707118.916850244] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707119.416438803] [diesel_navigation]: 新目标：(2.50, 0.00)
+[odom_stops]   [INFO] [1796707119.816513362] [diesel_navigation]: 新目标：(2.50, 0.00)
+[odom_stops]   [INFO] [1796707120.216592305] [diesel_navigation]: 新目标：(2.50, 0.00)
+[odom_stops]   [INFO] [1796707120.616485908] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stops]   [INFO] [1796707121.016480998] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stops]   [INFO] [1796707121.416556020] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stops]   [INFO] [1796707121.816481174] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stops]   [INFO] [1796707122.216413115] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stops]   [INFO] [1796707122.616592061] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stops]   [INFO] [1796707123.016522046] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stops]   [INFO] [1796707123.416561501] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stops]   [INFO] [1796707123.816438950] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stops]   [INFO] [1796707124.216484842] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stops]   [INFO] [1796707124.616472142] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stops]   [INFO] [1796707125.016563151] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stops]   [INFO] [1796707125.416485369] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stops]   [INFO] [1796707125.816365982] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stops]   [INFO] [1796707126.216410697] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stops]   [INFO] [1796707126.717244375] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707127.317284979] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707127.916650074] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707128.516921269] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stops]   [INFO] [1796707129.116671110] [diesel_navigation]: 规划成功：3 个路径点
+===== case: healthy () =====
+[healthy] normal           cmd_vel= 60 非零= 18 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[healthy] frame_wrong      cmd_vel= 60 非零= 60 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[healthy] stamp_zero       cmd_vel= 60 非零= 50 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[healthy] stamp_backward   cmd_vel= 60 非零= 38 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[healthy] nan_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[healthy] far_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[healthy] nan_yaw_pose     cmd_vel= 60 非零= 58 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[healthy] 结束
+[healthy] --- nav_node 关键日志（抽样）---
+[healthy]   [INFO] [1796707163.932259931] [diesel_navigation]: 新目标：(1.00, 0.00)
+[healthy]   [INFO] [1796707164.532032596] [diesel_navigation]: 新目标：(1.00, 0.00)
+[healthy]   [INFO] [1796707165.131962425] [diesel_navigation]: 新目标：(1.50, 0.00)
+[healthy]   [INFO] [1796707165.732039841] [diesel_navigation]: 新目标：(1.50, 0.00)
+[healthy]   [INFO] [1796707166.331761096] [diesel_navigation]: 新目标：(1.50, 0.00)
+[healthy]   [INFO] [1796707166.931937592] [diesel_navigation]: 新目标：(1.50, 0.00)
+[healthy]   [INFO] [1796707167.531698959] [diesel_navigation]: 新目标：(1.50, 0.00)
+[healthy]   [INFO] [1796707168.032678151] [diesel_navigation]: 规划成功：3 个路径点
+[healthy]   [INFO] [1796707168.632832051] [diesel_navigation]: 规划成功：3 个路径点
+[healthy]   [INFO] [1796707169.232708310] [diesel_navigation]: 规划成功：3 个路径点
+[healthy]   [INFO] [1796707169.832940362] [diesel_navigation]: 规划成功：3 个路径点
+[healthy]   [INFO] [1796707170.431958150] [diesel_navigation]: 新目标：(2.00, 0.00)
+[healthy]   [INFO] [1796707170.831931653] [diesel_navigation]: 新目标：(2.00, 0.00)
+[healthy]   [INFO] [1796707171.332692204] [diesel_navigation]: 规划成功：3 个路径点
+[healthy]   [INFO] [1796707171.932975343] [diesel_navigation]: 规划成功：3 个路径点
+[healthy]   [INFO] [1796707172.532915642] [diesel_navigation]: 规划成功：3 个路径点
+[healthy]   [INFO] [1796707173.032864837] [diesel_navigation]: 规划成功：3 个路径点
+[healthy]   [INFO] [1796707173.432933000] [diesel_navigation]: 规划成功：2 个路径点
+[healthy]   [INFO] [1796707173.832980966] [diesel_navigation]: 规划成功：3 个路径点
+[healthy]   [ERROR] [1796707174.232256791] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707174.632108723] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707175.032099387] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707175.432166760] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707175.832143171] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707176.232114777] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707176.632149334] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707177.032178974] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707177.432231038] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707177.832130320] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707178.232212220] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707178.632096161] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707179.031900358] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707179.432167732] [diesel_navigation]: 规划失败 err=2
+[healthy]   [ERROR] [1796707179.831962512] [diesel_navigation]: 规划失败 err=2
+[healthy]   [INFO] [1796707180.431929457] [diesel_navigation]: 新目标：(3.00, 0.00)
+[healthy]   [INFO] [1796707181.032056922] [diesel_navigation]: 新目标：(3.00, 0.00)
+[healthy]   [INFO] [1796707181.632015432] [diesel_navigation]: 新目标：(3.00, 0.00)
+[healthy]   [INFO] [1796707182.231757301] [diesel_navigation]: 新目标：(3.00, 0.00)
+[healthy]   [INFO] [1796707182.832021317] [diesel_navigation]: 新目标：(3.00, 0.00)
+===== case: no_odom (--no-odom) =====
+[no_odom] normal           cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[no_odom] frame_wrong      cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[no_odom] stamp_zero       cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[no_odom] stamp_backward   cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[no_odom] nan_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[no_odom] far_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[no_odom] nan_yaw_pose     cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[no_odom] 结束
+[no_odom] --- nav_node 关键日志（抽样）---
+[no_odom]   [INFO] [1796707217.555484034] [diesel_navigation]: 新目标：(1.00, 0.00)
+[no_odom]   [INFO] [1796707218.155534646] [diesel_navigation]: 新目标：(1.00, 0.00)
+[no_odom]   [INFO] [1796707218.755371830] [diesel_navigation]: 新目标：(1.50, 0.00)
+[no_odom]   [INFO] [1796707219.355505837] [diesel_navigation]: 新目标：(1.50, 0.00)
+[no_odom]   [INFO] [1796707219.955438848] [diesel_navigation]: 新目标：(1.50, 0.00)
+[no_odom]   [INFO] [1796707220.555760278] [diesel_navigation]: 新目标：(1.50, 0.00)
+[no_odom]   [INFO] [1796707221.155469142] [diesel_navigation]: 新目标：(1.50, 0.00)
+[no_odom]   [INFO] [1796707221.755464715] [diesel_navigation]: 新目标：(2.00, 0.00)
+[no_odom]   [INFO] [1796707222.355414598] [diesel_navigation]: 新目标：(2.00, 0.00)
+[no_odom]   [INFO] [1796707222.955409541] [diesel_navigation]: 新目标：(2.00, 0.00)
+[no_odom]   [INFO] [1796707223.555455223] [diesel_navigation]: 新目标：(2.00, 0.00)
+[no_odom]   [INFO] [1796707224.155494757] [diesel_navigation]: 新目标：(2.00, 0.00)
+[no_odom]   [INFO] [1796707224.755508694] [diesel_navigation]: 新目标：(2.50, 0.00)
+[no_odom]   [INFO] [1796707225.355697018] [diesel_navigation]: 新目标：(2.50, 0.00)
+[no_odom]   [INFO] [1796707225.955294178] [diesel_navigation]: 新目标：(2.50, 0.00)
+[no_odom]   [INFO] [1796707226.555489070] [diesel_navigation]: 新目标：(2.50, 0.00)
+[no_odom]   [INFO] [1796707227.155642562] [diesel_navigation]: 新目标：(2.50, 0.00)
+[no_odom]   [INFO] [1796707227.755596385] [diesel_navigation]: 新目标：(nan, 0.00)
+[no_odom]   [INFO] [1796707228.355684274] [diesel_navigation]: 新目标：(nan, 0.00)
+[no_odom]   [INFO] [1796707228.955525477] [diesel_navigation]: 新目标：(nan, 0.00)
+[no_odom]   [INFO] [1796707229.555512533] [diesel_navigation]: 新目标：(nan, 0.00)
+[no_odom]   [INFO] [1796707230.155214167] [diesel_navigation]: 新目标：(nan, 0.00)
+[no_odom]   [INFO] [1796707230.755903900] [diesel_navigation]: 新目标：(50.00, 0.00)
+[no_odom]   [INFO] [1796707231.355673168] [diesel_navigation]: 新目标：(50.00, 0.00)
+[no_odom]   [INFO] [1796707231.955458935] [diesel_navigation]: 新目标：(50.00, 0.00)
+[no_odom]   [INFO] [1796707232.555443510] [diesel_navigation]: 新目标：(50.00, 0.00)
+[no_odom]   [INFO] [1796707233.155479567] [diesel_navigation]: 新目标：(50.00, 0.00)
+[no_odom]   [INFO] [1796707233.755702367] [diesel_navigation]: 新目标：(3.00, 0.00)
+[no_odom]   [INFO] [1796707234.355349647] [diesel_navigation]: 新目标：(3.00, 0.00)
+[no_odom]   [INFO] [1796707234.955529700] [diesel_navigation]: 新目标：(3.00, 0.00)
+[no_odom]   [INFO] [1796707235.555503364] [diesel_navigation]: 新目标：(3.00, 0.00)
+[no_odom]   [INFO] [1796707236.155509674] [diesel_navigation]: 新目标：(3.00, 0.00)
+===== case: odom_wrong_frame (--odom-frame odom) =====
+[odom_wrong_frame] normal           cmd_vel= 60 非零= 18 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_wrong_frame] frame_wrong      cmd_vel= 60 非零= 60 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_wrong_frame] stamp_zero       cmd_vel= 60 非零= 48 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_wrong_frame] stamp_backward   cmd_vel= 60 非零= 37 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_wrong_frame] nan_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[odom_wrong_frame] far_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[odom_wrong_frame] nan_yaw_pose     cmd_vel= 60 非零= 58 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_wrong_frame] 结束
+[odom_wrong_frame] --- nav_node 关键日志（抽样）---
+[odom_wrong_frame]   [INFO] [1796707271.103122811] [diesel_navigation]: 新目标：(1.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707271.703222501] [diesel_navigation]: 新目标：(1.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707272.303455067] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_wrong_frame]   [INFO] [1796707272.903295946] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_wrong_frame]   [INFO] [1796707273.503137156] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_wrong_frame]   [INFO] [1796707274.103284319] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_wrong_frame]   [INFO] [1796707274.703388300] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_wrong_frame]   [INFO] [1796707275.203948921] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707275.804014452] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707276.404197507] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707277.004030092] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707277.603191798] [diesel_navigation]: 新目标：(2.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707278.003394779] [diesel_navigation]: 新目标：(2.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707278.504157185] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707279.104105550] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707279.704236753] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707280.203702683] [diesel_navigation]: 新目标：(2.50, 0.00)
+[odom_wrong_frame]   [INFO] [1796707280.603347350] [diesel_navigation]: 新目标：(2.50, 0.00)
+[odom_wrong_frame]   [INFO] [1796707281.003208734] [diesel_navigation]: 新目标：(2.50, 0.00)
+[odom_wrong_frame]   [INFO] [1796707281.403172286] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_wrong_frame]   [INFO] [1796707281.803010300] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_wrong_frame]   [INFO] [1796707282.203273304] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_wrong_frame]   [INFO] [1796707282.603162095] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_wrong_frame]   [INFO] [1796707283.003107768] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_wrong_frame]   [INFO] [1796707283.403203931] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_wrong_frame]   [INFO] [1796707283.803146069] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_wrong_frame]   [INFO] [1796707284.203100295] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707284.603201933] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707285.003325219] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707285.403267650] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707285.803202578] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707286.203176572] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707286.603278562] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707287.003413605] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_wrong_frame]   [INFO] [1796707287.503993062] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707288.103934458] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707288.703980920] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707289.304042640] [diesel_navigation]: 规划成功：3 个路径点
+[odom_wrong_frame]   [INFO] [1796707289.903687605] [diesel_navigation]: 规划成功：3 个路径点
+===== case: odom_stamp_ahead (--odom-stamp-offset 5.0) =====
+[odom_stamp_ahead] normal           cmd_vel= 60 非零= 18 max_v=0.89 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_stamp_ahead] frame_wrong      cmd_vel= 60 非零= 60 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_stamp_ahead] stamp_zero       cmd_vel= 60 非零= 48 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_stamp_ahead] stamp_backward   cmd_vel= 60 非零= 37 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_stamp_ahead] nan_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[odom_stamp_ahead] far_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[odom_stamp_ahead] nan_yaw_pose     cmd_vel= 60 非零= 58 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[odom_stamp_ahead] 结束
+[odom_stamp_ahead] --- nav_node 关键日志（抽样）---
+[odom_stamp_ahead]   [INFO] [1796707324.717127077] [diesel_navigation]: 新目标：(1.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707325.317096809] [diesel_navigation]: 新目标：(1.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707325.917098440] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707326.517054906] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707327.117085610] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707327.717037276] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707328.317065254] [diesel_navigation]: 新目标：(1.50, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707328.817694415] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707329.417724801] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707330.017860299] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707330.617816823] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707331.217270088] [diesel_navigation]: 新目标：(2.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707331.617031102] [diesel_navigation]: 新目标：(2.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707332.117934185] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707332.717869270] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707333.317324250] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707333.817008915] [diesel_navigation]: 新目标：(2.50, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707334.217155439] [diesel_navigation]: 新目标：(2.50, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707334.617053855] [diesel_navigation]: 新目标：(2.50, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707335.017112925] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707335.417088730] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707335.817017255] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707336.217157756] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707336.617097958] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707337.017114616] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707337.417202562] [diesel_navigation]: 新目标：(nan, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707337.817073742] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707338.217004336] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707338.616993030] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707339.017063296] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707339.417168655] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707339.817053187] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707340.217042369] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707340.617253383] [diesel_navigation]: 新目标：(50.00, 0.00)
+[odom_stamp_ahead]   [INFO] [1796707341.117468783] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707341.718220718] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707342.317560909] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707342.917424682] [diesel_navigation]: 规划成功：3 个路径点
+[odom_stamp_ahead]   [INFO] [1796707343.517785654] [diesel_navigation]: 规划成功：3 个路径点
+===== case: nan_yaw (--nan-yaw-after 25.0) =====
+[nan_yaw] normal           cmd_vel= 60 非零= 18 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[nan_yaw] frame_wrong      cmd_vel= 60 非零= 60 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[nan_yaw] stamp_zero       cmd_vel= 60 非零= 48 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[nan_yaw] stamp_backward   cmd_vel= 60 非零= 37 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[nan_yaw] nan_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[nan_yaw] far_goal         cmd_vel= 60 非零=  0 max_v=0.00 NaN/Inf=  0  IGNORED(仅零速或静默)
+[nan_yaw] nan_yaw_pose     cmd_vel= 60 非零= 58 max_v=0.60 NaN/Inf=  0  ACCEPTED(有非零 cmd_vel)
+[nan_yaw] 结束
+[nan_yaw] --- nav_node 关键日志（抽样）---
+[nan_yaw]   [INFO] [1796707378.355203314] [diesel_navigation]: 新目标：(1.00, 0.00)
+[nan_yaw]   [INFO] [1796707378.954893687] [diesel_navigation]: 新目标：(1.00, 0.00)
+[nan_yaw]   [INFO] [1796707379.555002682] [diesel_navigation]: 新目标：(1.50, 0.00)
+[nan_yaw]   [INFO] [1796707380.155042289] [diesel_navigation]: 新目标：(1.50, 0.00)
+[nan_yaw]   [INFO] [1796707380.754922791] [diesel_navigation]: 新目标：(1.50, 0.00)
+[nan_yaw]   [INFO] [1796707381.354871638] [diesel_navigation]: 新目标：(1.50, 0.00)
+[nan_yaw]   [INFO] [1796707381.955234137] [diesel_navigation]: 新目标：(1.50, 0.00)
+[nan_yaw]   [INFO] [1796707382.455797973] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707383.055705453] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707383.655506972] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707384.255712085] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707384.855206495] [diesel_navigation]: 新目标：(2.00, 0.00)
+[nan_yaw]   [INFO] [1796707385.255234292] [diesel_navigation]: 新目标：(2.00, 0.00)
+[nan_yaw]   [INFO] [1796707385.756355119] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707386.355707682] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707386.955680400] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707387.454992547] [diesel_navigation]: 新目标：(2.50, 0.00)
+[nan_yaw]   [INFO] [1796707387.855054350] [diesel_navigation]: 新目标：(2.50, 0.00)
+[nan_yaw]   [INFO] [1796707388.254976425] [diesel_navigation]: 新目标：(2.50, 0.00)
+[nan_yaw]   [INFO] [1796707388.655086589] [diesel_navigation]: 新目标：(nan, 0.00)
+[nan_yaw]   [INFO] [1796707389.054990580] [diesel_navigation]: 新目标：(nan, 0.00)
+[nan_yaw]   [INFO] [1796707389.455055439] [diesel_navigation]: 新目标：(nan, 0.00)
+[nan_yaw]   [INFO] [1796707389.854842774] [diesel_navigation]: 新目标：(nan, 0.00)
+[nan_yaw]   [INFO] [1796707390.254950302] [diesel_navigation]: 新目标：(nan, 0.00)
+[nan_yaw]   [INFO] [1796707390.654921485] [diesel_navigation]: 新目标：(nan, 0.00)
+[nan_yaw]   [INFO] [1796707391.054870882] [diesel_navigation]: 新目标：(nan, 0.00)
+[nan_yaw]   [INFO] [1796707391.454982753] [diesel_navigation]: 新目标：(50.00, 0.00)
+[nan_yaw]   [INFO] [1796707391.854948196] [diesel_navigation]: 新目标：(50.00, 0.00)
+[nan_yaw]   [INFO] [1796707392.254844948] [diesel_navigation]: 新目标：(50.00, 0.00)
+[nan_yaw]   [INFO] [1796707392.654965634] [diesel_navigation]: 新目标：(50.00, 0.00)
+[nan_yaw]   [INFO] [1796707393.054952370] [diesel_navigation]: 新目标：(50.00, 0.00)
+[nan_yaw]   [INFO] [1796707393.455032715] [diesel_navigation]: 新目标：(50.00, 0.00)
+[nan_yaw]   [INFO] [1796707393.854900840] [diesel_navigation]: 新目标：(50.00, 0.00)
+[nan_yaw]   [INFO] [1796707394.254975882] [diesel_navigation]: 新目标：(50.00, 0.00)
+[nan_yaw]   [INFO] [1796707394.755747628] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707395.355083857] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707395.955707655] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707396.555672432] [diesel_navigation]: 规划成功：3 个路径点
+[nan_yaw]   [INFO] [1796707397.155751754] [diesel_navigation]: 规划成功：3 个路径点
+===== 全部结束 =====

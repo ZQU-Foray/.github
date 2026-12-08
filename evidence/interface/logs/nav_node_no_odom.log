@@ -1,0 +1,383 @@
+[INFO] [1796707212.748777774] [diesel_navigation]: 车体半径 0.32 m，限速 2.50 m/s
+[INFO] [1796707214.730696490] [diesel_navigation]: 地图就绪：120 x 80，0.100 m/格
+[INFO] [1796707217.555484034] [diesel_navigation]: 新目标：(1.00, 0.00)
+[WARN] [1796707217.555582684] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707217.655423645] [diesel_navigation]: 新目标：(1.00, 0.00)
+[WARN] [1796707217.655488160] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707217.755501074] [diesel_navigation]: 新目标：(1.00, 0.00)
+[WARN] [1796707217.755605255] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707217.855493869] [diesel_navigation]: 新目标：(1.00, 0.00)
+[WARN] [1796707217.855572396] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707217.955478091] [diesel_navigation]: 新目标：(1.00, 0.00)
+[WARN] [1796707217.955575598] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707218.055487322] [diesel_navigation]: 新目标：(1.00, 0.00)
+[WARN] [1796707218.055628935] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707218.155534646] [diesel_navigation]: 新目标：(1.00, 0.00)
+[WARN] [1796707218.155662784] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707218.255508826] [diesel_navigation]: 新目标：(1.00, 0.00)
+[WARN] [1796707218.255610477] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707218.355539160] [diesel_navigation]: 新目标：(1.00, 0.00)
+[WARN] [1796707218.355673688] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707218.455507239] [diesel_navigation]: 新目标：(1.00, 0.00)
+[WARN] [1796707218.455634697] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707218.555498598] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707218.555617587] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707218.655473663] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707218.655558575] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707218.755371830] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707218.755458313] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707218.855400394] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707218.855494565] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707218.955451895] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707218.955545080] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707219.055462300] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707219.055533887] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707219.155396550] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707219.155486842] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707219.255535107] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707219.255635985] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707219.355505837] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707219.355640618] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707219.455481234] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707219.455594502] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707219.555399180] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707219.555485070] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707219.655461668] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707219.655567530] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707219.755453159] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707219.755530475] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707219.855522209] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707219.855610145] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707219.955438848] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707219.955552226] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707220.055391238] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707220.055486610] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707220.155452188] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707220.155560634] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707220.255506042] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707220.255623841] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707220.355605967] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707220.355675999] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707220.455774529] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707220.455912814] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707220.555760278] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707220.555856172] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707220.655736166] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707220.655836670] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707220.755866780] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707220.756006796] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707220.855416914] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707220.855531486] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707220.955438685] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707220.955531623] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707221.055451173] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707221.055550757] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707221.155469142] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707221.155571340] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707221.255531679] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707221.255658938] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707221.355386059] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707221.355499760] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707221.455474263] [diesel_navigation]: 新目标：(1.50, 0.00)
+[WARN] [1796707221.455582896] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707221.555557759] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707221.555679576] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707221.655453615] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707221.655544552] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707221.755464715] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707221.755578210] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707221.855406124] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707221.855494556] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707221.956424431] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707221.956515736] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707222.055368245] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707222.055479942] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707222.155377421] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707222.155495057] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707222.255276374] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707222.255427597] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707222.355414598] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707222.355515856] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707222.455402659] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707222.455535380] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707222.555463301] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707222.555565959] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707222.655388999] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707222.655513470] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707222.755488773] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707222.755616595] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707222.855393183] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707222.855470365] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707222.955409541] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707222.955504398] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707223.055550659] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707223.055664037] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707223.155507226] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707223.155631110] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707223.255660019] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707223.255749179] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707223.355446107] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707223.355553073] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707223.455301860] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707223.455417368] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707223.555455223] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707223.555558027] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707223.655239231] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707223.655387022] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707223.755499780] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707223.755681808] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707223.855461292] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707223.855601320] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707223.955559784] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707223.955686129] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707224.055607142] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707224.055720660] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707224.155494757] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707224.155598888] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707224.255464735] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707224.255564565] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707224.355640541] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707224.355710683] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707224.455275103] [diesel_navigation]: 新目标：(2.00, 0.00)
+[WARN] [1796707224.455369188] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707224.555578554] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707224.555684260] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707224.655531129] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707224.655632260] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707224.755508694] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707224.755602094] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707224.855494157] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707224.855638434] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707224.955474908] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707224.955550184] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707225.055603065] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707225.055716704] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707225.155482895] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707225.155582852] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707225.255452768] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707225.255566943] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707225.355697018] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707225.355805239] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707225.455496650] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707225.455574820] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707225.555424670] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707225.555505836] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707225.655367864] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707225.655432050] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707225.755454131] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707225.755552124] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707225.855443527] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707225.855553354] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707225.955294178] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707225.955408636] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707226.055447980] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707226.055568419] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707226.155401531] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707226.155485910] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707226.255550292] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707226.255651969] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707226.355543975] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707226.355642422] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707226.455448045] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707226.455545498] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707226.555489070] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707226.555592607] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707226.655286526] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707226.655417723] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707226.755488050] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707226.755593466] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707226.855549677] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707226.855652862] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707226.955723939] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707226.955817468] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707227.055461522] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707227.055574646] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707227.155642562] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707227.155768623] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707227.255692118] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707227.255797443] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707227.355834206] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707227.355943806] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707227.455473037] [diesel_navigation]: 新目标：(2.50, 0.00)
+[WARN] [1796707227.455551968] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707227.555475305] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707227.555615343] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707227.655543933] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707227.655646038] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707227.755596385] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707227.755691297] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707227.855537799] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707227.855643064] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707227.955625133] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707227.955720816] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707228.055535691] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707228.055641517] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707228.155458465] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707228.155592433] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707228.255504281] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707228.255608646] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707228.355684274] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707228.355785804] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707228.455481626] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707228.455606278] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707228.555719727] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707228.555819207] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707228.655694834] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707228.655795431] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707228.755747498] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707228.755845575] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707228.855779616] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707228.855888099] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707228.955525477] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707228.955679520] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707229.055683380] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707229.055788962] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707229.155465281] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707229.155567512] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707229.255473998] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707229.255563058] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707229.355493601] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707229.355599610] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707229.455483173] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707229.455590218] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707229.555512533] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707229.555614667] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707229.655510839] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707229.655608503] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707229.755500917] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707229.755609800] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707229.855597795] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707229.855705644] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707229.955522119] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707229.955624747] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707230.055468480] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707230.055579214] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707230.155214167] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707230.155331999] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707230.255456694] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707230.255538070] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707230.355432868] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707230.355566921] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707230.455281406] [diesel_navigation]: 新目标：(nan, 0.00)
+[WARN] [1796707230.455393407] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707230.555417528] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707230.555492668] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707230.655471642] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707230.655578214] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707230.755903900] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707230.756012523] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707230.855462957] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707230.855561807] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707230.955453865] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707230.955583668] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707231.055477253] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707231.055551233] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707231.155533582] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707231.155604989] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707231.255507492] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707231.255646041] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707231.355673168] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707231.355774728] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707231.455586480] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707231.455691062] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707231.555463670] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707231.555564964] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707231.655451581] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707231.655521224] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707231.755549806] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707231.755680512] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707231.855445121] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707231.855566581] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707231.955458935] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707231.955568536] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707232.055303526] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707232.055395120] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707232.155438839] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707232.155511285] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707232.255666398] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707232.255779312] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707232.355815047] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707232.355954005] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707232.455493047] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707232.455577950] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707232.555443510] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707232.555571259] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707232.655457024] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707232.655596774] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707232.755516332] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707232.755653397] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707232.855508160] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707232.855587033] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707232.955662700] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707232.955805063] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707233.055475303] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707233.055582295] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707233.155479567] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707233.155580354] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707233.255519528] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707233.255633000] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707233.355559040] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707233.355671784] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707233.455810726] [diesel_navigation]: 新目标：(50.00, 0.00)
+[WARN] [1796707233.455918962] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707233.555505976] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707233.555605090] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707233.655360171] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707233.655467478] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707233.755702367] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707233.755778727] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707233.855480777] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707233.855596602] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707233.955495781] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707233.955595675] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707234.055448770] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707234.055537512] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707234.155486196] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707234.155591355] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707234.255469754] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707234.255600457] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707234.355349647] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707234.355439762] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707234.455746477] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707234.455884912] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707234.555428125] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707234.555531438] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707234.655840847] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707234.655981232] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707234.755525167] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707234.755666430] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707234.855679149] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707234.855778173] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707234.955529700] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707234.955654998] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707235.055509859] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707235.055613757] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707235.155549613] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707235.155651077] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707235.255537648] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707235.255644464] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707235.355332248] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707235.355455105] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707235.455368992] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707235.455478155] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707235.555503364] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707235.555620570] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707235.655219211] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707235.655305986] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707235.755281255] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707235.755418299] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707235.855470231] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707235.855562852] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707235.955490382] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707235.955590649] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707236.055579031] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707236.055688157] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707236.155509674] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707236.155591971] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707236.255573029] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707236.255703719] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707236.355523806] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707236.355634126] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707236.455464773] [diesel_navigation]: 新目标：(3.00, 0.00)
+[WARN] [1796707236.455570599] [diesel_navigation]: 还缺位姿，先记下目标
+[INFO] [1796707265.679282726] [rclcpp]: signal_handler(SIGINT/SIGTERM)

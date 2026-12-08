@@ -1,0 +1,25 @@
+loadavg=5.90 9.27 8.14 5/13570 1750223
+[INFO] [launch]: All log files can be found below /home/ryanz/.ros/log/2026-12-08-12-23-58-128336-RyanPC-1750226
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server_node-1]: process started with pid [1750241]
+[INFO] [localization_node-2]: process started with pid [1750243]
+[localization_node-2] [INFO] [1796703838.233419277] [diesel_localization]: 有效时限: odom=0.50s lidar=0.20s lost=1.00s 启动=3 帧 恢复=3 帧
+[localization_node-2] [INFO] [1796703838.233526954] [diesel_localization]: 有效判据: fov=360.0x180.0° voxel=0.12m min_source_points=0 max_unobservable_dofs=6 observability_ratio=0.000
+[localization_node-2] [INFO] [1796703838.233595217] [diesel_localization]: 配准后端: pcl_gicp
+[map_server_node-1] [INFO] [1796703838.235882718] [diesel_map_server]: 地图版本 1.0，3600 点，栅格 240x160
+[localization_node-2] [INFO] [1796703838.237279319] [diesel_localization]: odometry 订阅 QoS: best_effort, depth=5（README 声明为 sensor_data）
+[localization_node-2] [INFO] [1796703838.249034766] [diesel_localization]: 先验地图已加载: version=1.0 pcd=2097 grid=240x160
+=== node list ===
+/diesel_localization
+/diesel_map_server
+/transform_listener_impl_60e226b577f0
+=== state hz ===
+average rate: 49.999
+	min: 0.020s max: 0.020s std dev: 0.00009s window: 51
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [localization_node-2]: sending signal 'SIGINT' to process[localization_node-2]
+[INFO] [map_server_node-1]: sending signal 'SIGINT' to process[map_server_node-1]
+[map_server_node-1] [INFO] [1796703867.743698775] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[localization_node-2] [INFO] [1796703867.743742219] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [localization_node-2]: process has died [pid 1750243, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_infantry/install/diesel_localization_ros/lib/diesel_localization_ros/localization_node --ros-args -r __node:=diesel_localization --params-file /home/ryanz/Projects/audit-20261208/work/ws_infantry/install/diesel_localization_bringup/share/diesel_localization_bringup/config/heavy.yaml --params-file /tmp/launch_params_in50lsqr'].
+[ERROR] [map_server_node-1]: process has died [pid 1750241, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_infantry/install/diesel_localization_ros/lib/diesel_localization_ros/map_server_node --ros-args -r __node:=diesel_map_server --params-file /home/ryanz/Projects/audit-20261208/work/ws_infantry/install/diesel_localization_bringup/share/diesel_localization_bringup/config/heavy.yaml --params-file /tmp/launch_params_6h48_yl6'].

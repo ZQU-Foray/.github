@@ -1,0 +1,12 @@
+version: "1.0"
+frame_id: map
+origin: [-6.0, -4.0, 0.0]
+resolution: 0.05
+width: 240
+height: 160
+pcd_file: map.pcd
+grid_file: map.pgm
+created_at: "2026-12-08T12:20:00+08:00"
+source: synthetic-audit-fixture
+pcd_sha256: 5483f69e7bbb3a3e070d3c1a941c1493ab67b27a5170f40e2dd36fb01292f937
+grid_sha256: af541b37b8638e1e96b75555bf9fbf7d6298f9e313934b721c4607c1282b12cf

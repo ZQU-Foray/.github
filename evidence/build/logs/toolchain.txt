@@ -1,0 +1,30 @@
+== 工具链 ==
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+cmake version 3.22.1
+Python 3.10.12
+OS: Ubuntu 22.04.5 LTS
+kernel: 6.8.0-149-generic, nproc: 24
+== ros2 ==
+ROS_DISTRO=humble (/opt/ros/humble)
+== colcon ==
+colcon-argcomplete 0.3.3: up-to-date
+colcon-bash 0.5.0: up-to-date
+colcon-cd 0.2.1: local version is newer than latest release (0.1.1)
+colcon-cmake 0.2.30: up-to-date
+colcon-core 0.21.3: up-to-date
+colcon-defaults 0.2.9: up-to-date
+== ros-humble 包数 ==
+343
+ros-humble-behaviortree-cpp-v3 3.8.7-1jammy.20261110.093800
+ros-humble-nav2-bringup 1.1.20-1jammy.20261123.224650
+ros-humble-ros-gz 0.244.27-1jammy.20261123.223715
+ros-humble-ros-gz-bridge 0.244.27-1jammy.20261110.110817
+ros-humble-ros-gz-image 0.244.27-1jammy.20261110.121308
+ros-humble-ros-gz-interfaces 0.244.27-1jammy.20261105.203402
+ros-humble-ros-gz-sim 0.244.27-1jammy.20261110.095230
+ros-humble-ros-gz-sim-demos 0.244.27-1jammy.20261123.221653
+== gz/ignition ==
+libignition-gazebo6:amd64 6.18.0-1~jammy
+libignition-gazebo6-dev:amd64 6.18.0-1~jammy
+== behaviortree（只有 v3，无 v4）==
+behaviortree_cpp_v3

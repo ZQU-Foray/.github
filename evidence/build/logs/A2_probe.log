@@ -1,0 +1,43 @@
+=== node list ===
+/diesel_localization
+/diesel_map_server
+/transform_listener_impl_625e02dcb7f0
+=== topic list ===
+/aft_mapped_to_init
+/livox/lidar
+/localization/dynamic_obstacles
+/localization/external_pose
+/localization/map_meta
+/localization/state
+/parameter_events
+/rosout
+/tf
+/tf_static
+=== /localization/state hz ===
+average rate: 49.993
+	min: 0.020s max: 0.020s std dev: 0.00015s window: 52
+average rate: 49.993
+	min: 0.020s max: 0.020s std dev: 0.00013s window: 102
+average rate: 49.992
+=== /tf hz ===
+=== /localization/state echo 1 ===
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1796703484
+    nanosec: 49482505
+  frame_id: map
+pose:
+  pose:
+    position:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      w: 1.0
+  covariance:

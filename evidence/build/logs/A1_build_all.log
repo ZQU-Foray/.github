@@ -1,0 +1,745 @@
+== [1/4] Livox SDK2 -> /home/ryanz/Projects/audit-20261208/work/prefix/livox-sdk2
+Livox SDK2 已安装：/home/ryanz/Projects/audit-20261208/work/prefix/livox-sdk2/lib/liblivox_lidar_sdk_shared.so
+== [2/4] MVS SDK -> /home/ryanz/Projects/audit-20261208/work/prefix/mvs-sdk
+MVS SDK 主库已安装：/home/ryanz/Projects/audit-20261208/work/prefix/mvs-sdk/lib/libMvCameraControl.so
+未指定 --package：跳过传输层插件。缺插件时设备能枚举但打不开/取不到帧。
+
+MVS SDK 就绪：/home/ryanz/Projects/audit-20261208/work/prefix/mvs-sdk
+  构建期：-DMVS_ROOT=/home/ryanz/Projects/audit-20261208/work/ws_sentry/third_party/mvs_sdk 或 -DCMAKE_PREFIX_PATH=/home/ryanz/Projects/audit-20261208/work/prefix/mvs-sdk
+  运行期：LD_LIBRARY_PATH 需包含 /home/ryanz/Projects/audit-20261208/work/prefix/mvs-sdk/lib（source scripts/env.sh 已设置）
+== [3/4] small_gicp -> third_party_install
+== [4/4] colcon build（44 包，不 skip）
+[4.816s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'image_transport' is in: /opt/ros/humble
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding image_transport
+
+This may be promoted to an error in a future release of colcon-override-check.
+Starting >>> rmoss_interfaces
+Starting >>> camera_calibration_parsers
+Starting >>> diesel_localization_core
+Starting >>> image_transport
+Starting >>> diesel_platform_core
+Starting >>> rmoss_gz_resources
+Starting >>> fake_vel_transform
+Starting >>> ign_sim_pointcloud_tool
+Starting >>> livox_ros_driver2
+Starting >>> loam_interface
+Starting >>> rmoss_gz_plugins
+Starting >>> sensor_scan_generation
+Starting >>> pb_nav2_plugins
+Starting >>> pb_omni_pid_pursuit_controller
+Starting >>> pb_teleop_twist_joy
+Starting >>> pointcloud_to_laserscan
+Starting >>> rmoss_projectile_motion
+Starting >>> sdformat_tools
+Starting >>> small_gicp_relocalization
+Starting >>> terrain_analysis
+Starting >>> terrain_analysis_ext
+Starting >>> camera_info_manager_py
+Starting >>> diesel_navigation
+Starting >>> diesel_vision_frontend
+--- stderr: rmoss_gz_resources
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< rmoss_gz_resources [7.76s]
+Finished <<< sdformat_tools [8.15s]
+Finished <<< camera_info_manager_py [8.14s]
+Starting >>> pb2025_robot_description
+--- stderr: pb2025_robot_description
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< pb2025_robot_description [4.06s]
+--- stderr: rmoss_projectile_motion
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< rmoss_projectile_motion [16.3s]
+--- stderr: camera_calibration_parsers
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+[Processing: camera_calibration_parsers, diesel_localization_core, diesel_navigation, diesel_platform_core, diesel_vision_frontend, fake_vel_transform, ign_sim_pointcloud_tool, image_transport, livox_ros_driver2, loam_interface, pb_nav2_plugins, pb_omni_pid_pursuit_controller, pb_teleop_twist_joy, pointcloud_to_laserscan, rmoss_gz_plugins, rmoss_interfaces, sensor_scan_generation, small_gicp_relocalization, terrain_analysis, terrain_analysis_ext]
+Finished <<< camera_calibration_parsers [49.4s]
+Starting >>> camera_info_manager
+--- stderr: pb_omni_pid_pursuit_controller
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< pb_omni_pid_pursuit_controller [55.6s]
+--- stderr: diesel_localization_core
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< diesel_localization_core [58.8s]
+Starting >>> diesel_localization_map
+--- stderr: diesel_navigation
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< diesel_navigation [59.2s]
+--- stderr: rmoss_gz_plugins
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< rmoss_gz_plugins [1min 3s]
+--- stderr: pb_teleop_twist_joy
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< pb_teleop_twist_joy [1min 3s]
+--- stderr: fake_vel_transform
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< fake_vel_transform [1min 12s]
+--- stderr: pb_nav2_plugins
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< pb_nav2_plugins [1min 13s]
+--- stderr: diesel_platform_core
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< diesel_platform_core [1min 14s]
+Starting >>> diesel_platform_driver_hikvision
+Starting >>> diesel_platform_driver_livox
+Starting >>> diesel_vision_backend
+--- stderr: ign_sim_pointcloud_tool
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< ign_sim_pointcloud_tool [1min 14s]
+--- stderr: loam_interface
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< loam_interface [1min 16s]
+--- stderr: terrain_analysis_ext
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< terrain_analysis_ext [1min 21s]
+--- stderr: terrain_analysis
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< terrain_analysis [1min 21s]
+--- stderr: rmoss_interfaces
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< rmoss_interfaces [1min 21s]
+Starting >>> rmoss_util
+Starting >>> rmoss_base
+Starting >>> rmoss_gz_base
+Starting >>> rmoss_gz_bridge
+--- stderr: sensor_scan_generation
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< sensor_scan_generation [1min 22s]
+Starting >>> pb2025_sentry_nav
+--- stderr: camera_info_manager
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< camera_info_manager [33.6s]
+--- stderr: pb2025_sentry_nav
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< pb2025_sentry_nav [1.89s]
+--- stderr: pointcloud_to_laserscan
+In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/pointcloud_to_laserscan` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< pointcloud_to_laserscan [1min 30s]
+--- stderr: diesel_vision_frontend
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+
+
+---
+Finished <<< diesel_vision_frontend [1min 33s]
+--- stderr: diesel_platform_driver_livox
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< diesel_platform_driver_livox [37.4s]
+--- stderr: diesel_platform_driver_hikvision
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< diesel_platform_driver_hikvision [37.5s]
+--- stderr: rmoss_util
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< rmoss_util [31.0s]
+--- stderr: small_gicp_relocalization
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< small_gicp_relocalization [2min 1s]
+--- stderr: rmoss_base
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+In file included from /home/ryanz/Projects/audit-20261208/work/ws_sentry/src/rmoss_core/rmoss_base/test/test_fixed_packet_tool.cpp:21:
+/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/rmoss_core/rmoss_base/test/dummy_transporter.hpp: In constructor ‘TransporterFactory::TransporterFactory()’:
+/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/rmoss_core/rmoss_base/test/dummy_transporter.hpp:68:9: warning: ignoring return value of ‘int pipe(int*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   68 |     pipe(fds1);
+      |     ~~~~^~~~~~
+/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/rmoss_core/rmoss_base/test/dummy_transporter.hpp:69:9: warning: ignoring return value of ‘int pipe(int*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   69 |     pipe(fds2);
+      |     ~~~~^~~~~~
+---
+Finished <<< rmoss_base [41.9s]
+--- stderr: image_transport
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< image_transport [2min 7s]
+Starting >>> rmoss_cam
+Starting >>> rmoss_gz_cam
+Starting >>> image_common
+--- stderr: image_common
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< image_common [2.77s]
+--- stderr: diesel_vision_backend
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< diesel_vision_backend [1min 5s]
+--- stderr: livox_ros_driver2
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< livox_ros_driver2 [2min 20s]
+Starting >>> point_lio
+--- stderr: rmoss_gz_bridge
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< rmoss_gz_bridge [1min 5s]
+--- stderr: diesel_localization_map
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< diesel_localization_map [1min 40s]
+Starting >>> diesel_localization_ros
+Starting >>> diesel_localization_relocalization
+--- stderr: rmoss_gz_cam
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< rmoss_gz_cam [38.9s]
+--- stderr: rmoss_cam
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< rmoss_cam [49.1s]
+Starting >>> rmoss_core
+--- stderr: diesel_localization_relocalization
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< diesel_localization_relocalization [18.3s]
+--- stderr: rmoss_core
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< rmoss_core [1.90s]
+--- stderr: rmoss_gz_base
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< rmoss_gz_base [1min 44s]
+--- stderr: point_lio
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+[Processing: diesel_localization_ros, point_lio]
+Finished <<< point_lio [1min 22s]
+Starting >>> pb2025_nav_bringup
+--- stderr: pb2025_nav_bringup
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< pb2025_nav_bringup [2.22s]
+--- stderr: diesel_localization_ros
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< diesel_localization_ros [1min 26s]
+Starting >>> diesel_localization_bringup
+--- stderr: diesel_localization_bringup
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_DISABLE_FIND_PACKAGE_small_gicp
+    DIESEL_BUILD_DRIVER_HIKVISION
+    DIESEL_BUILD_DRIVER_LIVOX
+    DIESEL_LIVOX_SDK_PROVIDER
+    FETCHCONTENT_FULLY_DISCONNECTED
+    FETCHCONTENT_SOURCE_DIR_SMALL_GICP
+    LIVOX_SDK2_ROOT
+    ONNXRUNTIME_DIR
+
+
+---
+Finished <<< diesel_localization_bringup [1.60s]
+
+Summary: 44 packages finished [4min 11s]
+  42 packages had stderr output: camera_calibration_parsers camera_info_manager diesel_localization_bringup diesel_localization_core diesel_localization_map diesel_localization_relocalization diesel_localization_ros diesel_navigation diesel_platform_core diesel_platform_driver_hikvision diesel_platform_driver_livox diesel_vision_backend diesel_vision_frontend fake_vel_transform ign_sim_pointcloud_tool image_common image_transport livox_ros_driver2 loam_interface pb2025_nav_bringup pb2025_robot_description pb2025_sentry_nav pb_nav2_plugins pb_omni_pid_pursuit_controller pb_teleop_twist_joy point_lio pointcloud_to_laserscan rmoss_base rmoss_cam rmoss_core rmoss_gz_base rmoss_gz_bridge rmoss_gz_cam rmoss_gz_plugins rmoss_gz_resources rmoss_interfaces rmoss_projectile_motion rmoss_util sensor_scan_generation small_gicp_relocalization terrain_analysis terrain_analysis_ext
+== colcon build rc=0 elapsed=253s

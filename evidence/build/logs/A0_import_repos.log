@@ -1,0 +1,74 @@
+已注入 GitHub token（作用域：https://github.com/，已清除 checkout 遗留的 extraHeader）
+预建 19 个目标目录
+DIESEL_WS_ROOT=/home/ryanz/Projects/audit-20261208/work/ws_sentry
+== vcs import（按 .repos）
+  third_party/livox_sdk2             OK (f5d9375)
+  third_party/mvs_sdk                OK (b55df46)
+  src/pb2025_sentry_nav              OK (5f645d6)
+  src/pb2025_robot_description       OK (a0541dd)
+  src/rmoss_core                     OK (8209ec5)
+  src/rmoss_gazebo                   OK (7443ff0)
+  src/rmoss_gz_resources             OK (b5c759f)
+  src/rmoss_interfaces               OK (424f50c)
+  src/sdformat_tools                 OK (47c2d1a)
+  src/image_common                   OK (2877505)
+  third_party/small_gicp             OK (fa0cfc9)
+  src/diesel_interfaces              OK (9235f49)
+  src/diesel_platform                OK (403f408)
+  src/diesel_localization            OK (7f4d81a)
+  src/diesel_vision_frontend         OK (ac11181)
+  src/diesel_vision_backend          OK (b97bed6)
+  src/diesel_navigation              OK (66c2e5a)
+  src/diesel_decision                OK (490fde0)
+  src/diesel_robots                  OK (3311fe5)
+逐条导入：0 条失败
+OK: third_party/livox_sdk2  (f5d9375f84ef)
+OK: third_party/mvs_sdk  (b55df46b6dbb)
+OK: src/pb2025_sentry_nav  (5f645d60e8cb)
+OK: src/pb2025_robot_description  (a0541dddcbfe)
+OK: src/rmoss_core  (8209ec517dfb)
+OK: src/rmoss_gazebo  (7443ff06c345)
+OK: src/rmoss_gz_resources  (b5c759f08844)
+OK: src/rmoss_interfaces  (424f50c831b3)
+OK: src/sdformat_tools  (47c2d1a37372)
+OK: src/image_common  (28775054b0f8)
+OK: third_party/small_gicp  (fa0cfc983417)
+OK: src/diesel_interfaces  (9235f493cc8e)
+OK: src/diesel_platform  (403f4081ec5a)
+OK: src/diesel_localization  (7f4d81ac268e)
+OK: src/diesel_vision_frontend  (ac11181eaa73)
+OK: src/diesel_vision_backend  (b97bed6c90e8)
+OK: src/diesel_navigation  (66c2e5a25b89)
+OK: src/diesel_decision  (490fde0604ba)
+OK: src/diesel_robots  (3311fe5d11ba)
+初始化 submodule：src/pb2025_sentry_nav
+子模组 'livox_ros_driver2'（https://github.com/SMBU-PolarBear-Robotics-Team/livox_ros_driver2.git）已对路径 'livox_ros_driver2' 注册
+子模组 'pb_nav2_plugins'（https://github.com/SMBU-PolarBear-Robotics-Team/pb_nav2_plugins.git）已对路径 'pb_nav2_plugins' 注册
+子模组 'pb_omni_pid_pursuit_controller'（https://github.com/SMBU-PolarBear-Robotics-Team/pb_omni_pid_pursuit_controller.git）已对路径 'pb_omni_pid_pursuit_controller' 注册
+子模组 'pb_teleop_twist_joy'（https://github.com/SMBU-PolarBear-Robotics-Team/pb_teleop_twist_joy.git）已对路径 'pb_teleop_twist_joy' 注册
+子模组 'point_lio'（https://github.com/SMBU-PolarBear-Robotics-Team/point_lio.git）已对路径 'point_lio' 注册
+子模组 'pointcloud_to_laserscan'（https://github.com/SMBU-PolarBear-Robotics-Team/pointcloud_to_laserscan.git）已对路径 'pointcloud_to_laserscan' 注册
+子模组 'small_gicp_relocalization'（https://github.com/SMBU-PolarBear-Robotics-Team/small_gicp_relocalization.git）已对路径 'small_gicp_relocalization' 注册
+正克隆到 '/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/pb2025_sentry_nav/livox_ros_driver2'...
+正克隆到 '/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/pb2025_sentry_nav/pb_nav2_plugins'...
+正克隆到 '/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/pb2025_sentry_nav/pb_omni_pid_pursuit_controller'...
+正克隆到 '/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/pb2025_sentry_nav/pb_teleop_twist_joy'...
+正克隆到 '/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/pb2025_sentry_nav/point_lio'...
+正克隆到 '/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/pb2025_sentry_nav/pointcloud_to_laserscan'...
+正克隆到 '/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/pb2025_sentry_nav/small_gicp_relocalization'...
+子模组路径 'livox_ros_driver2'：检出 '524e14a1ec714e427bde729a8f869bb7acd8507d'
+子模组路径 'pb_nav2_plugins'：检出 'e6778ca44d9e88aa612a3c6c87d536a8cfa21705'
+子模组路径 'pb_omni_pid_pursuit_controller'：检出 'b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a'
+子模组路径 'pb_teleop_twist_joy'：检出 'becf0f61b8453ef9b089cbad82e5cb2efe00c31e'
+子模组路径 'point_lio'：检出 'e85e79558cf746f6699888a54285fe48b3b0ac71'
+子模组路径 'pointcloud_to_laserscan'：检出 '5efaa8ba391bf4450a02cc5bb794b586c9f7d267'
+来自 https://github.com/SMBU-PolarBear-Robotics-Team/small_gicp_relocalization
+ * branch            acee40218e5baa2789a2ee9e4c78a95aa336c158 -> FETCH_HEAD
+子模组路径 'small_gicp_relocalization'：检出 'acee40218e5baa2789a2ee9e4c78a95aa336c158'
+初始化了 1 个带 submodule 的上游仓
+OK: third_party/livox_sdk2
+OK: third_party/small_gicp
+OK: third_party/mvs_sdk（私有仓）
+src/ 下 package.xml 数：45
+依赖已导入。
+EXIT=0

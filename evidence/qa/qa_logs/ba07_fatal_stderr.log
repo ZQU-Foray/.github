@@ -1,0 +1,5 @@
+CMake Error at CMakeLists.txt:41 (message):
+  未找到 livox_ros_driver2，跳过 diesel_sim_livox 的 gz
+  插件（整链仿真环境才需要）
+
+

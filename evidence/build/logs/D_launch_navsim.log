@@ -1,0 +1,571 @@
+[INFO] [launch]: All log files can be found below /home/ryanz/.ros/log/2026-12-08-12-25-47-028191-RyanPC-1751805
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign gazebo-1]: process started with pid [1751851]
+[INFO] [create-2]: process started with pid [1751853]
+[INFO] [parameter_bridge-3]: process started with pid [1751861]
+[INFO] [robot_state_publisher-4]: process started with pid [1751863]
+[INFO] [static_transform_publisher-5]: process started with pid [1751865]
+[INFO] [map_server_node-6]: process started with pid [1751868]
+[INFO] [localization_node-7]: process started with pid [1751871]
+[INFO] [loam_interface_node-8]: process started with pid [1751874]
+[INFO] [sensor_scan_generation_node-9]: process started with pid [1751876]
+[localization_node-7] [INFO] [1796703951.571418332] [diesel.sentry.diesel_localization]: 有效时限: odom=2.00s lidar=2.50s lost=5.00s 启动=3 帧 恢复=3 帧
+[localization_node-7] [INFO] [1796703951.571543608] [diesel.sentry.diesel_localization]: 有效判据: fov=360.0x180.0° voxel=0.10m min_source_points=100 max_unobservable_dofs=3 observability_ratio=0.050
+[localization_node-7] [INFO] [1796703951.571631321] [diesel.sentry.diesel_localization]: 配准后端: pcl_gicp
+[localization_node-7] [INFO] [1796703951.577586786] [diesel.sentry.diesel_localization]: odometry 订阅 QoS: best_effort, depth=5（README 声明为 sensor_data）
+[map_server_node-6] [INFO] [1796703951.581531242] [diesel.sentry.diesel_map_server]: 地图版本 1.0.0，51396 点，栅格 512x352
+[static_transform_publisher-5] [INFO] [1796703951.588608786] [body_static_tf]: Spinning until stopped - publishing transform
+[static_transform_publisher-5] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-5] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-5] from 'base_footprint' to 'body'
+[localization_node-7] [INFO] [1796703951.597443078] [diesel.sentry.diesel_localization]: 可观测性分析已启用: 阈值=0.050 法向覆盖=95.6%
+[localization_node-7] [INFO] [1796703951.597764985] [diesel.sentry.diesel_localization]: 先验地图已加载: version=1.0.0 pcd=2072 grid=512x352
+[robot_state_publisher-4] [WARN] [1796703951.825543301] [robot_state_publisher]: No robot_description parameter, but command-line argument available.  Assuming argument is name of URDF file.  This backwards compatibility fallback will be removed in the future.
+[parameter_bridge-3] [INFO] [1796703952.305567228] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796703952.372806196] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/rmul_2027/model/diesel_sim_robot/link/front_mid360/sensor/front_mid360_imu/imu (ignition.msgs.IMU) -> /world/rmul_2027/model/diesel_sim_robot/link/front_mid360/sensor/front_mid360_imu/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796703952.429588943] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/model/diesel_sim_robot/cmd_vel (geometry_msgs/msg/Twist) -> /model/diesel_sim_robot/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796703952.561912199] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/rmul_2027/pose/info (ignition.msgs.Pose_V) -> /world/rmul_2027/pose/info (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[robot_state_publisher-4] [WARN] [1796703952.660688560] [sdformat_urdf]: SDFormat link [front_mid360] has a <sensor>, but URDF does not support this
+[robot_state_publisher-4] [WARN] [1796703952.726349778] [kdl_parser]: The root link base_footprint has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796703952.726677619] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-4] [INFO] [1796703952.726759513] [robot_state_publisher]: got segment chassis
+[robot_state_publisher-4] [INFO] [1796703952.726795987] [robot_state_publisher]: got segment front_mid360
+[create-2] [INFO] [1796703955.409683913] [ros_gz_sim]: Requested creation of entity.
+[create-2] [INFO] [1796703955.409906388] [ros_gz_sim]: OK creation of entity.
+[INFO] [pointlio_mapping-10]: process started with pid [1752037]
+[INFO] [create-2]: process has finished cleanly [pid 1751853]
+[ign gazebo-1] [1;31m[Err] [SystemLoader.cc:94] [0m[1;31mFailed to load system plugin [[0m[1;31mLivoxMid360System[0m[1;31m] : couldn't find shared library.[0m[1;31m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mIgnition Gazebo Server v[0m[1;32m6.18.0[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_rmul_2027_field/share/diesel_rmul_2027_field/worlds/rmul_2027.sdf[0m[1;32m].[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mCreate service on [[0m[1;32m/world/rmul_2027/create[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mRemove service on [[0m[1;32m/world/rmul_2027/remove[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPose service on [[0m[1;32m/world/rmul_2027/set_pose[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPose service on [[0m[1;32m/world/rmul_2027/set_pose_vector[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration service on [[0m[1;32m/world/rmul_2027/light_config[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPhysics service on [[0m[1;32m/world/rmul_2027/set_physics[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates service on [[0m[1;32m/world/rmul_2027/set_spherical_coordinates[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision service on [[0m[1;32m/world/rmul_2027/enable_collision[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision service on [[0m[1;32m/world/rmul_2027/disable_collision[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mMaterial service on [[0m[1;32m/world/rmul_2027/visual_config[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mMaterial service on [[0m[1;32m/world/rmul_2027/wheel_slip[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32m3[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/rmul_2027[0m[1;32m/control], [[0m[1;32m/world/rmul_2027[0m[1;32m/control/state] and [[0m[1;32m/world/rmul_2027[0m[1;32m/playback/control][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mrmul_2027[0m[1;32m] initialized with [[0m[1;32mphysics[0m[1;32m] physics profile.[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLinear velocity initialized to [[0m[1;32m0[0m[1;32m [0m[1;32m0[0m[1;32m [0m[1;32m0[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mAngular velocity initialized to [[0m[1;32m0[0m[1;32m [0m[1;32m0[0m[1;32m [0m[1;32m0[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mVelocityControl subscribing to twist messages on [[0m[1;32m/model/diesel_sim_robot/cmd_vel[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mignition-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[INFO] [set_initial_pose.py-11]: process started with pid [1752106]
+[localization_node-7] [INFO] [1796703958.656385445] [diesel.sentry.diesel_localization]: 收到手动重定位请求
+[set_initial_pose.py-11] [INFO] [1796703958.691282145] [sim_set_initial_pose]: 已摆位到 (6.00, 4.00)：已接受初始位姿，下一帧按该初值配准
+[INFO] [set_initial_pose.py-11]: process has finished cleanly [pid 1752106]
+[ign gazebo-1] libEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+[pointlio_mapping-10] lidar_type: 1
+[pointlio_mapping-10] ~~~~/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/pb2025_sentry_nav/point_lio/ file opened
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[INFO] [map_server-12]: process started with pid [1752264]
+[INFO] [lifecycle_manager-13]: process started with pid [1752266]
+[INFO] [tf_relay.py-14]: process started with pid [1752268]
+[INFO] [controller_server-15]: process started with pid [1752273]
+[INFO] [smoother_server-16]: process started with pid [1752276]
+[INFO] [planner_server-17]: process started with pid [1752278]
+[INFO] [behavior_server-18]: process started with pid [1752280]
+[INFO] [bt_navigator-19]: process started with pid [1752314]
+[INFO] [waypoint_follower-20]: process started with pid [1752319]
+[INFO] [velocity_smoother-21]: process started with pid [1752327]
+[INFO] [lifecycle_manager-22]: process started with pid [1752333]
+[controller_server-15] [INFO] [1796703976.936751729] [diesel.sentry.controller_server]: 
+[controller_server-15] 	controller_server lifecycle node launched. 
+[controller_server-15] 	Waiting on external lifecycle transitions to activate
+[controller_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-16] [INFO] [1796703976.923517540] [diesel.sentry.smoother_server]: 
+[smoother_server-16] 	smoother_server lifecycle node launched. 
+[smoother_server-16] 	Waiting on external lifecycle transitions to activate
+[smoother_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-17] [INFO] [1796703976.937753661] [diesel.sentry.planner_server]: 
+[planner_server-17] 	planner_server lifecycle node launched. 
+[planner_server-17] 	Waiting on external lifecycle transitions to activate
+[planner_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-22] [INFO] [1796703977.037871625] [diesel.sentry.lifecycle_manager_navigation]: Creating
+[lifecycle_manager-13] [INFO] [1796703977.038822790] [lifecycle_manager_map]: Creating
+[velocity_smoother-21] [INFO] [1796703977.065397792] [diesel.sentry.velocity_smoother]: 
+[velocity_smoother-21] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-21] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-20] [INFO] [1796703977.100222910] [diesel.sentry.waypoint_follower]: 
+[waypoint_follower-20] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-20] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-20] [INFO] [1796703977.103197807] [diesel.sentry.waypoint_follower]: Creating
+[lifecycle_manager-13] [INFO] [1796703977.127842492] [lifecycle_manager_map]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-22] [INFO] [1796703977.127920913] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-13] [INFO] [1796703977.200319184] [lifecycle_manager_map]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-13] [INFO] [1796703977.201160512] [lifecycle_manager_map]: [34m[1mConfiguring /map_server[0m[0m
+[map_server-12] [INFO] [1796703977.203746435] [map_server]: 
+[map_server-12] 	map_server lifecycle node launched. 
+[map_server-12] 	Waiting on external lifecycle transitions to activate
+[map_server-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-12] [INFO] [1796703977.204253983] [map_server]: Creating
+[planner_server-17] [INFO] [1796703977.214913852] [diesel.sentry.planner_server]: Creating
+[smoother_server-16] [INFO] [1796703977.216946804] [diesel.sentry.smoother_server]: Creating smoother server
+[controller_server-15] [INFO] [1796703977.234472167] [diesel.sentry.controller_server]: Creating controller server
+[behavior_server-18] [INFO] [1796703977.238684272] [diesel.sentry.behavior_server]: 
+[behavior_server-18] 	behavior_server lifecycle node launched. 
+[behavior_server-18] 	Waiting on external lifecycle transitions to activate
+[behavior_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-19] [INFO] [1796703977.248068711] [diesel.sentry.bt_navigator]: 
+[bt_navigator-19] 	bt_navigator lifecycle node launched. 
+[bt_navigator-19] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-19] [INFO] [1796703977.248253811] [diesel.sentry.bt_navigator]: Creating
+[tf_relay.py-14] [INFO] [1796703977.280450829] [diesel.sentry.tf_relay]: TF 中继已启动：/tf → /diesel/sentry/tf，/tf_static → /diesel/sentry/tf_static
+[planner_server-17] [INFO] [1796703977.283919675] [diesel.sentry.global_costmap.global_costmap]: 
+[planner_server-17] 	global_costmap lifecycle node launched. 
+[planner_server-17] 	Waiting on external lifecycle transitions to activate
+[planner_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-15] [INFO] [1796703977.288185764] [diesel.sentry.local_costmap.local_costmap]: 
+[controller_server-15] 	local_costmap lifecycle node launched. 
+[controller_server-15] 	Waiting on external lifecycle transitions to activate
+[controller_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-12] [INFO] [1796703977.304789974] [map_server]: Configuring
+[map_server-12] [INFO] [1796703977.304887474] [map_io]: Loading yaml file: /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/share/diesel_simulation_bringup/map/nav2/rmul_2027_nav.yaml
+[map_server-12] [INFO] [1796703977.305180202] [map_io]: resolution: 0.025
+[map_server-12] [INFO] [1796703977.305192700] [map_io]: origin[0]: -0.4
+[map_server-12] [INFO] [1796703977.305197955] [map_io]: origin[1]: -0.4
+[map_server-12] [INFO] [1796703977.305202778] [map_io]: origin[2]: 0
+[map_server-12] [INFO] [1796703977.305207570] [map_io]: free_thresh: 0.196
+[map_server-12] [INFO] [1796703977.305212331] [map_io]: occupied_thresh: 0.65
+[map_server-12] [INFO] [1796703977.305217700] [map_io]: mode: trinary
+[map_server-12] [INFO] [1796703977.305223473] [map_io]: negate: 0
+[planner_server-17] [INFO] [1796703977.312923324] [diesel.sentry.global_costmap.global_costmap]: Creating Costmap
+[controller_server-15] [INFO] [1796703977.312973003] [diesel.sentry.local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-22] [INFO] [1796703977.377543936] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-22] [INFO] [1796703977.377588258] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-15] [INFO] [1796703977.377831782] [diesel.sentry.controller_server]: Configuring controller interface
+[controller_server-15] [INFO] [1796703977.378002342] [diesel.sentry.controller_server]: getting goal checker plugins..
+[controller_server-15] [INFO] [1796703977.378138343] [diesel.sentry.controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-15] [INFO] [1796703977.378188616] [diesel.sentry.local_costmap.local_costmap]: Configuring
+[controller_server-15] [INFO] [1796703977.384294675] [diesel.sentry.local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-15] [INFO] [1796703977.388727433] [diesel.sentry.local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[map_server-12] [INFO] [1796703977.389452529] [map_io]: Loading image_file: /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/share/diesel_simulation_bringup/map/nav2/rmul_2027_nav.pgm
+[controller_server-15] [INFO] [1796703977.390139604] [diesel.sentry.local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-15] [INFO] [1796703977.390169277] [diesel.sentry.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-15] [INFO] [1796703977.390827845] [diesel.sentry.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[map_server-12] [INFO] [1796703977.414898117] [map_io]: Read map /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/share/diesel_simulation_bringup/map/nav2/rmul_2027_nav.pgm: 512 X 352 map @ 0.025 m/cell
+[lifecycle_manager-13] [INFO] [1796703977.421228826] [lifecycle_manager_map]: [34m[1mActivating /map_server[0m[0m
+[map_server-12] [INFO] [1796703977.421370338] [map_server]: Activating
+[map_server-12] [INFO] [1796703977.421777444] [map_server]: Creating bond (map_server) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1796703977.423788885] [lifecycle_manager_map]: [34m[1mManaged nodes are active[0m[0m
+[controller_server-15] [INFO] [1796703977.430233583] [diesel.sentry.local_costmap.local_costmap]: StaticLayer: Resizing static layer to 512 X 352 at 0.025000 m/pix
+[controller_server-15] [INFO] [1796703977.431397539] [diesel.sentry.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-15] [INFO] [1796703977.432809015] [diesel.sentry.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-15] [INFO] [1796703977.433211012] [diesel.sentry.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-15] [INFO] [1796703977.434615930] [diesel.sentry.controller_server]: Created controller : FollowPath of type pb_omni_pid_pursuit_controller::OmniPidPursuitController
+[controller_server-15] [INFO] [1796703977.441989447] [diesel.sentry.controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-22] [INFO] [1796703977.449792953] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-16] [INFO] [1796703977.450039318] [diesel.sentry.smoother_server]: Configuring smoother server
+[smoother_server-16] [INFO] [1796703977.476528453] [diesel.sentry.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-16] [INFO] [1796703977.477224491] [diesel.sentry.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-22] [INFO] [1796703977.483297545] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-17] [INFO] [1796703977.483640516] [diesel.sentry.planner_server]: Configuring
+[planner_server-17] [INFO] [1796703977.483676655] [diesel.sentry.global_costmap.global_costmap]: Configuring
+[planner_server-17] [INFO] [1796703977.489572484] [diesel.sentry.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-17] [INFO] [1796703977.493793324] [diesel.sentry.global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-17] [INFO] [1796703977.495152784] [diesel.sentry.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-17] [INFO] [1796703977.495178654] [diesel.sentry.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-17] [INFO] [1796703977.495986006] [diesel.sentry.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-17] [INFO] [1796703977.505784364] [diesel.sentry.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 512 X 352 at 0.025000 m/pix
+[planner_server-17] [INFO] [1796703977.526683650] [diesel.sentry.planner_server]: Created global planner plugin GridBased of type nav2_theta_star_planner/ThetaStarPlanner
+[planner_server-17] [INFO] [1796703977.527451851] [diesel.sentry.planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-22] [INFO] [1796703977.543119598] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-18] [INFO] [1796703977.543408132] [diesel.sentry.behavior_server]: Configuring
+[behavior_server-18] [INFO] [1796703977.556049066] [diesel.sentry.behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-18] [INFO] [1796703977.557420766] [diesel.sentry.behavior_server]: Configuring spin
+[behavior_server-18] [INFO] [1796703977.564826445] [diesel.sentry.behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-18] [INFO] [1796703977.565976676] [diesel.sentry.behavior_server]: Configuring backup
+[behavior_server-18] [INFO] [1796703977.571418875] [diesel.sentry.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-18] [INFO] [1796703977.572709700] [diesel.sentry.behavior_server]: Configuring drive_on_heading
+[behavior_server-18] [INFO] [1796703977.578033709] [diesel.sentry.behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-18] [INFO] [1796703977.580544494] [diesel.sentry.behavior_server]: Configuring assisted_teleop
+[behavior_server-18] [INFO] [1796703977.587463260] [diesel.sentry.behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-18] [INFO] [1796703977.588559666] [diesel.sentry.behavior_server]: Configuring wait
+[lifecycle_manager-22] [INFO] [1796703977.593507019] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-19] [INFO] [1796703977.593862946] [diesel.sentry.bt_navigator]: Configuring
+[lifecycle_manager-22] [INFO] [1796703977.765920031] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-20] [INFO] [1796703977.766149518] [diesel.sentry.waypoint_follower]: Configuring
+[waypoint_follower-20] [INFO] [1796703977.796545345] [diesel.sentry.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-22] [INFO] [1796703977.797347267] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-21] [INFO] [1796703977.797612869] [diesel.sentry.velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-22] [INFO] [1796703977.801782113] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-15] [INFO] [1796703977.801971515] [diesel.sentry.controller_server]: Activating
+[controller_server-15] [INFO] [1796703977.802022368] [diesel.sentry.local_costmap.local_costmap]: Activating
+[controller_server-15] [INFO] [1796703977.802040305] [diesel.sentry.local_costmap.local_costmap]: Checking transform
+[controller_server-15] [INFO] [1796703977.802064482] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703978.302140691] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703978.802139054] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703979.302134858] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703979.802132077] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703980.302135000] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703980.802167208] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703981.302183950] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703981.802175072] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703982.302132570] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703982.802130581] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703983.302126190] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703983.802122518] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703984.302170590] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703984.802139074] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703985.302133982] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703985.802136533] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703986.302118742] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703986.802132483] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703987.302119954] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703987.802122224] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703988.302130966] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703988.802139775] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703989.302130769] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703989.802167474] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703990.302152675] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703990.802127693] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703991.302141040] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703991.802139306] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703992.302131265] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703992.802136233] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703993.302134560] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703993.802118428] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703994.302123287] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703994.804457099] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703995.302135367] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703995.802121212] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703996.302120772] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703996.802121340] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703997.302137233] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703997.802118648] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703998.302138518] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703998.802128101] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703999.302133287] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796703999.802130756] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704000.302125627] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704000.802138032] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704001.302167808] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704001.802118666] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704002.302136709] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704002.802172038] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704003.302177985] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704003.802132454] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704004.302132408] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704004.802123137] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704005.302137857] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704005.802132248] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704006.302126746] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704006.802131288] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704007.302133675] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704007.802124006] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704008.302136294] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704008.802102070] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704009.302129748] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704009.802120209] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704010.302120714] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704010.802131388] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704011.302326117] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704011.802136410] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704012.302127978] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704012.802164310] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704013.302135154] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704013.802131841] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704014.302134013] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704014.802132178] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704015.302130571] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704015.802169604] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704016.302123514] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704016.802133246] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704017.302169124] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704017.802129986] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704018.302124762] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704018.802141250] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704019.302232562] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704019.802175059] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704020.302127360] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704020.802136861] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704021.302127219] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704021.802168693] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704022.302132726] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704022.802133801] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704023.302117040] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704023.802148645] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704024.302130749] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704024.802136792] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704025.302133525] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704025.802133701] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704026.302138363] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704026.802142692] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704027.302104506] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704027.802161433] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704028.302132960] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704028.802129765] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704029.302128313] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704029.802170100] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704030.302168405] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704030.802148865] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704031.302174606] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704031.802136912] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704032.302133681] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704032.802138578] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704033.302133152] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704033.802143797] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704034.302138029] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704034.802169950] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704035.302168205] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704035.802139143] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704036.302168367] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704036.802128647] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704037.302169913] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704037.802136898] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704038.302129818] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704038.802168067] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704039.302160243] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704039.802131670] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704040.302161522] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704040.802165656] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704041.302125726] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704041.802130920] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704042.302128834] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704042.802169853] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704043.302138902] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704043.802168067] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704044.302178460] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704044.802131617] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704045.302135588] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704045.802129297] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704046.302139809] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704046.802128068] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704047.302143848] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704047.802171209] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704048.302125782] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704048.802171651] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704049.302128921] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704049.802138609] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704050.302171315] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704050.802161062] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704051.302169747] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704051.802130727] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704052.302130889] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704052.802116730] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704053.302132259] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704053.802121382] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704054.302121256] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704054.802171551] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704055.302130922] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704055.802181094] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704056.302128857] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704056.802122784] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704057.302171883] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704057.802139276] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704058.302142952] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704058.802130000] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704059.302171044] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704059.802133755] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704060.302121189] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704060.802135017] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704061.302143793] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704061.802135436] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704062.302132704] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704062.802136140] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704063.302138210] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704063.802140718] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704064.302184727] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704064.802130271] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704065.302129826] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704065.802120628] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704066.302136240] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704066.802135347] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704067.302130194] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704067.802181576] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704068.302134253] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704068.802124855] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704069.302151272] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704069.802131807] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704070.302133847] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704070.802133867] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704071.302133264] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704071.802133567] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704072.302137135] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704072.802123178] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704073.302138689] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704073.802137280] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704074.302173326] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704074.802122409] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704075.302168774] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704075.802135430] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704076.302143291] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704076.802173588] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704077.302125088] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704077.802141344] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704078.302135443] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704078.802133017] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704079.302132876] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704079.802139284] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704080.302174582] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704080.802131580] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704081.302159048] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704081.802136774] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704082.302139006] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704082.802134655] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704083.302139154] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704083.802132476] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704084.302112241] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704084.802127904] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704085.302135350] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704085.802170421] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704086.302147890] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704086.802123607] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704087.302140225] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704087.802209302] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704088.302145713] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704088.802121454] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704089.302134294] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704089.802139059] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704090.302145035] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704090.802128803] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704091.302140610] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704091.802138201] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704092.302160271] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704092.802141909] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704093.302174231] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704093.802142108] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704094.302145317] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704094.802140553] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704095.302176676] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704095.802131918] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704096.302146874] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[INFO] [lifecycle_manager-22]: sending signal 'SIGINT' to process[lifecycle_manager-22]
+[INFO] [velocity_smoother-21]: sending signal 'SIGINT' to process[velocity_smoother-21]
+[INFO] [waypoint_follower-20]: sending signal 'SIGINT' to process[waypoint_follower-20]
+[INFO] [bt_navigator-19]: sending signal 'SIGINT' to process[bt_navigator-19]
+[ERROR] [velocity_smoother-21]: process has died [pid 1752327, exit code -2, cmd '/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother --ros-args --log-level info --ros-args -r __node:=velocity_smoother -r __ns:=/diesel/sentry --params-file /tmp/launch_params_5x8qs51p -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav -r cmd_vel_smoothed:=cmd_vel'].
+[INFO] [behavior_server-18]: sending signal 'SIGINT' to process[behavior_server-18]
+[ERROR] [waypoint_follower-20]: process has died [pid 1752319, exit code -2, cmd '/opt/ros/humble/lib/nav2_waypoint_follower/waypoint_follower --ros-args --log-level info --ros-args -r __node:=waypoint_follower -r __ns:=/diesel/sentry --params-file /tmp/launch_params_5x8qs51p -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [planner_server-17]: sending signal 'SIGINT' to process[planner_server-17]
+[ERROR] [behavior_server-18]: process has died [pid 1752280, exit code -2, cmd '/opt/ros/humble/lib/nav2_behaviors/behavior_server --ros-args --log-level info --ros-args -r __node:=behavior_server -r __ns:=/diesel/sentry --params-file /tmp/launch_params_5x8qs51p -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [smoother_server-16]: sending signal 'SIGINT' to process[smoother_server-16]
+[INFO] [controller_server-15]: sending signal 'SIGINT' to process[controller_server-15]
+[ERROR] [planner_server-17]: process has died [pid 1752278, exit code -2, cmd '/opt/ros/humble/lib/nav2_planner/planner_server --ros-args --log-level info --ros-args -r __node:=planner_server -r __ns:=/diesel/sentry --params-file /tmp/launch_params_5x8qs51p -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [tf_relay.py-14]: sending signal 'SIGINT' to process[tf_relay.py-14]
+[ERROR] [smoother_server-16]: process has died [pid 1752276, exit code -2, cmd '/opt/ros/humble/lib/nav2_smoother/smoother_server --ros-args --log-level info --ros-args -r __node:=smoother_server -r __ns:=/diesel/sentry --params-file /tmp/launch_params_5x8qs51p -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [lifecycle_manager-13]: sending signal 'SIGINT' to process[lifecycle_manager-13]
+[INFO] [map_server-12]: sending signal 'SIGINT' to process[map_server-12]
+[INFO] [pointlio_mapping-10]: sending signal 'SIGINT' to process[pointlio_mapping-10]
+[ERROR] [tf_relay.py-14]: process has died [pid 1752268, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/lib/diesel_simulation_bringup/tf_relay.py --ros-args -r __node:=tf_relay -r __ns:=/diesel/sentry --params-file /tmp/launch_params_xfnuq4ui'].
+[ERROR] [lifecycle_manager-13]: process has died [pid 1752266, exit code -2, cmd '/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args -r __node:=lifecycle_manager_map --params-file /tmp/launch_params__v0vzkml'].
+[INFO] [sensor_scan_generation_node-9]: sending signal 'SIGINT' to process[sensor_scan_generation_node-9]
+[ERROR] [map_server-12]: process has died [pid 1752264, exit code -2, cmd '/opt/ros/humble/lib/nav2_map_server/map_server --ros-args -r __node:=map_server --params-file /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/share/diesel_simulation_bringup/config/nav2_params_sim.yaml --params-file /tmp/launch_params_y7ago4lo'].
+[INFO] [loam_interface_node-8]: sending signal 'SIGINT' to process[loam_interface_node-8]
+[INFO] [localization_node-7]: sending signal 'SIGINT' to process[localization_node-7]
+[ERROR] [sensor_scan_generation_node-9]: process has died [pid 1751876, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sentry/install/sensor_scan_generation/lib/sensor_scan_generation/sensor_scan_generation_node --ros-args -r __node:=sensor_scan_generation --params-file /tmp/launch_params_cvletw9k'].
+[INFO] [map_server_node-6]: sending signal 'SIGINT' to process[map_server_node-6]
+[ERROR] [loam_interface_node-8]: process has died [pid 1751874, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sentry/install/loam_interface/lib/loam_interface/loam_interface_node --ros-args -r __node:=loam_interface --params-file /tmp/launch_params_dz54zvxw'].
+[INFO] [static_transform_publisher-5]: sending signal 'SIGINT' to process[static_transform_publisher-5]
+[ERROR] [localization_node-7]: process has died [pid 1751871, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sentry/install/diesel_localization_ros/lib/diesel_localization_ros/localization_node --ros-args -r __node:=diesel_localization -r __ns:=/diesel/sentry --params-file /tmp/tmpil98h7jb --params-file /tmp/launch_params_h28xqdc8'].
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[ERROR] [map_server_node-6]: process has died [pid 1751868, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sentry/install/diesel_localization_ros/lib/diesel_localization_ros/map_server_node --ros-args -r __node:=diesel_map_server -r __ns:=/diesel/sentry --params-file /tmp/tmp9l2b51rw --params-file /tmp/launch_params_p4kpp1_7'].
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[ERROR] [static_transform_publisher-5]: process has died [pid 1751865, exit code -2, cmd '/opt/ros/humble/lib/tf2_ros/static_transform_publisher --frame-id base_footprint --child-frame-id body --x 0.0 --y 0.0 --z 0.0 --roll 0.0 --pitch 0.0 --yaw 0.0 --ros-args -r __node:=body_static_tf --params-file /tmp/launch_params_inrwixcm'].
+[INFO] [ign gazebo-1]: sending signal 'SIGINT' to process[ign gazebo-1]
+[lifecycle_manager-22] [INFO] [1796704096.681606364] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-22] [INFO] [1796704096.681725988] [diesel.sentry.lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[waypoint_follower-20] [INFO] [1796704096.681605737] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-20] [INFO] [1796704096.681766930] [diesel.sentry.waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-20] [INFO] [1796704096.681858776] [diesel.sentry.waypoint_follower]: Cleaning up
+[ERROR] [robot_state_publisher-4]: process has died [pid 1751863, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/share/diesel_simulation_bringup/models/diesel_sim_robot/model.sdf --ros-args --params-file /tmp/launch_params_4jaxy3k_'].
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 1751861]
+[smoother_server-16] [INFO] [1796704096.681629867] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-16] [INFO] [1796704096.681755071] [diesel.sentry.smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-16] [INFO] [1796704096.681845365] [diesel.sentry.smoother_server]: Cleaning up
+[bt_navigator-19] [INFO] [1796704096.681627165] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-19] [INFO] [1796704096.681778186] [diesel.sentry.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-19] [INFO] [1796704096.681862747] [diesel.sentry.bt_navigator]: Cleaning up
+[controller_server-15] [INFO] [1796704096.681660305] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-15] [INFO] [1796704096.681857802] [diesel.sentry.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-15] [INFO] [1796704096.681975890] [diesel.sentry.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[velocity_smoother-21] [INFO] [1796704096.681671488] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-21] [INFO] [1796704096.681850475] [diesel.sentry.velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-21] [INFO] [1796704096.681982730] [diesel.sentry.velocity_smoother]: Cleaning up
+[velocity_smoother-21] [INFO] [1796704096.682083515] [diesel.sentry.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[pointlio_mapping-10] [WARN] [1796704096.681649404] [laserMapping]: catch sig 2
+[sensor_scan_generation_node-9] [INFO] [1796704096.681662115] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-18] [INFO] [1796704096.681700660] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-18] [INFO] [1796704096.681872992] [diesel.sentry.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-18] [INFO] [1796704096.681995149] [diesel.sentry.behavior_server]: Cleaning up
+[behavior_server-18] [INFO] [1796704096.690123491] [diesel.sentry.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[parameter_bridge-3] [INFO] [1796704096.681721126] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-13] [INFO] [1796704096.681996748] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-13] [INFO] [1796704096.682151907] [lifecycle_manager_map]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_map)
+[lifecycle_manager-13] [INFO] [1796704096.691506546] [lifecycle_manager_map]: Destroying lifecycle_manager_map
+[loam_interface_node-8] [INFO] [1796704096.681977788] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-5] [INFO] [1796704096.682207988] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[localization_node-7] [INFO] [1796704096.682534685] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-12] [INFO] [1796704096.682558626] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-12] [INFO] [1796704096.682690638] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-12] [INFO] [1796704096.682762392] [map_server]: Deactivating
+[map_server-12] [INFO] [1796704096.682797300] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-12] [INFO] [1796704096.693651492] [map_server]: Cleaning up
+[map_server-12] [INFO] [1796704096.693769181] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[controller_server-15] [INFO] [1796704096.683092849] [diesel.sentry.local_costmap.local_costmap]: start
+[controller_server-15] [ERROR] [1796704096.683137084] [diesel.sentry.local_costmap.local_costmap]: Failed to finish transition 3. Current state is now: active (Could not publish transition: publisher's context is invalid, at ./src/rcl/publisher.c:389, at ./src/rcl_lifecycle.c:368)
+[controller_server-15] [INFO] [1796704096.683163095] [diesel.sentry.controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::OmniPidPursuitController
+[controller_server-15] [INFO] [1796704096.683183053] [diesel.sentry.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[controller_server-15] [ERROR] [1796704096.694792179] [diesel.sentry.controller_server]: Caught exception in callback for transition 13
+[controller_server-15] [ERROR] [1796704096.694808351] [diesel.sentry.controller_server]: Original error: could not create publisher: rcl node's context is invalid, at ./src/rcl/node.c:428
+[controller_server-15] [ERROR] [1796704096.694827419] [diesel.sentry.controller_server]: Failed to finish transition 3. Current state is now: errorprocessing (Could not publish transition: publisher's context is invalid, at ./src/rcl/publisher.c:389, at ./src/rcl_lifecycle.c:368)
+[planner_server-17] [INFO] [1796704096.683325133] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-17] [INFO] [1796704096.683409931] [diesel.sentry.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-17] [INFO] [1796704096.683486007] [diesel.sentry.planner_server]: Cleaning up
+[map_server_node-6] [INFO] [1796704096.684123179] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1796704096.685382112] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-20] [INFO] [1796704096.689703817] [diesel.sentry.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[waypoint_follower-20] [INFO] [1796704096.706543431] [diesel.sentry.waypoint_follower]: Destroying
+[velocity_smoother-21] [INFO] [1796704096.690186858] [diesel.sentry.velocity_smoother]: Destroying
+[smoother_server-16] [INFO] [1796704096.709510498] [diesel.sentry.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[planner_server-17] [INFO] [1796704096.712194667] [diesel.sentry.global_costmap.global_costmap]: Cleaning up
+[planner_server-17] [INFO] [1796704096.721233446] [diesel.sentry.planner_server]: CleaningUp plugin GridBased of type nav2_theta_star_planner
+[smoother_server-16] [INFO] [1796704096.714178829] [diesel.sentry.smoother_server]: Destroying
+[map_server-12] [INFO] [1796704096.715721502] [map_server]: Destroying
+[controller_server-15] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[controller_server-15]          at line 127 in ./src/class_loader.cpp
+[controller_server-15] terminate called without an active exception
+[planner_server-17] [INFO] [1796704096.729740748] [diesel.sentry.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-17] [INFO] [1796704096.731531553] [diesel.sentry.global_costmap.global_costmap]: Destroying
+[bt_navigator-19] [INFO] [1796704096.731270572] [diesel.sentry.bt_navigator]: Completed Cleaning up
+[bt_navigator-19] [INFO] [1796704096.731327771] [diesel.sentry.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[behavior_server-18] [INFO] [1796704096.735272030] [diesel.sentry.behavior_server]: Destroying
+[bt_navigator-19] [INFO] [1796704096.737234766] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-19] [INFO] [1796704096.740118697] [diesel.sentry.bt_navigator]: Destroying
+[planner_server-17] [INFO] [1796704096.739976930] [diesel.sentry.planner_server]: Destroying
+[pointlio_mapping-10] [WARN] [1796704096.775439432] [laserMapping]: catch sig 2
+[INFO] [bt_navigator-19]: process has finished cleanly [pid 1752314]
+[INFO] [pointlio_mapping-10]: process has finished cleanly [pid 1752037]
+[lifecycle_manager-22] [ERROR] [1796704098.695391433] [diesel.sentry.lifecycle_manager_navigation]: Failed to change state for node: controller_server. Exception: controller_server/get_state service client: async_send_request failed.
+[lifecycle_manager-22] [ERROR] [1796704098.695515280] [diesel.sentry.lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[lifecycle_manager-22] [INFO] [1796704098.707863090] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-22] [INFO] [1796704098.708157025] [diesel.sentry.lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [lifecycle_manager-22]: process has finished cleanly [pid 1752333]
+[ERROR] [controller_server-15]: process has died [pid 1752273, exit code -6, cmd '/opt/ros/humble/lib/nav2_controller/controller_server --ros-args --log-level info --ros-args -r __ns:=/diesel/sentry --params-file /tmp/launch_params_5x8qs51p -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].
+[ERROR] [ign gazebo-1]: process[ign gazebo-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [ign gazebo-1]: sending signal 'SIGTERM' to process[ign gazebo-1]
+[ERROR] [ign gazebo-1]: process has died [pid 1751851, exit code -15, cmd 'ruby /usr/bin/ign gazebo /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_rmul_2027_field/share/diesel_rmul_2027_field/worlds/rmul_2027.sdf -r -v 3 -s --headless-rendering --force-version 6'].
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m
+[INFO] [launch]: process[ign gazebo-1] was required: shutting down launched system

@@ -1,0 +1,18 @@
+[INFO] [launch]: All log files can be found below /home/ryanz/.ros/log/2026-12-08-13-13-01-838345-RyanPC-1773457
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server_node-1]: process started with pid [1773458]
+[INFO] [localization_node-2]: process started with pid [1773460]
+[map_server_node-1] [ERROR] [1796706781.942358443] [diesel_map_server]: map_manifest 未设置，地图服务不可用
+[localization_node-2] [INFO] [1796706781.947268389] [diesel_localization]: 有效时限: odom=0.50s lidar=0.20s lost=1.00s 启动=3 帧 恢复=3 帧
+[localization_node-2] [INFO] [1796706781.947398594] [diesel_localization]: 有效判据: fov=30.0x180.0° voxel=0.10m min_source_points=100 max_unobservable_dofs=3 observability_ratio=0.050
+[localization_node-2] [INFO] [1796706781.947471601] [diesel_localization]: 配准后端: pcl_gicp
+[localization_node-2] [INFO] [1796706781.951624005] [diesel_localization]: odometry 订阅 QoS: best_effort, depth=5（README 声明为 sensor_data）
+[localization_node-2] [ERROR] [1796706781.952862647] [diesel_localization]: map_manifest 未设置，定位节点无法启动地图配准
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[INFO] [localization_node-2]: sending signal 'SIGINT' to process[localization_node-2]
+[INFO] [map_server_node-1]: sending signal 'SIGINT' to process[map_server_node-1]
+[localization_node-2] [INFO] [1796706802.678908879] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server_node-1] [INFO] [1796706802.678963270] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [localization_node-2]: process has died [pid 1773460, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sentry/install/diesel_localization_ros/lib/diesel_localization_ros/localization_node --ros-args -r __node:=diesel_localization --params-file /home/ryanz/Projects/audit-20261208/work/ws_sentry/install/diesel_localization_bringup/share/diesel_localization_bringup/config/sentry.yaml --params-file /tmp/launch_params_vhibhafp'].
+[ERROR] [map_server_node-1]: process has died [pid 1773458, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sentry/install/diesel_localization_ros/lib/diesel_localization_ros/map_server_node --ros-args -r __node:=diesel_map_server --params-file /home/ryanz/Projects/audit-20261208/work/ws_sentry/install/diesel_localization_bringup/share/diesel_localization_bringup/config/sentry.yaml --params-file /tmp/launch_params_jp2nr_ek'].

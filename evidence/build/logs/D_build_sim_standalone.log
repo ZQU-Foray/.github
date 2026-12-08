@@ -1,0 +1,13 @@
+Starting >>> diesel_rmul_2027_field
+Starting >>> diesel_sim_livox
+Starting >>> diesel_sim_tools
+Starting >>> diesel_sim_mcu
+Finished <<< diesel_rmul_2027_field [1.36s]
+Finished <<< diesel_sim_tools [1.64s]
+Finished <<< diesel_sim_mcu [2.62s]
+Finished <<< diesel_sim_livox [5.07s]
+Starting >>> diesel_simulation_bringup
+Finished <<< diesel_simulation_bringup [1.22s]
+
+Summary: 5 packages finished [6.69s]
+rc=0

@@ -1,0 +1,25 @@
+=== RTF (real_time_factor) ===
+transforms:
+- header:
+    stamp:
+      sec: 0
+      nanosec: 0
+=== /localization/state ===
+WARNING: topic [/diesel/sentry/localization/state] does not appear to be published yet
+average rate: 49.989
+	min: 0.020s max: 0.020s std dev: 0.00010s window: 51
+=== /clock hz ===
+average rate: 363.512
+	min: 0.000s max: 0.335s std dev: 0.01742s window: 365
+average rate: 431.716
+=== /map ===
+0.02500000037252903
+---
+=== TF map->odom ===
+[INFO] [1796704017.981301609] [tf2_echo]: Waiting for transform map ->  odom: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1796704019.934865648] [tf2_echo]: Waiting for transform map ->  odom: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1796704020.934870994] [tf2_echo]: Waiting for transform map ->  odom: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1796704021.934905522] [tf2_echo]: Waiting for transform map ->  odom: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1796704023.934875250] [tf2_echo]: Waiting for transform map ->  odom: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1796704025.934872672] [tf2_echo]: Waiting for transform map ->  odom: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1796704027.642369168] [rclcpp]: signal_handler(SIGINT/SIGTERM)

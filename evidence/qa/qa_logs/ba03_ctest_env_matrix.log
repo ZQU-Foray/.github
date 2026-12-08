@@ -1,0 +1,28 @@
+### 环境：source /opt/ros/humble/setup.bash 后的 LD_LIBRARY_PATH
+NATIVE_LD=[/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib]
+### 情形 A：env -u LD_LIBRARY_PATH（主审"5 failures / libament_index_cpp.so"现场）
+1/9 Test #1: diesel_nav_backend_test ..........   Passed    0.00 sec
+2/9 Test #2: diesel_decision_test .............   Passed    0.00 sec
+3/9 Test #3: diesel_hysteresis_test ...........   Passed    0.00 sec
+4/9 Test #4: diesel_state_estimator_test ......   Passed    0.00 sec
+5/9 Test #5: diesel_patrol_test ...............***Failed    0.00 sec
+6/9 Test #6: diesel_failure_recovery_test .....***Failed    0.00 sec
+7/9 Test #7: diesel_all_skills_test ...........***Failed    0.00 sec
+8/9 Test #8: diesel_opening_capture_test ......***Failed    0.00 sec
+9/9 Test #9: diesel_central_zone_test .........***Failed    0.00 sec
+44% tests passed, 5 tests failed out of 9
+### 情形 B：LD_LIBRARY_PATH=<本进程原生值>（= 主审"加 LD_LIBRARY_PATH 后全过"）
+1/9 Test #1: diesel_nav_backend_test ..........   Passed    0.00 sec
+2/9 Test #2: diesel_decision_test .............   Passed    0.00 sec
+3/9 Test #3: diesel_hysteresis_test ...........   Passed    0.00 sec
+4/9 Test #4: diesel_state_estimator_test ......   Passed    0.00 sec
+5/9 Test #5: diesel_patrol_test ...............   Passed    0.01 sec
+6/9 Test #6: diesel_failure_recovery_test .....   Passed    0.01 sec
+7/9 Test #7: diesel_all_skills_test ...........   Passed    0.01 sec
+8/9 Test #8: diesel_opening_capture_test ......   Passed    0.01 sec
+9/9 Test #9: diesel_central_zone_test .........   Passed    0.01 sec
+100% tests passed, 0 tests failed out of 9
+### 情形 C：仅加 BT4 库目录
+44% tests passed, 5 tests failed out of 9
+### 说明：BASE_LD（去掉 opt/rviz_ogre_vendor/lib）在本 shell 里不等于原生值，
+###      A0 实验出现过一次全过，与 A 矛盾 → 该环境因子未完全隔离，结论只取稳定可复现的 A/B。

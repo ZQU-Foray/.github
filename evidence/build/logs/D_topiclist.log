@@ -1,0 +1,439 @@
+loadavg_before=5.40 6.32 6.84 14/13578 1758074
+[INFO] [launch]: All log files can be found below /home/ryanz/.ros/log/2026-12-08-12-35-43-397592-RyanPC-1758077
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign gazebo-1]: process started with pid [1758081]
+[INFO] [create-2]: process started with pid [1758083]
+[INFO] [parameter_bridge-3]: process started with pid [1758085]
+[INFO] [robot_state_publisher-4]: process started with pid [1758087]
+[INFO] [static_transform_publisher-5]: process started with pid [1758090]
+[INFO] [map_server_node-6]: process started with pid [1758092]
+[INFO] [localization_node-7]: process started with pid [1758094]
+[INFO] [loam_interface_node-8]: process started with pid [1758096]
+[INFO] [sensor_scan_generation_node-9]: process started with pid [1758098]
+[static_transform_publisher-5] [INFO] [1796704544.070547385] [body_static_tf]: Spinning until stopped - publishing transform
+[static_transform_publisher-5] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-5] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-5] from 'base_footprint' to 'body'
+[robot_state_publisher-4] [WARN] [1796704544.073285520] [robot_state_publisher]: No robot_description parameter, but command-line argument available.  Assuming argument is name of URDF file.  This backwards compatibility fallback will be removed in the future.
+[localization_node-7] [INFO] [1796704544.088753208] [diesel.sentry.diesel_localization]: 有效时限: odom=2.00s lidar=2.50s lost=5.00s 启动=3 帧 恢复=3 帧
+[localization_node-7] [INFO] [1796704544.088898048] [diesel.sentry.diesel_localization]: 有效判据: fov=360.0x180.0° voxel=0.10m min_source_points=100 max_unobservable_dofs=3 observability_ratio=0.050
+[localization_node-7] [INFO] [1796704544.088999758] [diesel.sentry.diesel_localization]: 配准后端: pcl_gicp
+[localization_node-7] [INFO] [1796704544.095473349] [diesel.sentry.diesel_localization]: odometry 订阅 QoS: best_effort, depth=5（README 声明为 sensor_data）
+[map_server_node-6] [INFO] [1796704544.100198637] [diesel.sentry.diesel_map_server]: 地图版本 1.0.0，51396 点，栅格 512x352
+[localization_node-7] [INFO] [1796704544.116566731] [diesel.sentry.diesel_localization]: 可观测性分析已启用: 阈值=0.050 法向覆盖=95.6%
+[localization_node-7] [INFO] [1796704544.116935536] [diesel.sentry.diesel_localization]: 先验地图已加载: version=1.0.0 pcd=2072 grid=512x352
+[parameter_bridge-3] [INFO] [1796704544.137283955] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796704544.138377549] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/rmul_2027/model/diesel_sim_robot/link/front_mid360/sensor/front_mid360_imu/imu (ignition.msgs.IMU) -> /world/rmul_2027/model/diesel_sim_robot/link/front_mid360/sensor/front_mid360_imu/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796704544.141362636] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/model/diesel_sim_robot/cmd_vel (geometry_msgs/msg/Twist) -> /model/diesel_sim_robot/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796704544.142424390] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/rmul_2027/pose/info (ignition.msgs.Pose_V) -> /world/rmul_2027/pose/info (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[robot_state_publisher-4] [WARN] [1796704544.230576690] [sdformat_urdf]: SDFormat link [front_mid360] has a <sensor>, but URDF does not support this
+[robot_state_publisher-4] [WARN] [1796704544.235900189] [kdl_parser]: The root link base_footprint has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-4] [INFO] [1796704544.236152219] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-4] [INFO] [1796704544.236190094] [robot_state_publisher]: got segment chassis
+[robot_state_publisher-4] [INFO] [1796704544.236198136] [robot_state_publisher]: got segment front_mid360
+[create-2] [INFO] [1796704544.625889437] [ros_gz_sim]: Requested creation of entity.
+[create-2] [INFO] [1796704544.626031494] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-2]: process has finished cleanly [pid 1758083]
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mIgnition Gazebo Server v[0m[1;32m6.18.0[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_rmul_2027_field/share/diesel_rmul_2027_field/worlds/rmul_2027.sdf[0m[1;32m].[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mCreate service on [[0m[1;32m/world/rmul_2027/create[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mRemove service on [[0m[1;32m/world/rmul_2027/remove[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPose service on [[0m[1;32m/world/rmul_2027/set_pose[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPose service on [[0m[1;32m/world/rmul_2027/set_pose_vector[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration service on [[0m[1;32m/world/rmul_2027/light_config[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPhysics service on [[0m[1;32m/world/rmul_2027/set_physics[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates service on [[0m[1;32m/world/rmul_2027/set_spherical_coordinates[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision service on [[0m[1;32m/world/rmul_2027/enable_collision[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision service on [[0m[1;32m/world/rmul_2027/disable_collision[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mMaterial service on [[0m[1;32m/world/rmul_2027/visual_config[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mMaterial service on [[0m[1;32m/world/rmul_2027/wheel_slip[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32m3[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/rmul_2027[0m[1;32m/control], [[0m[1;32m/world/rmul_2027[0m[1;32m/control/state] and [[0m[1;32m/world/rmul_2027[0m[1;32m/playback/control][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mrmul_2027[0m[1;32m] initialized with [[0m[1;32mphysics[0m[1;32m] physics profile.[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLinear velocity initialized to [[0m[1;32m0[0m[1;32m [0m[1;32m0[0m[1;32m [0m[1;32m0[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mAngular velocity initialized to [[0m[1;32m0[0m[1;32m [0m[1;32m0[0m[1;32m [0m[1;32m0[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mVelocityControl subscribing to twist messages on [[0m[1;32m/model/diesel_sim_robot/cmd_vel[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [livox] 角度表 800000 点, 俯仰 [-7.212, 52.164] deg
+[ign gazebo-1] [livox] configured topic=/livox/lidar link=front_mid360 grid=2048x336 ppf=20000
+[ign gazebo-1] libEGL warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mignition-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/rmul_2027/scene/info[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/rmul_2027/scene/deletion[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/rmul_2027/state[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/rmul_2027[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mignition-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[ign gazebo-1] [livox] GpuRays created range=2048x336
+[ign gazebo-1] [livox] frame=1 points=1901/20000 sim=0.00
+[INFO] [pointlio_mapping-10]: process started with pid [1758317]
+[pointlio_mapping-10] [INFO] [1796704548.302990893] [ImuProcess]: IMU Initializing: 1.0 %
+[pointlio_mapping-10] [WARN] [1796704548.303134526] [ImuProcess]: reset ImuProcess
+[pointlio_mapping-10] [INFO] [1796704548.426938491] [ImuProcess]: IMU Initializing: 21.0 %
+[pointlio_mapping-10] [INFO] [1796704548.546908972] [ImuProcess]: IMU Initializing: 62.0 %
+[pointlio_mapping-10] [INFO] [1796704548.546947099] [ImuProcess]: IMU Initializing: 100.0 %
+[INFO] [set_initial_pose.py-11]: process started with pid [1758332]
+[localization_node-7] [WARN] [1796704550.573638540] [diesel.sentry.diesel_localization]: 配准退化: 4/6 个方向不可观 (condition=12646.6 点面约束=567)
+[localization_node-7] [INFO] [1796704551.487176882] [diesel.sentry.diesel_localization]: 收到手动重定位请求
+[set_initial_pose.py-11] [INFO] [1796704551.510866610] [sim_set_initial_pose]: 已摆位到 (6.00, 4.00)：已接受初始位姿，下一帧按该初值配准
+[INFO] [set_initial_pose.py-11]: process has finished cleanly [pid 1758332]
+[pointlio_mapping-10] lidar_type: 1
+[pointlio_mapping-10] ~~~~/home/ryanz/Projects/audit-20261208/work/ws_sentry/src/pb2025_sentry_nav/point_lio/ file opened
+[pointlio_mapping-10] first imu time: 0.370000
+[localization_node-7] [WARN] [1796704553.345159205] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1346.8 点面约束=731)
+[ign gazebo-1] [livox] frame=51 points=1869/20000 sim=5.05
+[localization_node-7] [WARN] [1796704555.934157875] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1331.8 点面约束=715)
+[localization_node-7] [WARN] [1796704558.330686931] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1193.1 点面约束=711)
+[ign gazebo-1] [livox] frame=101 points=1897/20000 sim=10.11
+[localization_node-7] [WARN] [1796704560.729481294] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1283.0 点面约束=722)
+[localization_node-7] [WARN] [1796704563.134655620] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1088.1 点面约束=719)
+[localization_node-7] [WARN] [1796704565.525086905] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1285.1 点面约束=714)
+[ign gazebo-1] [livox] frame=151 points=1775/20000 sim=15.16
+[localization_node-7] [WARN] [1796704567.939576595] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1118.5 点面约束=722)
+[INFO] [map_server-12]: process started with pid [1758441]
+[INFO] [lifecycle_manager-13]: process started with pid [1758443]
+[INFO] [tf_relay.py-14]: process started with pid [1758445]
+[INFO] [controller_server-15]: process started with pid [1758447]
+[INFO] [smoother_server-16]: process started with pid [1758449]
+[INFO] [planner_server-17]: process started with pid [1758451]
+[INFO] [behavior_server-18]: process started with pid [1758453]
+[INFO] [bt_navigator-19]: process started with pid [1758455]
+[INFO] [waypoint_follower-20]: process started with pid [1758457]
+[INFO] [velocity_smoother-21]: process started with pid [1758459]
+[INFO] [lifecycle_manager-22]: process started with pid [1758461]
+[lifecycle_manager-13] [INFO] [1796704569.354148135] [lifecycle_manager_map]: Creating
+[controller_server-15] [INFO] [1796704569.362576432] [diesel.sentry.controller_server]: 
+[controller_server-15] 	controller_server lifecycle node launched. 
+[controller_server-15] 	Waiting on external lifecycle transitions to activate
+[controller_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-13] [INFO] [1796704569.362617719] [lifecycle_manager_map]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-15] [INFO] [1796704569.376752504] [diesel.sentry.controller_server]: Creating controller server
+[planner_server-17] [INFO] [1796704569.380657904] [diesel.sentry.planner_server]: 
+[planner_server-17] 	planner_server lifecycle node launched. 
+[planner_server-17] 	Waiting on external lifecycle transitions to activate
+[planner_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-20] [INFO] [1796704569.387355312] [diesel.sentry.waypoint_follower]: 
+[waypoint_follower-20] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-20] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-20] [INFO] [1796704569.388604088] [diesel.sentry.waypoint_follower]: Creating
+[planner_server-17] [INFO] [1796704569.395907089] [diesel.sentry.planner_server]: Creating
+[behavior_server-18] [INFO] [1796704569.398741156] [diesel.sentry.behavior_server]: 
+[behavior_server-18] 	behavior_server lifecycle node launched. 
+[behavior_server-18] 	Waiting on external lifecycle transitions to activate
+[behavior_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-19] [INFO] [1796704569.399203091] [diesel.sentry.bt_navigator]: 
+[bt_navigator-19] 	bt_navigator lifecycle node launched. 
+[bt_navigator-19] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-19] [INFO] [1796704569.399395177] [diesel.sentry.bt_navigator]: Creating
+[velocity_smoother-21] [INFO] [1796704569.400796233] [diesel.sentry.velocity_smoother]: 
+[velocity_smoother-21] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-21] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-16] [INFO] [1796704569.402249384] [diesel.sentry.smoother_server]: 
+[smoother_server-16] 	smoother_server lifecycle node launched. 
+[smoother_server-16] 	Waiting on external lifecycle transitions to activate
+[smoother_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-16] [INFO] [1796704569.410944314] [diesel.sentry.smoother_server]: Creating smoother server
+[map_server-12] [INFO] [1796704569.421493611] [map_server]: 
+[map_server-12] 	map_server lifecycle node launched. 
+[map_server-12] 	Waiting on external lifecycle transitions to activate
+[map_server-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-12] [INFO] [1796704569.421662373] [map_server]: Creating
+[lifecycle_manager-13] [INFO] [1796704569.440456896] [lifecycle_manager_map]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-13] [INFO] [1796704569.440518970] [lifecycle_manager_map]: [34m[1mConfiguring /map_server[0m[0m
+[map_server-12] [INFO] [1796704569.440990104] [map_server]: Configuring
+[map_server-12] [INFO] [1796704569.441078780] [map_io]: Loading yaml file: /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/share/diesel_simulation_bringup/map/nav2/rmul_2027_nav.yaml
+[map_server-12] [INFO] [1796704569.441476457] [map_io]: resolution: 0.025
+[map_server-12] [INFO] [1796704569.441495788] [map_io]: origin[0]: -0.4
+[map_server-12] [INFO] [1796704569.441505092] [map_io]: origin[1]: -0.4
+[map_server-12] [INFO] [1796704569.441510809] [map_io]: origin[2]: 0
+[map_server-12] [INFO] [1796704569.441516465] [map_io]: free_thresh: 0.196
+[map_server-12] [INFO] [1796704569.441522111] [map_io]: occupied_thresh: 0.65
+[map_server-12] [INFO] [1796704569.441528636] [map_io]: mode: trinary
+[map_server-12] [INFO] [1796704569.441537682] [map_io]: negate: 0
+[map_server-12] [INFO] [1796704569.441819839] [map_io]: Loading image_file: /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/share/diesel_simulation_bringup/map/nav2/rmul_2027_nav.pgm
+[lifecycle_manager-22] [INFO] [1796704569.444507372] [diesel.sentry.lifecycle_manager_navigation]: Creating
+[lifecycle_manager-22] [INFO] [1796704569.460517241] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-17] [INFO] [1796704569.471105728] [diesel.sentry.global_costmap.global_costmap]: 
+[planner_server-17] 	global_costmap lifecycle node launched. 
+[planner_server-17] 	Waiting on external lifecycle transitions to activate
+[planner_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-17] [INFO] [1796704569.473648732] [diesel.sentry.global_costmap.global_costmap]: Creating Costmap
+[map_server-12] [INFO] [1796704569.480597349] [map_io]: Read map /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/share/diesel_simulation_bringup/map/nav2/rmul_2027_nav.pgm: 512 X 352 map @ 0.025 m/cell
+[lifecycle_manager-13] [INFO] [1796704569.494344749] [lifecycle_manager_map]: [34m[1mActivating /map_server[0m[0m
+[map_server-12] [INFO] [1796704569.496495510] [map_server]: Activating
+[map_server-12] [INFO] [1796704569.496961524] [map_server]: Creating bond (map_server) to lifecycle manager.
+[controller_server-15] [INFO] [1796704569.502846828] [diesel.sentry.local_costmap.local_costmap]: 
+[controller_server-15] 	local_costmap lifecycle node launched. 
+[controller_server-15] 	Waiting on external lifecycle transitions to activate
+[controller_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-13] [INFO] [1796704569.503204639] [lifecycle_manager_map]: [34m[1mManaged nodes are active[0m[0m
+[controller_server-15] [INFO] [1796704569.505241041] [diesel.sentry.local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-22] [INFO] [1796704569.554977545] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-22] [INFO] [1796704569.555033896] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-15] [INFO] [1796704569.555360551] [diesel.sentry.controller_server]: Configuring controller interface
+[controller_server-15] [INFO] [1796704569.555525751] [diesel.sentry.controller_server]: getting goal checker plugins..
+[controller_server-15] [INFO] [1796704569.555672643] [diesel.sentry.controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-15] [INFO] [1796704569.555728978] [diesel.sentry.local_costmap.local_costmap]: Configuring
+[controller_server-15] [INFO] [1796704569.562233745] [diesel.sentry.local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-15] [INFO] [1796704569.566948188] [diesel.sentry.local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[controller_server-15] [INFO] [1796704569.568711476] [diesel.sentry.local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-15] [INFO] [1796704569.568743191] [diesel.sentry.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-15] [INFO] [1796704569.569572291] [diesel.sentry.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-15] [INFO] [1796704569.579989706] [diesel.sentry.local_costmap.local_costmap]: StaticLayer: Resizing static layer to 512 X 352 at 0.025000 m/pix
+[controller_server-15] [INFO] [1796704569.580468468] [diesel.sentry.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-15] [INFO] [1796704569.581540040] [diesel.sentry.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-15] [INFO] [1796704569.582098815] [diesel.sentry.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-15] [INFO] [1796704569.583645926] [diesel.sentry.controller_server]: Created controller : FollowPath of type pb_omni_pid_pursuit_controller::OmniPidPursuitController
+[controller_server-15] [INFO] [1796704569.591573638] [diesel.sentry.controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-22] [INFO] [1796704569.600604931] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-16] [INFO] [1796704569.600889430] [diesel.sentry.smoother_server]: Configuring smoother server
+[smoother_server-16] [INFO] [1796704569.612428529] [diesel.sentry.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-16] [INFO] [1796704569.613296973] [diesel.sentry.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-22] [INFO] [1796704569.620101976] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-17] [INFO] [1796704569.620420318] [diesel.sentry.planner_server]: Configuring
+[planner_server-17] [INFO] [1796704569.620467406] [diesel.sentry.global_costmap.global_costmap]: Configuring
+[planner_server-17] [INFO] [1796704569.629316558] [diesel.sentry.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-17] [INFO] [1796704569.636053167] [diesel.sentry.global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-17] [INFO] [1796704569.638421369] [diesel.sentry.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-17] [INFO] [1796704569.638460196] [diesel.sentry.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-17] [INFO] [1796704569.639443324] [diesel.sentry.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-17] [INFO] [1796704569.653863305] [diesel.sentry.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 512 X 352 at 0.025000 m/pix
+[planner_server-17] [INFO] [1796704569.654400687] [diesel.sentry.planner_server]: Created global planner plugin GridBased of type nav2_theta_star_planner/ThetaStarPlanner
+[planner_server-17] [INFO] [1796704569.655105874] [diesel.sentry.planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-22] [INFO] [1796704569.665892067] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-18] [INFO] [1796704569.666233237] [diesel.sentry.behavior_server]: Configuring
+[behavior_server-18] [INFO] [1796704569.677603191] [diesel.sentry.behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-18] [INFO] [1796704569.679563116] [diesel.sentry.behavior_server]: Configuring spin
+[behavior_server-18] [INFO] [1796704569.688629951] [diesel.sentry.behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-18] [INFO] [1796704569.690360890] [diesel.sentry.behavior_server]: Configuring backup
+[behavior_server-18] [INFO] [1796704569.697624121] [diesel.sentry.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-18] [INFO] [1796704569.699412949] [diesel.sentry.behavior_server]: Configuring drive_on_heading
+[behavior_server-18] [INFO] [1796704569.706492292] [diesel.sentry.behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-18] [INFO] [1796704569.710072539] [diesel.sentry.behavior_server]: Configuring assisted_teleop
+[behavior_server-18] [INFO] [1796704569.718126541] [diesel.sentry.behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-18] [INFO] [1796704569.719401279] [diesel.sentry.behavior_server]: Configuring wait
+[lifecycle_manager-22] [INFO] [1796704569.727329885] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-19] [INFO] [1796704569.727707445] [diesel.sentry.bt_navigator]: Configuring
+[lifecycle_manager-22] [INFO] [1796704569.838192751] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-20] [INFO] [1796704569.838538908] [diesel.sentry.waypoint_follower]: Configuring
+[waypoint_follower-20] [INFO] [1796704569.855869930] [diesel.sentry.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-22] [INFO] [1796704569.857077828] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-21] [INFO] [1796704569.858560894] [diesel.sentry.velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-22] [INFO] [1796704569.864124615] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-15] [INFO] [1796704569.864357822] [diesel.sentry.controller_server]: Activating
+[controller_server-15] [INFO] [1796704569.864395560] [diesel.sentry.local_costmap.local_costmap]: Activating
+[controller_server-15] [INFO] [1796704569.864410185] [diesel.sentry.local_costmap.local_costmap]: Checking transform
+[controller_server-15] [INFO] [1796704569.864435194] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[tf_relay.py-14] [INFO] [1796704569.935704813] [diesel.sentry.tf_relay]: TF 中继已启动：/tf → /diesel/sentry/tf，/tf_static → /diesel/sentry/tf_static
+[controller_server-15] [INFO] [1796704570.364491042] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[localization_node-7] [WARN] [1796704570.525388375] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1212.6 点面约束=727)
+[controller_server-15] [INFO] [1796704570.864497490] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704571.364518994] [diesel.sentry.local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-15] [INFO] [1796704571.864630371] [diesel.sentry.local_costmap.local_costmap]: start
+[controller_server-15] [INFO] [1796704572.114799965] [diesel.sentry.controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::OmniPidPursuitController
+[controller_server-15] [INFO] [1796704572.114893579] [diesel.sentry.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-22] [INFO] [1796704572.224658845] [diesel.sentry.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-22] [INFO] [1796704572.224761842] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-16] [INFO] [1796704572.225100745] [diesel.sentry.smoother_server]: Activating
+[smoother_server-16] [INFO] [1796704572.225188721] [diesel.sentry.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-22] [INFO] [1796704572.332925825] [diesel.sentry.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-22] [INFO] [1796704572.332979549] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-17] [INFO] [1796704572.333345748] [diesel.sentry.planner_server]: Activating
+[planner_server-17] [INFO] [1796704572.333395552] [diesel.sentry.global_costmap.global_costmap]: Activating
+[planner_server-17] [INFO] [1796704572.333416527] [diesel.sentry.global_costmap.global_costmap]: Checking transform
+[planner_server-17] [INFO] [1796704572.333544239] [diesel.sentry.global_costmap.global_costmap]: start
+[planner_server-17] [INFO] [1796704572.383708287] [diesel.sentry.planner_server]: Activating plugin GridBased of type nav2_theta_star_planner
+[planner_server-17] [INFO] [1796704572.386152705] [diesel.sentry.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-22] [INFO] [1796704572.494119036] [diesel.sentry.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-22] [INFO] [1796704572.494228239] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-18] [INFO] [1796704572.494623048] [diesel.sentry.behavior_server]: Activating
+[behavior_server-18] [INFO] [1796704572.494653616] [diesel.sentry.behavior_server]: Activating spin
+[behavior_server-18] [INFO] [1796704572.494666908] [diesel.sentry.behavior_server]: Activating backup
+[behavior_server-18] [INFO] [1796704572.494676230] [diesel.sentry.behavior_server]: Activating drive_on_heading
+[behavior_server-18] [INFO] [1796704572.494685077] [diesel.sentry.behavior_server]: Activating assisted_teleop
+[behavior_server-18] [INFO] [1796704572.494693528] [diesel.sentry.behavior_server]: Activating wait
+[behavior_server-18] [INFO] [1796704572.494705352] [diesel.sentry.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-22] [INFO] [1796704572.600168422] [diesel.sentry.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-22] [INFO] [1796704572.600215321] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-19] [INFO] [1796704572.600484842] [diesel.sentry.bt_navigator]: Activating
+[bt_navigator-19] [INFO] [1796704572.667185620] [diesel.sentry.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[ign gazebo-1] [livox] frame=201 points=1825/20000 sim=20.22
+[lifecycle_manager-22] [INFO] [1796704572.773512266] [diesel.sentry.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-22] [INFO] [1796704572.773558595] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-20] [INFO] [1796704572.773821403] [diesel.sentry.waypoint_follower]: Activating
+[waypoint_follower-20] [INFO] [1796704572.773876622] [diesel.sentry.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-22] [INFO] [1796704572.881405577] [diesel.sentry.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-22] [INFO] [1796704572.881471118] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-21] [INFO] [1796704572.881807206] [diesel.sentry.velocity_smoother]: Activating
+[velocity_smoother-21] [INFO] [1796704572.881890446] [diesel.sentry.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[localization_node-7] [WARN] [1796704572.946791732] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1214.8 点面约束=717)
+[lifecycle_manager-22] [INFO] [1796704572.988878555] [diesel.sentry.lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-22] [INFO] [1796704572.988930539] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-22] [INFO] [1796704572.988960079] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+=== topic list（含 odom/aft_mapped/livox 的）===
+[localization_node-7] [WARN] [1796704575.339624261] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1051.7 点面约束=706)
+/aft_mapped_to_init
+/clock
+/lidar_odometry
+/livox/imu
+/livox/lidar
+/livox/lidar_points
+/odometry
+=== /aft_mapped_to_init 是否有发布者 ===
+=== /imu ===
+[localization_node-7] [WARN] [1796704577.906887641] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1110.1 点面约束=726)
+[ign gazebo-1] [livox] frame=251 points=1789/20000 sim=25.27
+[localization_node-7] [WARN] [1796704580.129006030] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1032.5 点面约束=722)
+[localization_node-7] [WARN] [1796704582.534133518] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1224.4 点面约束=723)
+[ign gazebo-1] [livox] frame=301 points=1848/20000 sim=30.32
+[localization_node-7] [WARN] [1796704584.955817301] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1276.0 点面约束=705)
+[localization_node-7] [WARN] [1796704587.351783641] [diesel.sentry.diesel_localization]: 配准退化: 3/6 个方向不可观 (condition=1213.6 点面约束=732)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[INFO] [lifecycle_manager-22]: sending signal 'SIGINT' to process[lifecycle_manager-22]
+[INFO] [velocity_smoother-21]: sending signal 'SIGINT' to process[velocity_smoother-21]
+[INFO] [waypoint_follower-20]: sending signal 'SIGINT' to process[waypoint_follower-20]
+[ERROR] [velocity_smoother-21]: process has died [pid 1758459, exit code -2, cmd '/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother --ros-args --log-level info --ros-args -r __node:=velocity_smoother -r __ns:=/diesel/sentry --params-file /tmp/launch_params_0lblc022 -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav -r cmd_vel_smoothed:=cmd_vel'].
+[INFO] [bt_navigator-19]: sending signal 'SIGINT' to process[bt_navigator-19]
+[INFO] [behavior_server-18]: sending signal 'SIGINT' to process[behavior_server-18]
+[ERROR] [waypoint_follower-20]: process has died [pid 1758457, exit code -2, cmd '/opt/ros/humble/lib/nav2_waypoint_follower/waypoint_follower --ros-args --log-level info --ros-args -r __node:=waypoint_follower -r __ns:=/diesel/sentry --params-file /tmp/launch_params_0lblc022 -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [planner_server-17]: sending signal 'SIGINT' to process[planner_server-17]
+[INFO] [smoother_server-16]: sending signal 'SIGINT' to process[smoother_server-16]
+[ERROR] [behavior_server-18]: process has died [pid 1758453, exit code -2, cmd '/opt/ros/humble/lib/nav2_behaviors/behavior_server --ros-args --log-level info --ros-args -r __node:=behavior_server -r __ns:=/diesel/sentry --params-file /tmp/launch_params_0lblc022 -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [controller_server-15]: sending signal 'SIGINT' to process[controller_server-15]
+[INFO] [tf_relay.py-14]: sending signal 'SIGINT' to process[tf_relay.py-14]
+[ERROR] [smoother_server-16]: process has died [pid 1758449, exit code -2, cmd '/opt/ros/humble/lib/nav2_smoother/smoother_server --ros-args --log-level info --ros-args -r __node:=smoother_server -r __ns:=/diesel/sentry --params-file /tmp/launch_params_0lblc022 -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [lifecycle_manager-13]: sending signal 'SIGINT' to process[lifecycle_manager-13]
+[INFO] [map_server-12]: sending signal 'SIGINT' to process[map_server-12]
+[INFO] [pointlio_mapping-10]: sending signal 'SIGINT' to process[pointlio_mapping-10]
+[ERROR] [lifecycle_manager-13]: process has died [pid 1758443, exit code -2, cmd '/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args -r __node:=lifecycle_manager_map --params-file /tmp/launch_params_xjdgf7ke'].
+[ERROR] [tf_relay.py-14]: process has died [pid 1758445, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/lib/diesel_simulation_bringup/tf_relay.py --ros-args -r __node:=tf_relay -r __ns:=/diesel/sentry --params-file /tmp/launch_params_dxa0l0tn'].
+[INFO] [sensor_scan_generation_node-9]: sending signal 'SIGINT' to process[sensor_scan_generation_node-9]
+[ERROR] [map_server-12]: process has died [pid 1758441, exit code -2, cmd '/opt/ros/humble/lib/nav2_map_server/map_server --ros-args -r __node:=map_server --params-file /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/share/diesel_simulation_bringup/config/nav2_params_sim.yaml --params-file /tmp/launch_params_fquj_bv0'].
+[INFO] [loam_interface_node-8]: sending signal 'SIGINT' to process[loam_interface_node-8]
+[INFO] [localization_node-7]: sending signal 'SIGINT' to process[localization_node-7]
+[ERROR] [sensor_scan_generation_node-9]: process has died [pid 1758098, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sentry/install/sensor_scan_generation/lib/sensor_scan_generation/sensor_scan_generation_node --ros-args -r __node:=sensor_scan_generation --params-file /tmp/launch_params_psznizrk'].
+[INFO] [map_server_node-6]: sending signal 'SIGINT' to process[map_server_node-6]
+[ERROR] [loam_interface_node-8]: process has died [pid 1758096, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sentry/install/loam_interface/lib/loam_interface/loam_interface_node --ros-args -r __node:=loam_interface --params-file /tmp/launch_params_bdsymg_o'].
+[INFO] [static_transform_publisher-5]: sending signal 'SIGINT' to process[static_transform_publisher-5]
+[ERROR] [localization_node-7]: process has died [pid 1758094, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sentry/install/diesel_localization_ros/lib/diesel_localization_ros/localization_node --ros-args -r __node:=diesel_localization -r __ns:=/diesel/sentry --params-file /tmp/tmp1k6gyc_6 --params-file /tmp/launch_params_gytdhmn2'].
+[INFO] [robot_state_publisher-4]: sending signal 'SIGINT' to process[robot_state_publisher-4]
+[ERROR] [map_server_node-6]: process has died [pid 1758092, exit code -2, cmd '/home/ryanz/Projects/audit-20261208/work/ws_sentry/install/diesel_localization_ros/lib/diesel_localization_ros/map_server_node --ros-args -r __node:=diesel_map_server -r __ns:=/diesel/sentry --params-file /tmp/tmpzy4ug8io --params-file /tmp/launch_params__ovn3w68'].
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[ERROR] [static_transform_publisher-5]: process has died [pid 1758090, exit code -2, cmd '/opt/ros/humble/lib/tf2_ros/static_transform_publisher --frame-id base_footprint --child-frame-id body --x 0.0 --y 0.0 --z 0.0 --roll 0.0 --pitch 0.0 --yaw 0.0 --ros-args -r __node:=body_static_tf --params-file /tmp/launch_params_lvb12gx8'].
+[INFO] [ign gazebo-1]: sending signal 'SIGINT' to process[ign gazebo-1]
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 1758085]
+[ERROR] [robot_state_publisher-4]: process has died [pid 1758087, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_simulation_bringup/share/diesel_simulation_bringup/models/diesel_sim_robot/model.sdf --ros-args --params-file /tmp/launch_params_00658x1y'].
+[pointlio_mapping-10] [WARN] [1796704587.982792515] [laserMapping]: catch sig 2
+[bt_navigator-19] [INFO] [1796704587.982785553] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-19] [INFO] [1796704587.982983660] [diesel.sentry.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-19] [INFO] [1796704587.983095262] [diesel.sentry.bt_navigator]: Deactivating
+[bt_navigator-19] [INFO] [1796704587.983163830] [diesel.sentry.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[behavior_server-18] [INFO] [1796704587.982794481] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-18] [INFO] [1796704587.982983653] [diesel.sentry.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-18] [INFO] [1796704587.983105822] [diesel.sentry.behavior_server]: Deactivating
+[behavior_server-18] [INFO] [1796704587.983177618] [diesel.sentry.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[velocity_smoother-21] [INFO] [1796704587.982786409] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-21] [INFO] [1796704587.982966018] [diesel.sentry.velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-21] [INFO] [1796704587.983058235] [diesel.sentry.velocity_smoother]: Deactivating
+[velocity_smoother-21] [INFO] [1796704587.983103779] [diesel.sentry.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-22] [INFO] [1796704587.982790614] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-22] [INFO] [1796704587.983001319] [diesel.sentry.lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-22] [INFO] [1796704587.983086808] [diesel.sentry.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[map_server-12] [INFO] [1796704587.982810628] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-12] [INFO] [1796704587.982950095] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-12] [INFO] [1796704587.983029289] [map_server]: Deactivating
+[map_server-12] [INFO] [1796704587.983062151] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[smoother_server-16] [INFO] [1796704587.982805951] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-16] [INFO] [1796704587.982948623] [diesel.sentry.smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-16] [INFO] [1796704587.983034176] [diesel.sentry.smoother_server]: Deactivating
+[smoother_server-16] [INFO] [1796704587.983079964] [diesel.sentry.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[planner_server-17] [INFO] [1796704587.982810756] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-17] [INFO] [1796704587.982987125] [diesel.sentry.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-17] [INFO] [1796704587.983126246] [diesel.sentry.planner_server]: Deactivating
+[planner_server-17] [INFO] [1796704587.983221004] [diesel.sentry.global_costmap.global_costmap]: Deactivating
+[lifecycle_manager-13] [INFO] [1796704587.982816554] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-13] [INFO] [1796704587.982970531] [lifecycle_manager_map]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_map)
+[controller_server-15] [INFO] [1796704587.982816628] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-15] [INFO] [1796704587.982949299] [diesel.sentry.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-15] [INFO] [1796704587.983030878] [diesel.sentry.controller_server]: Deactivating
+[controller_server-15] [INFO] [1796704587.983062089] [diesel.sentry.controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::OmniPidPursuitController
+[controller_server-15] [INFO] [1796704587.983102835] [diesel.sentry.local_costmap.local_costmap]: Deactivating
+[map_server_node-6] [INFO] [1796704587.982872318] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[loam_interface_node-8] [INFO] [1796704587.982855299] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-20] [INFO] [1796704587.982894881] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-20] [INFO] [1796704587.983026785] [diesel.sentry.waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-20] [INFO] [1796704587.983102767] [diesel.sentry.waypoint_follower]: Deactivating
+[waypoint_follower-20] [INFO] [1796704587.983133581] [diesel.sentry.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[waypoint_follower-20] [INFO] [1796704587.995349615] [diesel.sentry.waypoint_follower]: Cleaning up
+[localization_node-7] [INFO] [1796704587.982900259] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-4] [INFO] [1796704587.982902307] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-5] [INFO] [1796704587.983123632] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[sensor_scan_generation_node-9] [INFO] [1796704587.983404098] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1796704587.983535734] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-13] [INFO] [1796704587.991452246] [lifecycle_manager_map]: Destroying lifecycle_manager_map
+[map_server-12] [INFO] [1796704587.993256490] [map_server]: Cleaning up
+[map_server-12] [INFO] [1796704587.993384407] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-12] [INFO] [1796704588.008361248] [map_server]: Destroying
+[velocity_smoother-21] [INFO] [1796704587.994430019] [diesel.sentry.velocity_smoother]: Cleaning up
+[velocity_smoother-21] [INFO] [1796704588.003251086] [diesel.sentry.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[velocity_smoother-21] [INFO] [1796704588.006696567] [diesel.sentry.velocity_smoother]: Destroying
+[behavior_server-18] [INFO] [1796704587.994751629] [diesel.sentry.behavior_server]: Cleaning up
+[bt_navigator-19] [INFO] [1796704587.996008892] [diesel.sentry.bt_navigator]: Cleaning up
+[smoother_server-16] [INFO] [1796704587.997075871] [diesel.sentry.smoother_server]: Cleaning up
+[smoother_server-16] [INFO] [1796704588.011959158] [diesel.sentry.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[ign gazebo-1] [INFO] [1796704588.014408312] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-16] [INFO] [1796704588.020531567] [diesel.sentry.smoother_server]: Destroying
+[waypoint_follower-20] [INFO] [1796704588.021693140] [diesel.sentry.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[behavior_server-18] [INFO] [1796704588.022727418] [diesel.sentry.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[waypoint_follower-20] [INFO] [1796704588.023733156] [diesel.sentry.waypoint_follower]: Destroying
+[behavior_server-18] [INFO] [1796704588.041870992] [diesel.sentry.behavior_server]: Destroying
+[controller_server-15] [INFO] [1796704588.064810630] [diesel.sentry.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-15] [INFO] [1796704588.075004721] [diesel.sentry.controller_server]: Cleaning up
+[controller_server-15] [INFO] [1796704588.075042272] [diesel.sentry.controller_server]: Cleaning up controller: FollowPath of type pb_omni_pid_pursuit_controller::OmniPidPursuitController
+[controller_server-15] [INFO] [1796704588.075083250] [diesel.sentry.local_costmap.local_costmap]: Cleaning up
+[pointlio_mapping-10] [WARN] [1796704588.079844487] [laserMapping]: catch sig 2
+[bt_navigator-19] [INFO] [1796704588.080800671] [diesel.sentry.bt_navigator]: Completed Cleaning up
+[bt_navigator-19] [INFO] [1796704588.080851343] [diesel.sentry.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-19] [INFO] [1796704588.082046308] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-15] [INFO] [1796704588.083983403] [diesel.sentry.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-15] [INFO] [1796704588.085273499] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-19] [INFO] [1796704588.086442225] [diesel.sentry.bt_navigator]: Destroying
+[controller_server-15] [INFO] [1796704588.087547040] [diesel.sentry.local_costmap.local_costmap]: Destroying
+[controller_server-15] [INFO] [1796704588.094287969] [diesel.sentry.controller_server]: Destroying
+[lifecycle_manager-22] [INFO] [1796704588.095171182] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-22] [INFO] [1796704588.098137498] [diesel.sentry.lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [pointlio_mapping-10]: process has finished cleanly [pid 1758317]
+[INFO] [bt_navigator-19]: process has finished cleanly [pid 1758455]
+[INFO] [lifecycle_manager-22]: process has finished cleanly [pid 1758461]
+[INFO] [controller_server-15]: process has finished cleanly [pid 1758447]
+[ERROR] [ign gazebo-1]: process has died [pid 1758081, exit code -2, cmd 'ruby /usr/bin/ign gazebo /home/ryanz/Projects/audit-20261208/work/ws_sim/install/diesel_rmul_2027_field/share/diesel_rmul_2027_field/worlds/rmul_2027.sdf -r -v 3 -s --headless-rendering --force-version 6'].
+[INFO] [launch]: process[ign gazebo-1] was required: shutting down launched system
+[planner_server-17] [INFO] [1796704588.333888399] [diesel.sentry.planner_server]: Deactivating plugin GridBased of type nav2_theta_star_planner
+[planner_server-17] [INFO] [1796704588.333944138] [diesel.sentry.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-17] [INFO] [1796704588.344149426] [diesel.sentry.planner_server]: Cleaning up
+[planner_server-17] [INFO] [1796704588.353615954] [diesel.sentry.global_costmap.global_costmap]: Cleaning up
+[planner_server-17] [INFO] [1796704588.357397202] [diesel.sentry.planner_server]: CleaningUp plugin GridBased of type nav2_theta_star_planner
+[planner_server-17] [INFO] [1796704588.361933023] [diesel.sentry.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-17] [INFO] [1796704588.364007209] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-17] [INFO] [1796704588.366745832] [diesel.sentry.global_costmap.global_costmap]: Destroying
+[planner_server-17] [INFO] [1796704588.377456885] [diesel.sentry.planner_server]: Destroying
+[INFO] [planner_server-17]: process has finished cleanly [pid 1758451]

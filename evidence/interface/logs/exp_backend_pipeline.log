@@ -1,0 +1,17 @@
+classify_age_normal            PASS 
+classify_age_future_is_backward PASS 
+classify_age_equal_not_backward_by_default PASS 
+classify_age_equal_backward_when_flagged PASS 
+classify_age_too_old           PASS 
+classify_age_nan               PASS 
+pipeline_normal_valid          PASS reason=FRESH
+pipeline_normal_reason         PASS 
+pipeline_clock_backward_rejected PASS reason=CLOCK_BACKWARD
+pipeline_equal_stamp_rejected  PASS reason=CLOCK_BACKWARD
+pipeline_frame_too_old         PASS reason=FRAME_TOO_OLD
+pipeline_missing_stamp         info stamp<=0 -> frame_stamp=0.000 valid=0 reason=FRAME_TOO_OLD
+pipeline_uncalibrated_fill     info valid=0 reason=FRESH fused_count=0
+pipeline_uncalibrated_not_silently_accepted PASS 未标定形态不得静默当作有效解
+pipeline_confidence_range      info valid=0 confidence_out_of_range_accepted=0
+
+0 check(s) failed
