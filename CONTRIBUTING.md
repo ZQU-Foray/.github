@@ -250,7 +250,7 @@ mode: enforced   # 已迁移完成，CI 出现 foray:: 即失败
 
 ### PR 描述模板
 
-见 [PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md)
+见 [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md)
 
 ### Review 要求
 
