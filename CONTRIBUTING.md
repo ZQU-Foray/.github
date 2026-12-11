@@ -352,8 +352,8 @@ mode: enforced   # 已迁移完成，CI 出现 foray:: 即失败
 ### ROS 2 仓库的 CI
 
 ROS 2 / colcon 工作空间仓库，除通用检查外必须在 CI 中加入构建与测试。
-见 [`workflows/ci-template.yml`](workflows/ci-template.yml) 的 `build-ros2` 作业
-（仓库内无 ROS 2 package 时自动跳过，可安全保留在通用模板中）。
+直接用组织公共门禁 [`ci-ros2.yml`](.github/workflows/ci-ros2.yml)
+（仓库内无 ROS 2 package 时自动跳过）。
 
 ---
 
