@@ -29,6 +29,22 @@ jobs:
         id: detect
         shell: bash
         run: |
+          # 探测口径：git 优先、find 兜底，失败必须出声（GitHub Actions 默认 bash 带 -eo pipefail）。
+          # 不要为了「优雅」把 find 兜底删掉：ros:humble 容器里工作区属主与容器 uid 可能不同，
+          # git 会报 dubious ownership；且 ros:humble 的 git 可能 < 2.35.2（safe.directory 保护是
+          # 2.35.2+ 才有），旧版不认 `git -c safe.directory=…`，照样 fatal。只依赖
+          # 「git 失败 → warning + find 兜底」这一条，对任何 git 版本都成立。
+          n=0
+          if git ls-files -- '*CMakeLists.txt' >/dev/null 2>&1; then
+            n=$(git ls-files -- '*CMakeLists.txt' | wc -l)
+            if [ "$n" -eq 0 ] && [ "$(find . -name CMakeLists.txt -not -path './.git/*' | wc -l)" -gt 0 ]; then
+              echo "::error::git 索引未命中但工作区存在 CMakeLists.txt，探测口径与仓库布局不符"; exit 1
+            fi
+          else
+            echo "::warning::容器内 git 不可用（dubious ownership），改用 find 扫描 CMakeLists.txt"
+            n=$(find . -name CMakeLists.txt -not -path './.git/*' | wc -l)
+          fi
+          echo "探测到 $n 个 CMakeLists.txt"
           if [ ! -f src/diesel_platform_driver_hikvision/CMakeLists.txt ]; then
             echo "found=false" >> "$GITHUB_OUTPUT"
             echo "未发现 Hikvision 驱动包，跳过。"
@@ -44,7 +60,7 @@ jobs:
             exit 1
           fi
           echo "found=true" >> "$GITHUB_OUTPUT"
-          echo "MVS SDK 根目录：$DIESEL_MVS_ROOT"
+          echo "MVS SDK 根目录：$DIESEL_MVS_ROOT" 
 
       - name: Install dependencies
         if: steps.detect.outputs.found == 'true'
@@ -122,6 +138,22 @@ jobs:
         id: detect
         shell: bash
         run: |
+          # 探测口径：git 优先、find 兜底，失败必须出声（GitHub Actions 默认 bash 带 -eo pipefail）。
+          # 不要为了「优雅」把 find 兜底删掉：ros:humble 容器里工作区属主与容器 uid 可能不同，
+          # git 会报 dubious ownership；且 ros:humble 的 git 可能 < 2.35.2（safe.directory 保护是
+          # 2.35.2+ 才有），旧版不认 `git -c safe.directory=…`，照样 fatal。只依赖
+          # 「git 失败 → warning + find 兜底」这一条，对任何 git 版本都成立。
+          n=0
+          if git ls-files -- '*CMakeLists.txt' >/dev/null 2>&1; then
+            n=$(git ls-files -- '*CMakeLists.txt' | wc -l)
+            if [ "$n" -eq 0 ] && [ "$(find . -name CMakeLists.txt -not -path './.git/*' | wc -l)" -gt 0 ]; then
+              echo "::error::git 索引未命中但工作区存在 CMakeLists.txt，探测口径与仓库布局不符"; exit 1
+            fi
+          else
+            echo "::warning::容器内 git 不可用（dubious ownership），改用 find 扫描 CMakeLists.txt"
+            n=$(find . -name CMakeLists.txt -not -path './.git/*' | wc -l)
+          fi
+          echo "探测到 $n 个 CMakeLists.txt"
           # 包树布局为 src/<包名>（tree.md）。探测旧平铺路径会让本作业永远跳过。
           if [ -f src/diesel_platform_driver_livox/CMakeLists.txt ]; then
             echo "found=true" >> "$GITHUB_OUTPUT"
