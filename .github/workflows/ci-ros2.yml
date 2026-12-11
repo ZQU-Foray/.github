@@ -1,6 +1,7 @@
 # 组织可复用工作流：ROS 2 colcon 构建与测试
 #
 # 作业：build-ros2（rosdep + colcon build + colcon test）。平台驱动构建、ONNX Runtime、
+# require-tests（默认 true）：colcon test 零结果 / 全部 skip 视为失败——没有测试不等于检查通过。
 # 上游 diesel_platform_core、可执行文件安装位置校验都按仓用显式 if: 守卫开关。
 #
 # 本文件只放「同一个 caller 会同时需要」的 job；各仓差异全部走 `${{ inputs.* }}`，
@@ -69,6 +70,11 @@ on:
           # 后续步骤是独立 shell，sourcing 不会继承；用 env 把前缀传给 CMake 与动态链接器
           echo "CMAKE_PREFIX_PATH=$PLAT_PREFIX${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$PLAT_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+      require-tests:
+        description: '没有任何测试结果时是否失败（true：零用例视为检查未生效）'
+        type: boolean
+        required: false
+        default: true
       enable-prep-onnxruntime:
         description: 'build-ros2 是否先准备 ONNX Runtime'
         type: boolean
@@ -160,3 +166,14 @@ jobs:
           source install/setup.bash
           colcon test --event-handlers console_direct+
           colcon test-result --verbose
+          if [ "${{ inputs.require-tests }}" = "true" ]; then
+            # colcon test-result 在零结果时退出码为 0：没有测试和测试全过在 CI 上长得一样。
+            # 这里数 Summary 里真正「通过数 = tests - errors - failures - skipped」，
+            # 全部 skip 也算没跑。注意这层只判「有没有真的执行」，失败与否由上一行退出码决定。
+            if ! colcon test-result --all 2>&1 \
+                 | awk '/Summary:/ {t=$2; e=$4; f=$6; s=$8; if (t-e-f-s>0) found=1} END{exit !found}'; then
+              echo "::error::未执行任何测试（colcon test-result 报告 0 个结果）；require-tests=true 时视为检查未生效。"
+              echo "::error::补测试的方法见 https://github.com/ZQU-Foray/.github/discussions/25"
+              exit 1
+            fi
+          fi

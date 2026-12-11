@@ -3,6 +3,7 @@
 # 作业：test-python（pytest 收集到的 *test_*.py/*_test.py）；先做 git ls-files 探测。
 # 本文件单独成流：diesel_localization 等仓只有 lint-python、没有 test-python。
 #
+# require-tests（默认 true）：探测不到 *test_*.py/*_test.py 视为失败——没有测试不等于检查通过。
 # 本文件只放「同一个 caller 会同时需要」的 job；各仓差异全部走 `${{ inputs.* }}`，
 # 默认值即标准仓行为。步骤级差异用真实 `if:` 守卫（无注释式开关，运行时会生效）；
 # 展开规则与等价性检查见 reusable/verify.py。
@@ -33,6 +34,11 @@ on:
         default: |
           mapfile -t tests < <(git ls-files -- '*test_*.py' '*_test.py')
           python -m pytest -v "${tests[@]}"
+      require-tests:
+        description: '收集不到 Python 测试时是否失败（true：无测试视为检查未生效）'
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: read
@@ -67,9 +73,12 @@ jobs:
           if [ "$n" -gt 0 ]; then
             echo "found=true" >> "$GITHUB_OUTPUT"
             echo "探测到 $n 个 Python 测试（*test_*.py / *_test.py）"
+          elif [ "${{ inputs.require-tests }}" = "true" ]; then
+            echo "::error::未收集到任何 Python 测试（*test_*.py / *_test.py）；require-tests=true 时无测试视为检查未生效。写测试的方法见讨论 #25。"
+            exit 1
           else
             echo "found=false" >> "$GITHUB_OUTPUT"
-            echo "未发现 Python 测试，跳过。"
+            echo "未发现 Python 测试，跳过（require-tests=false）。"
           fi
 
       - name: Set up Python
