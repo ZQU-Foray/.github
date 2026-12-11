@@ -1,0 +1,26 @@
+# 组织可复用工作流：file-hygiene
+#
+# 作业：file-hygiene（单 job；仅被需要它的仓 caller 引用）。
+#
+# 本文件只放「同一个 caller 会同时需要」的 job；各仓差异全部走 `${{ inputs.* }}`，
+# 默认值即标准仓行为。步骤级差异用真实 `if:` 守卫（无注释式开关，运行时会生效）；
+# 展开规则与等价性检查见 reusable/verify.py。
+
+name: CI / file-hygiene
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  file-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 校验文件卫生
+        run: python3 scripts/ci/check_style.py

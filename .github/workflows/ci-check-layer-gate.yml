@@ -1,0 +1,133 @@
+# 组织可复用工作流：layer-gate
+#
+# 作业：layer-gate（单 job；仅被需要它的仓 caller 引用）。
+#
+# 本文件只放「同一个 caller 会同时需要」的 job；各仓差异全部走 `${{ inputs.* }}`，
+# 默认值即标准仓行为。步骤级差异用真实 `if:` 守卫（无注释式开关，运行时会生效）；
+# 展开规则与等价性检查见 reusable/verify.py。
+
+name: CI / layer-gate
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  layer-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 校验依赖方向
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # 组织层号词表（与 repository_structure.md §6.5 一致）：
+          #   A=算法 · B=行为 · C=控制 · D=驱动 · M=管理 · X=部署 · L=执行 · R=装配根
+          # 只认识 L/X/M/D/C/B/A 七类可校验层；R（装配根）与 META 不参与
+          # 层号比较，出现即判配置错误（-1）。
+          layer_rank() {
+            case "$1" in
+              L*) echo 2 ;;
+              X*) echo 3 ;;
+              M*) echo 4 ;;
+              D*) echo 5 ;;
+              C*) echo 6 ;;
+              B*) echo 7 ;;
+              A*) echo 8 ;;
+              *) echo -1 ;;
+            esac
+          }
+
+          if [ ! -f .diesel-layer ]; then
+            echo "::error::缺少 .diesel-layer（tree.md 要求每个仓声明所属层）"
+            exit 1
+          fi
+
+          declared="$(sed -n 's/^layer:[[:space:]]*\([^[:space:]#]*\).*/\1/p' .diesel-layer | head -1)"
+          [ -n "$declared" ] || { echo "::error::.diesel-layer 缺少 layer: 行"; exit 1; }
+          rank="$(layer_rank "$declared")"
+          if [ "$rank" -le 0 ]; then
+            echo "::error::.diesel-layer 的 layer=$declared 不是可校验的层号（只接受 A/B/C/D/M/X/L 系列）"
+            exit 1
+          fi
+          echo "本仓声明层：$declared（rank=$rank）"
+
+          fail=0
+          # 收集比本仓更高层的仓名：A 层在前，故从最高层往下枚举到 rank+1。
+          higher=()
+          # 层前缀自高到低：A B C D M X L
+          for cls in A B C D M X L; do
+            cls_rank="$(layer_rank "$cls")"
+            [ "$cls_rank" -gt "$rank" ] && higher+=("$cls")
+          done
+          if [ "${#higher[@]}" -eq 0 ]; then
+            echo "本仓已是最高可校验层，无需校验更高层依赖"
+          fi
+
+          # 依赖的匹配串：各仓名一律 diesel_<名字>，故用层前缀匹配仓名主干。
+          forbidden=()
+          for cls in "${higher[@]}"; do
+            case "$cls" in
+              A) forbidden+=('diesel_alg') ;;
+              B) forbidden+=('diesel_behav') ;;
+              C) forbidden+=('diesel_control') ;;
+              D) forbidden+=('diesel_navig' 'diesel_driver') ;;
+              M) forbidden+=('diesel_map' 'diesel_manage') ;;
+              X) forbidden+=('diesel_deploy' 'diesel_sim') ;;
+              L) forbidden+=('diesel_robots') ;;
+            esac
+          done
+          # 装配根永远不可依赖（含 diesel_robots 及其别名 foray_robots）。
+          forbidden+=('diesel_robots' 'foray_robots')
+
+          echo "禁止依赖的仓名主干：${forbidden[*]}"
+
+          # 1) 源码 include：只认自研仓的 include 路径，第三方与系统头不在此列。
+          hits_file="$(mktemp)"
+          : > "$hits_file"
+          for pat in "${forbidden[@]}"; do
+            # 源码目录只扫本仓认领的源码根，避免把 .dsh-tmp/ 等本地目录算进来。
+            grep -rInE "#[[:space:]]*include[[:space:]]*[<\"]$pat" \
+              --include='*.h' --include='*.hpp' --include='*.c' --include='*.cc' --include='*.cpp' \
+              src apps 2>/dev/null >> "$hits_file" || true
+          done
+          if [ -s "$hits_file" ]; then
+            while IFS= read -r line; do echo "::error::源码依赖了更高层仓：$line"; done < "$hits_file"
+            fail=1
+          fi
+
+          # 2) CMake 依赖：find_package / FetchContent / ExternalProject 引用他仓。
+          cmake_hits="$(mktemp)"
+          : > "$cmake_hits"
+          for pat in "${forbidden[@]}"; do
+            grep -rInE "^[^#]*(find_package|FetchContent_Declare|ExternalProject_Add)\([[:space:]]*$pat" \
+              --include='CMakeLists.txt' --include='*.cmake' \
+              . 2>/dev/null | grep -v '^./.dsh-tmp/' >> "$cmake_hits" || true
+          done
+          if [ -s "$cmake_hits" ]; then
+            while IFS= read -r line; do echo "::error::CMake 依赖了更高层仓：$line"; done < "$cmake_hits"
+            fail=1
+          fi
+
+          # 3) 声明可解析：depends_on_layers 里的层号必须属于组织词表
+          #    （只校验格式，不校验高低——见本作业顶部说明）。
+          deps="$(sed -n 's/^depends_on_layers:[[:space:]]*\[\(.*\)\].*/\1/p' .diesel-layer | head -1)"
+          for dep in $(echo "$deps" | tr ',' ' '); do
+            dep_rank="$(layer_rank "$dep")"
+            if [ "$dep_rank" -le 0 ]; then
+              echo "::error::depends_on_layers 含无法识别的层号：$dep"
+              fail=1
+            fi
+          done
+
+          if [ "$fail" -ne 0 ]; then
+            echo "依赖方向校验失败，规则见 foray_docs/repository_structure.md §6.5"
+            exit 1
+          fi
+          echo "依赖方向校验通过：$declared 未依赖任何更高层或装配根"

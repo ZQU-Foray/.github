@@ -1,0 +1,134 @@
+# 组织可复用工作流：C/C++ 格式检查
+#
+# 作业：lint-c（clang-format --dry-run --Werror）。探测/安装/格式化脚本按仓参数化：
+# apt 或 PyPI clang-format、generated/ 排除、显式 shell、foray_mcu 的 tool/ci/format.py
+# 全量检查等差异都走 input；无探测（foray_mcu）与两种安装 shell 用真实 if: 守卫区分。
+#
+# 本文件只放「同一个 caller 会同时需要」的 job；各仓差异全部走 `${{ inputs.* }}`，
+# 默认值即标准仓行为。步骤级差异用真实 `if:` 守卫（无注释式开关，运行时会生效）；
+# 展开规则与等价性检查见 reusable/verify.py。
+
+name: CI / C++
+
+on:
+  workflow_call:
+    inputs:
+      lint-c-runs-on:
+        description: 'lint-c 的 runner（需要特定镜像时覆盖）'
+        type: string
+        required: false
+        default: 'ubuntu-latest'
+      cxx-python-version:
+        description: 'lint-c 里 setup-python 的版本（仅 setup-python = true 时生效）'
+        type: string
+        required: false
+        default: '3.11'
+      lint-c-setup-python:
+        description: 'lint-c 是否先 setup-python（用 PyPI clang-format 时开）'
+        type: boolean
+        required: false
+        default: false
+      lint-c-setup-name:
+        description: 'setup-python 步骤名（空串则步骤无 name）'
+        type: string
+        required: false
+        default: ''
+      lint-c-detect:
+        description: 'lint-c 是否保留 C/C++ 探测步骤（foray_mcu 全量检查时关）'
+        type: boolean
+        required: false
+        default: true
+      lint-c-detect-run:
+        description: 'lint-c 探测脚本'
+        type: string
+        required: false
+        default: |
+          mapfile -t hits < <(git ls-files -- '*.c' '*.h' '*.cpp' '*.hpp')
+          if [ "${#hits[@]}" -gt 0 ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            # 自检：git 探测未命中时，检查工作区是否有「未跟踪且未被 .gitignore 忽略」的同类文件；
+            # 有则说明探测口径与仓库布局不符，直接失败，避免把「没探测到」伪装成「不需要跑」。
+            mapfile -t stray < <(git ls-files --others --exclude-standard -- '*.c' '*.h' '*.cpp' '*.hpp')
+            if [ "${#stray[@]}" -gt 0 ]; then
+              echo "::error::git 探测未命中，但工作区存在未跟踪的同类文件（${stray[0]}），探测逻辑与仓库布局不符，拒绝静默跳过"
+              exit 1
+            fi
+            echo "未发现 C/C++ 代码，跳过。"
+
+          fi
+      lint-c-install-shell:
+        description: '安装 clang-format 的步骤是否显式 shell: bash'
+        type: boolean
+        required: false
+        default: false
+      lint-c-install-name:
+        description: '安装 clang-format 的步骤名'
+        type: string
+        required: false
+        default: 'Install clang-format'
+      lint-c-install-run:
+        description: '安装 clang-format 的命令'
+        type: string
+        required: false
+        default: 'sudo apt-get install -y clang-format'
+      lint-c-format-run:
+        description: 'lint-c 格式检查命令（须自带非零退出）'
+        type: string
+        required: false
+        default: |
+          find . \( -name '*.c' -o -name '*.h' -o -name '*.cpp' -o -name '*.hpp' \) \
+            -not -path './.git/*' -print0 | \
+            xargs -0 -r clang-format --dry-run --Werror
+
+permissions:
+  contents: read
+
+jobs:
+  lint-c:
+    runs-on: ${{ inputs.lint-c-runs-on }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        if: inputs.lint-c-setup-python == true && inputs.lint-c-setup-name == ''
+        with:
+          python-version: "${{ inputs.cxx-python-version }}"
+
+      - name: ${{ inputs.lint-c-setup-name }}
+        if: inputs.lint-c-setup-python == true && inputs.lint-c-setup-name != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "${{ inputs.cxx-python-version }}"
+
+      - name: 检测是否存在 C/C++ 代码
+        if: inputs.lint-c-detect == true
+        id: detect
+        shell: bash
+        run: ${{ inputs.lint-c-detect-run }}
+
+      - name: ${{ inputs.lint-c-install-name }}
+        if: inputs.lint-c-install-shell == false && steps.detect.outputs.found == 'true'
+        run: ${{ inputs.lint-c-install-run }}
+
+      - name: ${{ inputs.lint-c-install-name }}
+        if: inputs.lint-c-install-shell == true && steps.detect.outputs.found == 'true'
+        shell: bash
+        run: ${{ inputs.lint-c-install-run }}
+
+      - name: ${{ inputs.lint-c-install-name }}
+        if: inputs.lint-c-install-shell == false && inputs.lint-c-detect == false
+        run: ${{ inputs.lint-c-install-run }}
+
+      - name: Format check
+        if: steps.detect.outputs.found == 'true'
+        shell: bash
+        run: ${{ inputs.lint-c-format-run }}
+
+      - name: 格式检查（全量）
+        if: inputs.lint-c-detect == false
+        shell: bash
+        run: ${{ inputs.lint-c-format-run }}
