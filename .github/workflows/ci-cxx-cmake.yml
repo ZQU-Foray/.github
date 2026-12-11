@@ -26,11 +26,26 @@ jobs:
         id: detect
         shell: bash
         run: |
+          # 探测口径：git 优先、find 兜底，失败必须出声（GitHub Actions 默认 bash 带 -eo pipefail）。
+          # 不要为了「优雅」把 find 兜底删掉：ros:humble 容器里工作区属主与容器 uid 可能不同，
+          # git 会报 dubious ownership；且 ros:humble 的 git 可能 < 2.35.2（safe.directory 保护是
+          # 2.35.2+ 才有），旧版不认 `git -c safe.directory=…`，照样 fatal。只依赖
+          # 「git 失败 → warning + find 兜底」这一条，对任何 git 版本都成立。
+          n=0
+          if git ls-files -- '*CMakeLists.txt' >/dev/null 2>&1; then
+            n=$(git ls-files -- '*CMakeLists.txt' | wc -l)
+            if [ "$n" -eq 0 ] && [ "$(find . -name CMakeLists.txt -not -path './.git/*' | wc -l)" -gt 0 ]; then
+              echo "::error::git 索引未命中但工作区存在 CMakeLists.txt，探测口径与仓库布局不符"; exit 1
+            fi
+          else
+            echo "::warning::容器内 git 不可用（dubious ownership），改用 find 扫描 CMakeLists.txt"
+            n=$(find . -name CMakeLists.txt -not -path './.git/*' | wc -l)
+          fi
           # 包树布局由 tree.md 固定为 src/<包名>。历史模板探测的是
           # 平铺布局 `diesel_platform/CMakeLists.txt`，改目录结构之后该文件
           # 永远不存在 —— 作业会以「成功」姿态整段跳过，等于没有 CI。
-          # 这里按 src/ 探测，并把「找不到任何包」判为失败：只有仓里确实
-          # 一个包都没有（模板意义上的空仓）才跳过。
+          # 这里按 src/ 探测，并把「git 说仓库里有 CMakeLists.txt、src/ 下却一个包都没有」判为失败：
+          # 只有仓里确实一个包都没有（模板意义上的空仓）才跳过。
           found=false
           pkg_count=0
           for pkg in diesel_platform_core diesel_platform_driver_livox diesel_platform_driver_hikvision; do
@@ -41,10 +56,11 @@ jobs:
           done
           echo "found=$found" >> "$GITHUB_OUTPUT"
           echo "pkg_count=$pkg_count" >> "$GITHUB_OUTPUT"
+          echo "探测到 $n 个 CMakeLists.txt，src/ 下命中 $pkg_count 个已知包"
 
           if [ "$found" = "true" ]; then
             echo "探测到 $pkg_count 个 CMake 包"
-          elif [ -n "$(git ls-files -- '*CMakeLists.txt')" ]; then
+          elif [ "$n" -gt 0 ]; then
             echo "::error::仓库内有 CMakeLists.txt，但 src/<包名>/CMakeLists.txt 一个也没探测到；" \
                  "布局已漂移或探测路径与实际不符 —— 拒绝以「跳过」姿态通过"
             exit 1
