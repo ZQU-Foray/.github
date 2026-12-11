@@ -4,7 +4,7 @@
 #   缩进 4 空格 · LF · UTF-8 · 文件末尾空行
 #
 # 用法：复制到仓库根目录，不要在本文件基础上自定义。
-#   CI 的 style-config 作业（.github/workflows/ci-template.yml）会与这份逐字节比对，
+#   各仓 CI 应把仓根副本与本文件逐字节比对（写在本仓 job 里，组织仓不再提供 style-config 作业），
 #   仓根 .diesel-naming 的 mode 为 enforced 时不一致即失败。
 #
 # ⚠️ 必须存在于仓库根目录。

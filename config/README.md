@@ -16,8 +16,9 @@
 
 ## 校验
 
-各仓 CI 复制组织模板 `workflows/ci-template.yml` 后，`style-config` 作业会拿本目录的文件
-与仓根同名文件逐字节比对。严格程度由仓根 `.diesel-naming` 的 `mode` 决定：
+各仓把本目录的三份文件复制到仓根，并**在本仓 CI 里**做一致性校验（例如用 pytest
+比对仓根副本与本目录固定版本的字节内容）。组织仓不再提供通用模板，也不再代各仓执行
+`style-config` 类检查。严格程度由仓根 `.diesel-naming` 的 `mode` 决定：
 
 ```yaml
 mode: enforced   # 不一致即失败
