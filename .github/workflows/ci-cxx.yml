@@ -22,12 +22,12 @@ on:
         description: 'lint-c 里 setup-python 的版本（仅 setup-python = true 时生效）'
         type: string
         required: false
-        default: '3.11'
+        default: '3.12'
       lint-c-setup-python:
         description: 'lint-c 是否先 setup-python（用 PyPI clang-format 时开）'
         type: boolean
         required: false
-        default: false
+        default: true
       lint-c-setup-name:
         description: 'setup-python 步骤名（空串则步骤无 name）'
         type: string
@@ -79,7 +79,17 @@ on:
         description: '安装 clang-format 的命令'
         type: string
         required: false
-        default: 'sudo apt-get install -y clang-format'
+        default: |
+          # 全组织统一锁 clang-format 23.1.5：不要退回 apt-get（ubuntu-latest 已漂到 26.04，
+          # 自带 clang-format 21.1.6，版本随镜像变，格式判定不可复现）。
+          python -m pip install --disable-pip-version-check "clang-format==23.1.5"
+          echo "--- 实际使用的 clang-format ---"
+          command -v clang-format
+          clang-format --version
+          case "$(clang-format --version)" in
+            *"clang-format version 23.1.5"*) ;;
+            *) echo "::error::clang-format 版本不是 23.1.5，格式判定不可信"; exit 1 ;;
+          esac
       lint-c-format-run:
         description: 'lint-c 格式检查命令（须自带非零退出）'
         type: string
