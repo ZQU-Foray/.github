@@ -1,0 +1,155 @@
+# 组织可复用工作流：ROS 2 colcon 构建与测试
+#
+# 作业：build-ros2（rosdep + colcon build + colcon test）。平台驱动构建、ONNX Runtime、
+# 上游 diesel_platform_core、可执行文件安装位置校验都按仓用显式 if: 守卫开关。
+#
+# 本文件只放「同一个 caller 会同时需要」的 job；各仓差异全部走 `${{ inputs.* }}`，
+# 默认值即标准仓行为。步骤级差异用真实 `if:` 守卫（无注释式开关，运行时会生效）；
+# 展开规则与等价性检查见 reusable/verify.py。
+
+name: CI / ROS 2
+
+on:
+  workflow_call:
+    inputs:
+      ros2-rosdep-run:
+        description: 'build-ros2 的 rosdep 安装命令'
+        type: string
+        required: false
+        default: |
+          apt-get update
+          rosdep update
+          rosdep install -y -r --from-paths . --ignore-src --rosdistro humble
+      ros2-build-run:
+        description: 'build-ros2 的 colcon build 命令'
+        type: string
+        required: false
+        default: |
+          source /opt/ros/humble/setup.bash
+          colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+      enable-check-executables:
+        description: 'build-ros2 是否加跑 ros2 pkg executables 校验'
+        type: boolean
+        required: false
+        default: false
+      check-executables-run:
+        description: 'ros2 pkg executables 校验脚本'
+        type: string
+        required: false
+        default: |
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          ros2 pkg executables diesel_localization_ros | tee /tmp/exes.txt
+          for exe in localization_node map_server_node; do
+            grep -qx "diesel_localization_ros $exe" /tmp/exes.txt \
+              || { echo "::error::ros2 pkg executables 缺少 $exe（install RUNTIME 目录应为 lib/<pkg>/）"; exit 1; }
+          done
+          ros2 launch diesel_localization_bringup localization.launch.py --show-args
+      enable-prep-platform-core:
+        description: 'build-ros2 是否先构建上游 diesel_platform_core'
+        type: boolean
+        required: false
+        default: false
+      prep-platform-core-run:
+        description: '上游 diesel_platform_core 准备脚本'
+        type: string
+        required: false
+        default: |
+          source /opt/ros/humble/setup.bash
+          # 默认分支只有文档，平台子包在 dev 上
+          git clone --depth 1 --branch dev https://github.com/ZQU-Foray/diesel_platform.git /tmp/diesel_platform
+          colcon build --base-paths /tmp/diesel_platform \
+            --packages-select diesel_platform_core \
+            --build-base /tmp/diesel_platform/build \
+            --install-base /tmp/diesel_platform/install \
+            --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          # colcon 的隔离布局是 install/<pkg>，前缀要指到子包目录
+          PLAT_PREFIX=/tmp/diesel_platform/install/diesel_platform_core
+          test -f "$PLAT_PREFIX/lib/cmake/diesel_platform_core/diesel_platform_coreConfig.cmake"
+          # 后续步骤是独立 shell，sourcing 不会继承；用 env 把前缀传给 CMake 与动态链接器
+          echo "CMAKE_PREFIX_PATH=$PLAT_PREFIX${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$PLAT_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+      enable-prep-onnxruntime:
+        description: 'build-ros2 是否先准备 ONNX Runtime'
+        type: boolean
+        required: false
+        default: false
+      prep-onnxruntime-run:
+        description: 'ONNX Runtime 准备脚本'
+        type: string
+        required: false
+        default: |
+          ORT_VERSION=1.20.1
+          curl -fsSL -o /tmp/ort.tgz \
+            "https://github.com/microsoft/onnxruntime/releases/download/v${ORT_VERSION}/onnxruntime-linux-x64-${ORT_VERSION}.tgz"
+          mkdir -p /opt/onnxruntime
+          tar xzf /tmp/ort.tgz -C /opt/onnxruntime --strip-components=1
+          test -f /opt/onnxruntime/include/onnxruntime_cxx_api.h
+          echo "ONNXRUNTIME_DIR=/opt/onnxruntime" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=/opt/onnxruntime/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+
+permissions:
+  contents: read
+
+jobs:
+  build-ros2:
+    runs-on: ubuntu-22.04
+    container: ros:humble
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 检测是否为 ROS 2 仓库
+        id: detect
+        shell: bash
+        run: |
+          mapfile -t hits < <(git ls-files -- '*package.xml')
+          if [ "${#hits[@]}" -gt 0 ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            # 自检：git 探测未命中时，检查工作区是否有「未跟踪且未被 .gitignore 忽略」的同类文件；
+            # 有则说明探测口径与仓库布局不符，直接失败，避免把「没探测到」伪装成「不需要跑」。
+            mapfile -t stray < <(git ls-files --others --exclude-standard -- '*package.xml')
+            if [ "${#stray[@]}" -gt 0 ]; then
+              echo "::error::git 探测未命中，但工作区存在未跟踪的同类文件（${stray[0]}），探测逻辑与仓库布局不符，拒绝静默跳过"
+              exit 1
+            fi
+            echo "未发现 ROS 2 package，跳过 ROS 2 构建。"
+
+          fi
+
+      - name: 安装依赖 (rosdep)
+        if: steps.detect.outputs.found == 'true'
+        shell: bash
+        run: ${{ inputs.ros2-rosdep-run }}
+
+      - name: 准备上游 diesel_platform_core
+        if: inputs.enable-prep-platform-core == true && steps.detect.outputs.found == 'true'
+        shell: bash
+        run: ${{ inputs.prep-platform-core-run }}
+
+      - name: 准备 ONNX Runtime
+        if: inputs.enable-prep-onnxruntime == true && steps.detect.outputs.found == 'true'
+        shell: bash
+        run: ${{ inputs.prep-onnxruntime-run }}
+
+      - name: 构建 (colcon build)
+        if: steps.detect.outputs.found == 'true'
+        shell: bash
+        run: ${{ inputs.ros2-build-run }}
+
+      - name: 校验可执行文件安装位置 (ros2 pkg executables)
+        if: inputs.enable-check-executables == true && steps.detect.outputs.found == 'true'
+        shell: bash
+        run: ${{ inputs.check-executables-run }}
+
+      - name: 测试 (colcon test)
+        if: steps.detect.outputs.found == 'true'
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          colcon test --event-handlers console_direct+
+          colcon test-result --verbose

@@ -1,0 +1,81 @@
+# 组织可复用工作流：Python 测试（test-python）
+#
+# 作业：test-python（pytest 收集到的 *test_*.py/*_test.py）；先做 git ls-files 探测。
+# 本文件单独成流：diesel_localization 等仓只有 lint-python、没有 test-python。
+#
+# 本文件只放「同一个 caller 会同时需要」的 job；各仓差异全部走 `${{ inputs.* }}`，
+# 默认值即标准仓行为。步骤级差异用真实 `if:` 守卫（无注释式开关，运行时会生效）；
+# 展开规则与等价性检查见 reusable/verify.py。
+
+name: CI / test-python
+
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        description: 'test-python 使用的 Python 版本'
+        type: string
+        required: false
+        default: '3.10'
+      test-install-run:
+        description: 'test-python 安装命令'
+        type: string
+        required: false
+        default: |
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+          pip install pytest
+      test-run:
+        description: 'test-python 的测试命令'
+        type: string
+        required: false
+        default: |
+          mapfile -t tests < <(git ls-files -- '*test_*.py' '*_test.py')
+          python -m pytest -v "${tests[@]}"
+
+permissions:
+  contents: read
+
+jobs:
+  test-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 检测是否存在 Python 测试
+        id: detect
+        shell: bash
+        run: |
+          mapfile -t hits < <(git ls-files -- '*test_*.py' '*_test.py')
+          if [ "${#hits[@]}" -gt 0 ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            # 自检：git 探测未命中时，检查工作区是否有「未跟踪且未被 .gitignore 忽略」的同类文件；
+            # 有则说明探测口径与仓库布局不符，直接失败，避免把「没探测到」伪装成「不需要跑」。
+            mapfile -t stray < <(git ls-files --others --exclude-standard -- '*test_*.py' '*_test.py')
+            if [ "${#stray[@]}" -gt 0 ]; then
+              echo "::error::git 探测未命中，但工作区存在未跟踪的同类文件（${stray[0]}），探测逻辑与仓库布局不符，拒绝静默跳过"
+              exit 1
+            fi
+            echo "未发现 Python 测试，跳过。"
+
+          fi
+
+      - name: Set up Python
+        if: steps.detect.outputs.found == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "${{ inputs.python-version }}"
+
+      - name: Install dependencies
+        if: steps.detect.outputs.found == 'true'
+        shell: bash
+        run: ${{ inputs.test-install-run }}
+
+      - name: Run tests
+        if: steps.detect.outputs.found == 'true'
+        run: ${{ inputs.test-run }}

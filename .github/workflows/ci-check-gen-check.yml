@@ -1,0 +1,74 @@
+# 组织可复用工作流：gen-check
+#
+# 作业：gen-check（单 job；仅被需要它的仓 caller 引用）。
+#
+# 本文件只放「同一个 caller 会同时需要」的 job；各仓差异全部走 `${{ inputs.* }}`，
+# 默认值即标准仓行为。步骤级差异用真实 `if:` 守卫（无注释式开关，运行时会生效）；
+# 展开规则与等价性检查见 reusable/verify.py。
+
+name: CI / gen-check
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  gen-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 检测是否存在生成器
+        id: detect
+        shell: bash
+        run: |
+          if [ -f scripts/gen_lower_link.py ] || [ -f scripts/gen_vision.py ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "未发现生成器，跳过。"
+          fi
+
+      - name: Set up Python
+        if: steps.detect.outputs.found == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: 安装依赖
+        if: steps.detect.outputs.found == 'true'
+        run: pip install pyyaml
+
+      - name: 重新生成并比对
+        if: steps.detect.outputs.found == 'true'
+        shell: bash
+        run: |
+          for script in scripts/gen_*.py; do
+            echo "--- $script"
+            python3 "$script"
+          done
+          if ! git diff --exit-code -- generated/; then
+            echo "::error::generated/ 与 protocol/*.yaml 不一致。"
+            echo "::error::请本地执行 scripts/gen_*.py 后一并提交。"
+            exit 1
+          fi
+          echo "生成物与定义一致。"
+
+      - name: 编译并运行生成物的契约测试
+        if: steps.detect.outputs.found == 'true'
+        shell: bash
+        run: |
+          # 生成的结构体带 static_assert(sizeof(X) == N)，字段写错导致的
+          # 填充/对齐问题在这里暴露，而不是漏到场上。
+          # 每个生成物一份契约测试；新增生成器时在这里补一条。
+          for test in tests/lower_link_test.cpp tests/vision_test.cpp; do
+            [ -f "$test" ] || continue
+            name=$(basename "$test" .cpp)
+            g++ -std=c++17 -Wall -Wextra -Werror -I generated \
+              "$test" -o "/tmp/$name"
+            "/tmp/$name"
+          done

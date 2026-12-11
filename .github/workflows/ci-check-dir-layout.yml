@@ -1,0 +1,119 @@
+# 组织可复用工作流：目录布局检查
+#
+# 作业：dir-layout（两种规则集：platform 与 localization，由必填 input 选择）。
+#
+# 本文件只放「同一个 caller 会同时需要」的 job；各仓差异全部走 `${{ inputs.* }}`，
+# 默认值即标准仓行为。步骤级差异用真实 `if:` 守卫（无注释式开关，运行时会生效）；
+# 展开规则与等价性检查见 reusable/verify.py。
+
+name: CI / dir-layout
+
+on:
+  workflow_call:
+    inputs:
+      dir-layout-variant:
+        description: 'dir-layout 规则集：''platform'' 或 ''localization''（必填）'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  dir-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 校验目录规范
+        if: inputs.dir-layout-variant == 'platform'
+        shell: bash
+        run: |
+          fail=0
+
+          # 1) 仓根不得平铺 ROS 包
+          for pkg in */package.xml; do
+            [ -e "$pkg" ] || continue
+            echo "::error::$(dirname "$pkg") 是包但不在 src/ 下"
+            fail=1
+          done
+
+          # 2) src/ 下包名与目录名一致、包内不得有 tools/、工程包须有 include 与 test
+          #    只判定带 package.xml 的目录：colcon 只把这类目录当包，src/ 下的
+          #    其它条目（`.cache/`、脚本包之外的散文件目录）本来就不是包，
+          #    要求它们有 package.xml 会让作业对合规仓库误红。
+          for dir in src/*/; do
+            [ -d "$dir" ] || continue
+            name="${dir%/}"; name="${name##*/}"
+            [ -f "$dir/package.xml" ] || continue
+            declared="$(sed -n 's:.*<name>[[:space:]]*\([^<]*\)[[:space:]]*</name>.*:\1:p' "$dir/package.xml" | head -1)"
+            if [ "$declared" != "$name" ]; then
+              echo "::error::$dir 的包名「$declared」与目录名「$name」不一致"
+              fail=1
+            fi
+            if [ -d "$dir/tools" ]; then
+              echo "::error::$dir 存在 tools/，C++ 可执行小工具应放 apps/"
+              fail=1
+            fi
+            case "$name" in
+              *_tools|*_bringup) ;;
+              *)
+                [ -d "$dir/include" ] || { echo "::error::$dir 缺少 include/"; fail=1; }
+                [ -d "$dir/test" ]    || { echo "::error::$dir 缺少 test/"; fail=1; }
+                ;;
+            esac
+          done
+
+          if [ "$fail" -ne 0 ]; then
+            echo "目录规范校验失败，规则见 tree.md「命名规则」"
+            exit 1
+          fi
+          echo "目录规范校验通过"
+
+      - name: 校验目录规范
+        if: inputs.dir-layout-variant == 'localization'
+        shell: bash
+        run: |
+          fail=0
+
+          # 1) 仓根不得平铺 ROS 包
+          for pkg in */package.xml; do
+            [ -e "$pkg" ] || continue
+            echo "::error::$(dirname "$pkg") 是包但不在 src/ 下"
+            fail=1
+          done
+
+          # 2) src/ 下包名与目录名一致、不得有 tools/、工程包须有 include/ 与 test/
+          for dir in src/*/; do
+            [ -d "$dir" ] || continue
+            name="${dir%/}"; name="${name##*/}"
+            if [ ! -f "$dir/package.xml" ]; then
+              echo "::error::$dir 缺少 package.xml"
+              fail=1
+              continue
+            fi
+            declared="$(sed -n 's:.*<name>[[:space:]]*\([^<]*\)[[:space:]]*</name>.*:\1:p' "$dir/package.xml" | head -1)"
+            if [ "$declared" != "$name" ]; then
+              echo "::error::$dir 的包名「$declared」与目录名「$name」不一致"
+              fail=1
+            fi
+            if [ -d "$dir/tools" ]; then
+              echo "::error::$dir 存在 tools/，Python 工具应放 scripts/，C++ 小工具放 apps/"
+              fail=1
+            fi
+            case "$name" in
+              *_bringup) ;;
+              *)
+                [ -d "$dir/include" ] || { echo "::error::$dir 缺少 include/"; fail=1; }
+                [ -d "$dir/test" ]    || { echo "::error::$dir 缺少 test/"; fail=1; }
+                ;;
+            esac
+          done
+
+          if [ "$fail" -ne 0 ]; then
+            echo "目录规范校验失败，规则见 tree.md「布局规则」「命名规则」"
+            exit 1
+          fi
+          echo "目录规范校验通过"
