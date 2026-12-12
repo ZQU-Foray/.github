@@ -66,19 +66,28 @@ jobs:
           # 辅助脚本不算代码：那是决策记录与 CI 配置，不归属产品代码。
           list_py() {
             if git ls-files -- '*.py' >/dev/null 2>&1; then
-              git ls-files -- '*.py'
+              # core.quotepath=false：不加这一条，非 ASCII 路径会被转义成 "docs/\344\270\255..."，
+              # 下面「按目录排除」的正则匹配不上，只放了文档脚本的仓照样被当成「有 Python 代码」
+              # 而误红。git 与 find 两条探测路径必须给出同样的路径形态。
+              git -c core.quotepath=false ls-files -- '*.py'
             else
               find . -name '*.py' -not -path './.git/*'
             fi
           }
           list_tests() {
             if git ls-files -- '*test_*.py' '*_test.py' >/dev/null 2>&1; then
-              git ls-files -- '*test_*.py' '*_test.py'
+              git -c core.quotepath=false ls-files -- '*test_*.py' '*_test.py'
             else
               find . \( -name '*test_*.py' -o -name '*_test.py' \) -not -path './.git/*'
             fi
           }
-          n_py=$(list_py | grep -vE '^(\./)?(docs|\.github)/' | wc -l)
+          # grep 的退出码是「有没有匹配」而不是「有没有出错」：零 .py 仓里 grep -vE 的输入为空、
+          # 一行都没输出 → 退出码 1。配上作业默认的 -eo pipefail，命令替换随之失败，脚本在这一行
+          # 直接 exit 1，连下面的「跳过」分支都到不了 —— 语言不适用被误判成 ##[error]（diesel_platform
+          # #18 / run 48938009743、job 150515922433 就是这么红的）。
+          # 只放行「1 = 无匹配」这一种非零退出；grep 自身出错（2，例如模式非法）继续经 pipefail
+          # 冒泡，不会被吞成「本仓没有 Python 代码」——探测写坏必须出声。
+          n_py=$(list_py | { grep -vE '^(\./)?(docs|\.github)/' || test $? -eq 1; } | wc -l)
           mapfile -t tests < <(list_tests)
           n=${#tests[@]}
           if [ "$n_py" -eq 0 ] && [ "$n" -eq 0 ]; then
