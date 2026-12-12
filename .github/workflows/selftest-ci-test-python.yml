@@ -1,0 +1,37 @@
+# 组织仓自测：验证 ci-test-python.yml 里 detect 步骤的判定口径。
+#
+# 为什么值得单独一个工作流：detect 的缺陷只在 CI 上暴露（本地不跑 pipefail 就看不见），
+# 而且一旦写错，受害的是**所有**调用本工作流的仓——零 .py 仓集体误红（#28/#29 后果）。
+# 与其让各仓去排查自己的代码，不如在这里把「零 .py 应跳过」等形态钉成用例先红。
+#
+# 只在探测脚本或被测工作流本身变动时触发，不占各仓 PR 的时间。
+
+name: CI / selftest
+
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - '.github/workflows/ci-test-python.yml'
+      - '.github/workflows/selftest-ci-test-python.yml'
+      - 'scripts/test_ci_test_python_detect.sh'
+  pull_request:
+    paths:
+      - '.github/workflows/ci-test-python.yml'
+      - '.github/workflows/selftest-ci-test-python.yml'
+      - 'scripts/test_ci_test_python_detect.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  detect-cases:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 跑 detect 判定用例（10 种仓库形态）
+        run: bash --noprofile --norc -eo pipefail scripts/test_ci_test_python_detect.sh
