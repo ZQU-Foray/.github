@@ -161,63 +161,58 @@ PID 参数在急转工况下积分饱和，添加积分限幅解决。
 | YAML/JSON | `prettier` | 默认配置 |
 | 编辑器兜底 | EditorConfig | 组织 `config/.editorconfig` → 复制到仓根 |
 
-### C++ 命名空间与 include 根
+### 命名与 include 根
 
 上位机软件控制系统定名 **Diesel**（[Discussion #6](https://github.com/orgs/ZQU-Foray/discussions/6) 投票通过）。
-**仓名、ROS 包名、namespace、include 根、节点名统一用 `diesel_*` / `diesel::`**，四者一一对应：
 
-```
-仓库 diesel_<domain>  →  包 diesel_<domain>_<module>  →  namespace diesel::<domain>::<module>
-```
+命名分层以 foray_docs 的现行权威为准，本指南不另立规则：
+
+- **Git 仓库名、ROS 节点名、话题与 tf frame、代码风格**：见 [`naming.md`](https://github.com/ZQU-Foray/foray_docs/blob/main/naming.md) §1–§3；Git 仓库名与 ROS 节点名沿用 `diesel_*`，代码顶层命名空间标识沿用 `diesel::`。
+- **软件包名、包目录、包级 CMake project、包内 C++ 命名空间/头文件、ROS 2 类型路径**：见 [`package_naming.md`](https://github.com/ZQU-Foray/foray_docs/blob/main/package_naming.md) §1–§2、§6、§8；新包使用四段式 `diesel_<family>_<role>_<domain>`，存量包在下一次破坏性版本迁移（§10）。
+- **仓库层级与职责**：见 [`repository_structure.md`](https://github.com/ZQU-Foray/foray_docs/blob/main/repository_structure.md)。
+
+新包示例（`package_naming.md` §8.1）：
 
 ```cpp
-// 文件 include/diesel/localization/map/geometry.hpp
+// 包名 diesel_ros_node_autonomy
+// 文件 include/diesel/ros/node/autonomy/foo.hpp
 #pragma once
 
-namespace diesel::localization::map {   // diesel::<domain>::<module>
+namespace diesel::ros::node::autonomy {   // diesel::<family>::<role>::<domain>
 
-struct pose2 {
+struct Pose2 {
     double x{};
     double y{};
 };
 
-}  // namespace diesel::localization::map
+}  // namespace diesel::ros::node::autonomy
 ```
 
-| 对象 | 规则 | 示例 |
-| --- | --- | --- |
-| 仓库名 | `diesel_<domain>` | `diesel_platform`、`diesel_localization` |
-| ROS 包名 | `diesel_<domain>_<module>` | `diesel_localization_map`、`diesel_platform_driver_livox` |
-| namespace | `diesel::<domain>::<module>` | `diesel::localization::map`、`diesel::platform::hal` |
-| include 根 | 从 `include/` 起写全路径 | `#include "diesel/localization/map/geometry.hpp"` |
-| ROS 2 节点名 | `diesel_<module>` | `diesel_map_server` |
+- 不得把完整包名原样用作手写 C++ 命名空间（如 `diesel_ros_node_autonomy::...`）。
+- ROS 2 消息/服务/Action 生成类型由实际包名决定（`<package_name>::msg::<Type>`），不套额外的 `diesel::` 前缀（`package_naming.md` §8.2）。
 
-**只有两项不跟着改**（改了会打断生态工具与外队共享接口）：
+**只有两项不跟着系统名或包名改**（改了会打断生态工具与外队共享接口，见 `naming.md` §3）：
 
-1. **话题名**：`/<module>/<entity>`，如 `/localization/state`、`/livox/lidar`——已带模块域前缀，加 `diesel` 只是噪声。
+1. **话题名**：`<module>/<entity>`，如 `localization/state`、`localization/dynamic_obstacles`——已带模块域前缀，加 `diesel` 只是噪声；在 ROS 2 中可带前导 `/`，文档示例统一写相对名。
 2. **tf frame**：`map` / `odom` / `base_link` 用 ROS REP-105 的标准名，Nav2 / RViz / 第三方插件硬依赖。
 
 > **改包名要整仓一起改**：`package.xml` 的 `<name>` 与 `<depend>`、`CMakeLists.txt` 的 `project()` 与
-> `ament_target_dependencies`、目录 `src/<pkg>/`、launch 的 `package=`、`.repos` 的 pin，缺一个就编不过；
+> `ament_target_dependencies`、包目录、launch 的 `package=`、`.repos` 的 pin，缺一个就编不过；
 > 改完必须 `rm -rf build install log` 重建，否则 `install/` 里会残留旧包名的头文件。
-> 顺序与坑位见 `naming.md` §4.4 与 §6.3。
+> 检查清单见 `package_naming.md` §10.3。
 
-`foray` 只作为**战队品牌**保留：组织名 `ZQU-Foray`，以及非上位机软件栈的仓（`foray_docs` / `foray_ml` / `foray_robots` / `foray_ws`）。
+`foray` 只作为**战队品牌**保留：组织名 `ZQU-Foray`，以及非上位机软件栈的仓（`foray_docs` / `foray_mcu` / `foray_mcu_controller` / `foray_web` / `foray-HelloWorld`，以及上游 fork `*-foray-fork`）。
 
-旧→新映射表、`grep` 自查命令见 `naming.md` §4。
+P4 旧→新映射与历史自查见 `naming.md` §4（P4 历史）；新包命名检查见 `package_naming.md` §12；当前门禁见 `naming.md` §7。
 
-### 迁移期怎么处理
+### 命名迁移与门禁现状
 
-各仓在仓根放一个 `.diesel-naming` 声明状态：
+P4 时期（`foray_*` → `diesel_*`）设计的仓根命名状态声明文件与配套 CI 作业，**未作为当前组织 CI 生效**；不要为新仓创建此类声明文件，也不要依赖它判断命名是否合规。
 
-```yaml
-mode: enforced   # 已迁移完成，CI 出现 foray:: 即失败
-# mode: migrating  # 迁移中，CI 只告警不失败
-# mode: na         # 非 C++ 仓 / 空仓，CI 跳过
-```
-
-没迁移完的仓保持 `migrating`，不要为了"看起来干净"提前改成 `enforced`——
-那会让所有在改代码的人被 CI 堵住。
+- 当前组织 CI 为四个可复用工作流（`ci-cxx.yml`、`ci-lint-python.yml`、`ci-ros2.yml`、`ci-test-python.yml`，均为 `workflow_call`），没有读取上述声明文件的命名/风格作业；详见下文「仓库 CI 与组织可复用工作流」。
+- 历史设计见 `naming.md` §6，当前门禁与现状见 `naming.md` §7。
+- 软件包四段式规则的确定性检查判据见 `package_naming.md` §12，是今后 CI 实现时的判据，不是当前已生效的组织门禁。
+- 存量包沿用既有包名，在下一次破坏性版本按 `package_naming.md` §10 迁移；新包直接使用四段式。
 
 ### Python 命名
 
@@ -240,7 +235,7 @@ mode: enforced   # 已迁移完成，CI 出现 foray:: 即失败
 
 - [ ] 本地编译/运行通过
 - [ ] 代码符合风格规范（运行了格式化工具，仓根配置与组织 `config/` 一致）
-- [ ] 新增/改动的 C++ 代码用 `diesel::<domain>::<module>`，include 走 `"diesel/..."` 根
+- [ ] 新增/改动的 C++ 命名空间与 include 根符合 `package_naming.md` §8（新包四段式；存量旧格式例外见 §8.3）；ROS 生成类型不套额外命名空间
 - [ ] 添加了必要的注释和文档
 - [ ] 不包含调试代码、临时文件和密钥
 
@@ -349,11 +344,19 @@ mode: enforced   # 已迁移完成，CI 出现 foray:: 即失败
 若项目采用分层架构，建议每个仓库在仓根声明所属层级，并在 CI 校验
 `L(n)` 不得依赖 `L(>n)`——这是让「解耦」从文档变成事实的唯一手段。
 
-### ROS 2 仓库的 CI
+### 仓库 CI 与组织可复用工作流
 
 ROS 2 / colcon 工作空间仓库，除通用检查外必须在 CI 中加入构建与测试。
-直接用组织公共门禁 [`ci-ros2.yml`](.github/workflows/ci-ros2.yml)
-（仓库内无 ROS 2 package 时自动跳过）。
+当前组织提供以下可复用工作流（均为 `workflow_call`），各仓按语言与构建类型调用：
+
+| 工作流 | 作业 | 用途 |
+| --- | --- | --- |
+| [`ci-cxx.yml`](.github/workflows/ci-cxx.yml) | `lint-c` | C/C++ 格式检查（clang-format） |
+| [`ci-lint-python.yml`](.github/workflows/ci-lint-python.yml) | `lint-python` | Python 静态检查（ruff + black） |
+| [`ci-ros2.yml`](.github/workflows/ci-ros2.yml) | `build-ros2` | ROS 2 colcon 构建与测试（仓库内无 ROS 2 package 时自动跳过） |
+| [`ci-test-python.yml`](.github/workflows/ci-test-python.yml) | `test-python` | Python 测试（pytest） |
+
+另有 selftest 工作流用于校验可复用工作流本身。不得恢复已删除的旧 CI 模板或 P4 历史命名/风格门禁作业；组织 CI 名单与门禁现状以 `naming.md` §7 与 `repository_structure.md` §6.4 为准。
 
 ---
 
